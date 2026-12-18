@@ -1,0 +1,43 @@
+{
+  "name": "native-app-designer",
+  "version": "1.0.0",
+  "description": "Senior product designer for native apps on iPhone, iPad, Mac (iOS/iPadOS/macOS 27+, SwiftUI Liquid Glass) and Android (13+, Material 3 Expressive).",
+  "author": {
+    "name": "Jorgemrht",
+    "url": "https://github.com/jorgemrht"
+  },
+  "homepage": "https://github.com/jorgemrht/native-app-designer",
+  "repository": "https://github.com/jorgemrht/native-app-designer",
+  "license": "MIT",
+  "keywords": [
+    "native-app-design",
+    "product-design",
+    "apple-hig",
+    "swiftui",
+    "liquid-glass",
+    "material-3-expressive",
+    "jetpack-compose",
+    "ios",
+    "macos",
+    "android"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Native App Designer",
+    "shortDescription": "Native product design for Apple 27+ & Android 13+",
+    "longDescription": "Acts as a senior product designer for native apps on iPhone, iPad, Mac (27+, SwiftUI Liquid Glass) and Android (13+, Material 3 Expressive). Captures requirements before pixels, picks each platform's own structure, defines reusable components and palette once, designs every screen and state in a single auditable HTML visual guide, and leaves concise Markdown so anyone can build or update the design later.",
+    "developerName": "Jorgemrht",
+    "category": "Design",
+    "capabilities": [],
+    "websiteURL": "https://github.com/jorgemrht/native-app-designer",
+    "defaultPrompt": [
+      "Design a native iPhone app for tracking daily expenses and monthly totals.",
+      "How would this iOS app adapt natively to Mac and Android?",
+      "Review this native app design before I share it or start building."
+    ],
+    "brandColor": "#3B4CCA",
+    "composerIcon": "./skills/native-app-designer/assets/icon-small.png",
+    "logo": "./skills/native-app-designer/assets/icon.png",
+    "termsOfServiceURL": "https://github.com/jorgemrht/native-app-designer/blob/main/LICENSE"
+  }
+}

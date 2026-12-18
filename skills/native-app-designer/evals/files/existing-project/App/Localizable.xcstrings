@@ -1,0 +1,9 @@
+{
+  "sourceLanguage" : "es",
+  "strings" : {
+    "Hoy" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Today" } } } },
+    "Historial" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "History" } } } },
+    "Perfil" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Profile" } } } }
+  },
+  "version" : "1.0"
+}

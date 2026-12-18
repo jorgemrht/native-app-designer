@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riego · Design</title>
+<link rel="stylesheet" href="kit/pd.css">
+<link rel="stylesheet" href="kit/ios.css">
+<link rel="stylesheet" href="kit/macos.css">
+<link rel="stylesheet" href="kit/android.css">
+<link rel="stylesheet" href="kit/tokens.css">
+</head>
+<body>
+
+<!-- The whole design is this one page. Each screen is written here first (its flow, how it is presented, what each
+     touch does, its notes for whoever builds it) and drawn after, in a template further down. -->
+<script type="application/json" id="pd-config">
+{
+  "product": "Riego",
+  "page": "Design",
+  "intro": "El diseño de Riego: su sistema (paleta y componentes) y cada pantalla, en iPhone.",
+  "platforms": ["ios"],
+  "languages": ["es", "en"],
+  "start": "home",
+  "screens": [
+    { "id": "home", "title": "Hoy", "flow": "regar", "presentation": "root", "states": ["full", "empty"],
+      "what": "Las plantas que toca regar hoy; la app se abre aquí.",
+      "touch": [
+        { "do": "Tocar una planta", "then": "abre su ficha", "to": "plant" },
+        { "do": "Deslizar una planta hacia la derecha", "then": "la marca como regada: sale de la lista de hoy y se fija su próxima fecha", "to": "home" },
+        { "do": "Tocar Añadir", "then": "abre la hoja para dar de alta una planta (flujo Añadir, aún sin diseñar)", "to": "end" }
+      ],
+      "notes": {
+        "ios": {
+          "structure": "La raíz de una NavigationStack, con título grande y una List(.insetGrouped).",
+          "tips": [
+            "Marcar como regada es swipeActions(edge: .leading) con un Button «Regada» y allowsFullSwipe: la página no puede imitar el gesto.",
+            "Cada fila es un NavigationLink, que dibuja él mismo el chevron; la fila entera es el destino.",
+            "Sin plantas para hoy, la lista deja paso a un ContentUnavailableView, que centra su símbolo, su título y su texto.",
+            "Añadir es la única acción principal: un ToolbarItem en .primaryAction."
+          ]
+        }
+      } },
+    { "id": "plant", "title": "Planta", "flow": "regar", "presentation": "push", "states": ["default", "overdue"],
+      "what": "La ficha de una planta: cada cuánto se riega, cuándo se regó y cuándo toca.",
+      "touch": [
+        { "do": "Tocar atrás", "then": "vuelve a Hoy", "to": "back" },
+        { "do": "Tocar Regar ahora", "then": "la marca como regada, fija su próxima fecha y vuelve a Hoy", "to": "home" }
+      ],
+      "notes": {
+        "ios": {
+          "structure": "Una pantalla apilada en la NavigationStack de Hoy, con título en línea y un Form.",
+          "tips": [
+            "El botón atrás es el del sistema: no se declara ni se dibuja.",
+            "Cada dato es un LabeledContent: la etiqueta a un lado y el valor al otro los alinea el sistema.",
+            "«Regar ahora» es un Button en su propia Section, al final del contenido: nunca fijado al borde inferior (aprendizaje activo en PRODUCT.md).",
+            "Cuando el riego va con retraso, el valor de «Toca» usa el color de error de la paleta y lo dice con palabras, no solo con el color."
+          ]
+        }
+      } }
+  ]
+}
+</script>
+
+<!-- Every visible string, in every language of the product. -->
+<script type="application/json" id="pd-strings">
+{
+  "es": {
+    "sys.components": "Componentes", "sys.row": "Una planta", "sys.row.detail": "Cada 7 días",
+    "nav.back": "Atrás",
+    "home.title": "Hoy", "home.add": "Añadir planta",
+    "home.plant1": "Monstera", "home.plant1.detail": "Cada 7 días",
+    "home.plant2": "Helecho del baño", "home.plant2.detail": "Cada 3 días · tocaba ayer",
+    "home.plant3": "Albahaca", "home.plant3.detail": "Cada 2 días",
+    "home.footer": "Desliza una planta hacia la derecha para marcarla como regada.",
+    "home.empty.title": "Nada que regar hoy", "home.empty.text": "Las plantas que toquen aparecerán aquí.",
+    "plant.title": "Monstera",
+    "plant.every": "Cada", "plant.every.value": "7 días",
+    "plant.last": "Último riego", "plant.last.value": "23 de noviembre",
+    "plant.next": "Toca", "plant.next.value": "Hoy", "plant.next.overdue": "Ayer, con un día de retraso",
+    "plant.water": "Regar ahora"
+  },
+  "en": {
+    "sys.components": "Components", "sys.row": "A plant", "sys.row.detail": "Every 7 days",
+    "nav.back": "Back",
+    "home.title": "Today", "home.add": "Add Plant",
+    "home.plant1": "Monstera", "home.plant1.detail": "Every 7 days",
+    "home.plant2": "Bathroom fern", "home.plant2.detail": "Every 3 days · due yesterday",
+    "home.plant3": "Basil", "home.plant3.detail": "Every 2 days",
+    "home.footer": "Swipe a plant to the right to mark it as watered.",
+    "home.empty.title": "Nothing to Water Today", "home.empty.text": "Plants that are due appear here.",
+    "plant.title": "Monstera",
+    "plant.every": "Every", "plant.every.value": "7 days",
+    "plant.last": "Last watered", "plant.last.value": "23 November",
+    "plant.next": "Due", "plant.next.value": "Today", "plant.next.overdue": "Yesterday, one day late",
+    "plant.water": "Water Now"
+  }
+}
+</script>
+
+<main id="pd"></main>
+
+<!-- pd:generated -->
+<section class="pd-sys">
+<h2>Palette · light</h2>
+<div class="pd-swatches" data-appearance="light">
+<figure class="pd-sw"><i style="background: var(--color-primary);"></i><figcaption><b>primary</b><br>#1F6B3A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-primary);"></i><figcaption><b>on-primary</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-surface);"></i><figcaption><b>surface</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-surface);"></i><figcaption><b>on-surface</b><br>#1A1C1E</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-surface-variant);"></i><figcaption><b>on-surface-variant</b><br>#44474E</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-error);"></i><figcaption><b>error</b><br>#B3261E</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-error);"></i><figcaption><b>on-error</b><br>#FFFFFF</figcaption></figure>
+</div>
+<h2>Palette · dark</h2>
+<div class="pd-swatches" data-appearance="dark">
+<figure class="pd-sw"><i style="background: var(--color-primary);"></i><figcaption><b>primary</b><br>#8FD9A5</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-primary);"></i><figcaption><b>on-primary</b><br>#00391A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-surface);"></i><figcaption><b>surface</b><br>#111318</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-surface);"></i><figcaption><b>on-surface</b><br>#E2E2E9</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-surface-variant);"></i><figcaption><b>on-surface-variant</b><br>#C4C6D0</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-error);"></i><figcaption><b>error</b><br>#F2B8B5</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-error);"></i><figcaption><b>on-error</b><br>#601410</figcaption></figure>
+</div>
+<h2>Contrast, measured by tokens.py (4 pairs)</h2>
+<table><tr><th>Component</th><th>Appearance</th><th>Text on background, as drawn</th><th>Ratio</th><th>Needs</th><th></th></tr>
+<tr><td>body-text</td><td>light</td><td>#1A1C1E on #FFFFFF</td><td>17.09 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>secondary-text</td><td>light</td><td>#44474E on #FFFFFF</td><td>9.30 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>primary-action</td><td>light</td><td>#FFFFFF on #1F6B3A</td><td>6.52 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>error-text</td><td>light</td><td>#B3261E on #FFFFFF</td><td>6.54 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>body-text</td><td>dark</td><td>#E2E2E9 on #111318</td><td>14.41 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>secondary-text</td><td>dark</td><td>#C4C6D0 on #111318</td><td>10.91 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>primary-action</td><td>dark</td><td>#00391A on #8FD9A5</td><td>7.90 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>error-text</td><td>dark</td><td>#F2B8B5 on #111318</td><td>10.88 : 1</td><td>4.5</td><td>ok</td></tr>
+</table>
+<h2>Shape</h2>
+<table><tr><th>Token</th><th>Value</th></tr>
+<tr><td>card</td><td>16px</td></tr>
+</table>
+<h2>Spacing</h2>
+<table><tr><th>Token</th><th>Value</th></tr>
+<tr><td>xs</td><td>4px</td></tr>
+<tr><td>sm</td><td>8px</td></tr>
+<tr><td>md</td><td>16px</td></tr>
+<tr><td>lg</td><td>24px</td></tr>
+<tr><td>xl</td><td>32px</td></tr>
+</table>
+<h2>Motion</h2>
+<table><tr><th>Token</th><th>Value</th></tr>
+<tr><td>state-change.duration</td><td>200ms</td></tr>
+<tr><td>state-change.delay</td><td>0ms</td></tr>
+<tr><td>state-change.timingFunction</td><td>ease-out</td></tr>
+</table>
+<p>Generated from PALETTE.md. Text sizes follow the Text size control in the gallery above; nothing here is a measure to copy.</p>
+</section>
+<!-- /pd:generated -->
+
+<!-- THE PRODUCT'S COMPONENTS. Each is defined here once per platform, in that platform's own composition, with its
+     parameters in braces; a screen places one with data-use. data-use-when and data-avoid-when go to COMPONENTS.md. -->
+<template data-component="plant-row" data-platform="ios ipados" data-level="molecule" data-sample="title:sys.row detail:sys.row.detail" data-use-when="Una planta en una lista, que abre su ficha" data-avoid-when="Un dato de la ficha: usa LabeledContent">
+  <button class="ios-row" data-native="NavigationLink › VStack(Text, Text), swipeActions(edge: .leading)"><span class="ios-row-body"><span data-t="{title}"></span><small data-t="{detail}"></small></span><span class="ios-chevron"><i data-icon="forward" data-directional></i></span></button>
+</template>
+
+<!-- THE SCREENS: one template per screen and platform. A screen is composed, not drawn: the product's components
+     with data-use, and the platform's standard ones. Every element names the native component to build it with. -->
+<template data-screen="home" data-platform="ios" data-class="grouped">
+  <header class="ios-nav" data-bar="toolbar" data-bar-max="4" data-native="NavigationStack › toolbar">
+    <div class="ios-nav-row">
+      <div class="ios-nav-side"></div>
+      <div class="ios-nav-side trailing">
+        <button class="ios-bar-btn icon prominent" data-bar-item data-prominence="primary" data-native="ToolbarItem(.primaryAction) › Button" data-t-attr="aria-label:home.add"><i data-icon="add"></i></button>
+      </div>
+    </div>
+    <h1 class="ios-large-title t-large-title" data-native="navigationTitle (large)" data-t="home.title"></h1>
+  </header>
+  <main class="ios-scroll" data-state="full" data-native="List(.insetGrouped)">
+    <section class="ios-section">
+      <div class="ios-rows">
+        <div data-use="plant-row" data-with="title:home.plant1 detail:home.plant1.detail" data-go="plant"></div>
+        <div data-use="plant-row" data-with="title:home.plant2 detail:home.plant2.detail" data-go="plant" data-go-state="overdue"></div>
+        <div data-use="plant-row" data-with="title:home.plant3 detail:home.plant3.detail" data-go="plant"></div>
+      </div>
+      <p class="ios-section-footer" data-native="Section › footer" data-t="home.footer"></p>
+    </section>
+  </main>
+  <div class="ios-empty" data-state="empty" data-native="ContentUnavailableView">
+    <i data-icon="check"></i>
+    <h3 data-t="home.empty.title"></h3>
+    <p data-t="home.empty.text"></p>
+  </div>
+</template>
+
+<template data-screen="plant" data-platform="ios" data-class="grouped">
+  <header class="ios-nav" data-bar="toolbar" data-bar-max="4" data-native="NavigationStack › toolbar">
+    <div class="ios-nav-row">
+      <div class="ios-nav-side"><button class="ios-bar-btn icon" data-bar-item data-native="back button (the system's)" data-go="home" data-t-attr="aria-label:nav.back"><i data-icon="back" data-directional></i></button></div>
+      <h1 class="ios-nav-title" data-native="navigationTitle (inline)" data-t="plant.title"></h1>
+      <div class="ios-nav-side trailing"></div>
+    </div>
+  </header>
+  <main class="ios-scroll" data-native="Form">
+    <section class="ios-section">
+      <div class="ios-rows">
+        <div class="ios-row" data-native="LabeledContent"><span class="ios-row-body" data-t="plant.every"></span><span class="ios-row-value" data-t="plant.every.value"></span></div>
+        <div class="ios-row" data-native="LabeledContent"><span class="ios-row-body" data-t="plant.last"></span><span class="ios-row-value" data-t="plant.last.value"></span></div>
+        <div class="ios-row" data-state="default" data-native="LabeledContent"><span class="ios-row-body" data-t="plant.next"></span><span class="ios-row-value" data-t="plant.next.value"></span></div>
+        <div class="ios-row" data-state="overdue" data-native="LabeledContent"><span class="ios-row-body" data-t="plant.next"></span><span class="ios-row-value" data-t="plant.next.overdue"></span></div>
+      </div>
+    </section>
+    <section class="ios-section">
+      <div class="ios-rows">
+        <button class="ios-row action" data-prominence="primary" data-native="Button" data-go="home" data-t="plant.water"></button>
+      </div>
+    </section>
+  </main>
+</template>
+
+<script src="kit/data.js"></script>
+<script src="kit/icons.js"></script>
+<script src="kit/pd.js"></script>
+</body>
+</html>

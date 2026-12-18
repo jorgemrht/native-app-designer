@@ -1,0 +1,2560 @@
+{
+ "source": {
+  "what": "Sizes of standard SwiftUI elements that Apple does not publish, measured with a probe app",
+  "how": "tools/apple_measures: a SwiftUI app reads frames with onGeometryChange (global space), safe-area insets and environment values; bar, cell and label frames SwiftUI does not expose are read from the UIKit/AppKit views SwiftUI renders into. Portrait, default text size unless stated. Points.",
+  "xcode": "Xcode 27.3 Build version 27B52",
+  "runtimes": "iOS 27.2 (24B8117) for iPhone 17e, 18 Pro, Air, 18 Pro Max, iPad (A16), iPad mini (A20 Pro); iOS 27.2 (24B91016s, SimRuntime.iOS-27-2-iPhone19-4) for iPhone Duo; macOS 27 (Darwin 27.0.0) host",
+  "read": "2026-12-01",
+  "note": "Measured on this machine, not published by Apple. These values change with each OS release: measure again after every Xcode update (tools/apple_measures/README.md)."
+ },
+ "ios": {
+  "iPhone 17e": {
+   "screen": {
+    "width": 390,
+    "height": 844,
+    "scale": 3
+   },
+   "safeAreaNoBars": {
+    "bottom": 34,
+    "leading": 0,
+    "top": 47,
+    "trailing": 0
+   },
+   "windowSafeAreaInsets": {
+    "bottom": 34,
+    "leading": 0,
+    "top": 47,
+    "trailing": 0
+   },
+   "contentSizeCategory": "UICTContentSizeCategoryL",
+   "dynamicTypeSize": "large",
+   "interfaceOrientationRaw": 1,
+   "navigationBar": {
+    "inlineBarHeight": 54,
+    "inlineAddedToTopInset": 54,
+    "largeBarHeight": 106,
+    "largeAddedToTopInset": 106,
+    "inlineTitleFontPointSize": 17,
+    "largeTitleFontPointSize": 34,
+    "toolbarSymbolButton": {
+     "width": 36,
+     "height": 36
+    },
+    "toolbarSymbolButtonInteractionArea": {
+     "width": 44,
+     "height": 44
+    },
+    "toolbarSymbolButtonSwiftUIFrame": {
+     "width": 35.33,
+     "height": 36
+    },
+    "toolbarSymbolImage": {
+     "width": 23.33,
+     "height": 22
+    },
+    "toolbarTextButtonEdit": {
+     "width": 54.33,
+     "height": 36
+    },
+    "toolbarBarItems": [
+     {
+      "width": 36,
+      "height": 36
+     },
+     {
+      "width": 54.33,
+      "height": 36
+     }
+    ],
+    "trailingItemInsetFromScreenEdge": 20
+   },
+   "tabBar": {
+    "position": "bottom",
+    "addedToBottomInset": 49,
+    "addedToTopInset": 0,
+    "containers": [
+     {
+      "class": "_UIBottomTabBarGroupView",
+      "frame": {
+       "height": 83,
+       "width": 390,
+       "x": 0,
+       "y": 761
+      }
+     }
+    ],
+    "uiTabBarFrame": {
+     "height": 83,
+     "width": 390,
+     "x": 0,
+     "y": 761
+    },
+    "platterFrame": {
+     "height": 62,
+     "width": 348,
+     "x": 21,
+     "y": 761
+    },
+    "tabButton": {
+     "width": 95,
+     "height": 54
+    },
+    "labelFontPointSize": 10,
+    "labels": [
+     {
+      "text": "Home",
+      "frame": {
+       "height": 12,
+       "width": 29.33,
+       "x": 58,
+       "y": 800
+      },
+      "fontPointSize": 10
+     },
+     {
+      "text": "Search",
+      "frame": {
+       "height": 12,
+       "width": 35,
+       "x": 136.67,
+       "y": 800
+      },
+      "fontPointSize": 10
+     },
+     {
+      "text": "Library",
+      "frame": {
+       "height": 12,
+       "width": 35.67,
+       "x": 218,
+       "y": 800
+      },
+      "fontPointSize": 10
+     },
+     {
+      "text": "Settings",
+      "frame": {
+       "height": 12,
+       "width": 42.33,
+       "x": 296.33,
+       "y": 800
+      },
+      "fontPointSize": 10
+     }
+    ]
+   },
+   "list": {
+    "defaultMinListRowHeight": 52,
+    "insetGrouped": {
+     "oneLineRowHeight": 52,
+     "titleSubtitleRowHeight": 70.67,
+     "rowFrameLeading": 16,
+     "rowWidth": 358,
+     "contentLeadingFromScreenEdge": 36,
+     "sectionHeaderHeight": 40.33,
+     "sectionHeaderTextLeading": 36
+    },
+    "plain": {
+     "oneLineRowHeight": 52,
+     "titleSubtitleRowHeight": 70.67,
+     "rowFrameLeading": 0,
+     "rowWidth": 390,
+     "contentLeadingFromScreenEdge": 16,
+     "sectionHeaderHeight": 40.33,
+     "sectionHeaderTextLeading": 16
+    },
+    "sidebar": {
+     "oneLineRowHeight": 52,
+     "titleSubtitleRowHeight": 70.67,
+     "rowFrameLeading": 16,
+     "rowWidth": 358,
+     "contentLeadingFromScreenEdge": 36,
+     "sectionHeaderHeight": 40.33,
+     "sectionHeaderTextLeading": 36
+    }
+   },
+   "controls": {
+    "button.bordered": {
+     "small": {
+      "width": 65.67,
+      "height": 28
+     },
+     "regular": {
+      "width": 75,
+      "height": 34.33
+     },
+     "large": {
+      "width": 91,
+      "height": 50.33
+     },
+     "extraLarge": {
+      "width": 91,
+      "height": 50.33
+     }
+    },
+    "button.borderedProminent": {
+     "small": {
+      "width": 65.67,
+      "height": 28
+     },
+     "regular": {
+      "width": 75,
+      "height": 34.33
+     },
+     "large": {
+      "width": 91,
+      "height": 50.33
+     },
+     "extraLarge": {
+      "width": 91,
+      "height": 50.33
+     }
+    },
+    "toggle": {
+     "width": 61,
+     "height": 28
+    },
+    "stepper": {
+     "width": 94,
+     "height": 32
+    },
+    "progressCircular": {
+     "width": 20,
+     "height": 20
+    },
+    "slider": {
+     "height": 31,
+     "widthGiven": 358
+    },
+    "segmented": {
+     "height": 31,
+     "widthGiven": 358
+    },
+    "textFieldRoundedBorder": {
+     "height": 34,
+     "widthGiven": 358
+    },
+    "progressLinear": {
+     "height": 4,
+     "widthGiven": 358
+    }
+   },
+   "search": {
+    "searchTextField": {
+     "height": 28,
+     "width": 334,
+     "x": 28,
+     "y": 778
+    },
+    "tree": [
+     {
+      "class": "UIKitCorePlatformViewHost<PlatformViewRepresentableAdaptor<InlineSearchBarViewRepresentation>>",
+      "frame": {
+       "height": 28,
+       "width": 334,
+       "x": 28,
+       "y": 778
+      }
+     },
+     {
+      "class": "UISearchBarTextField",
+      "frame": {
+       "height": 28,
+       "width": 334,
+       "x": 28,
+       "y": 778
+      }
+     },
+     {
+      "class": "UISearchBarTextFieldLabel",
+      "frame": {
+       "height": 20.33,
+       "width": 54.67,
+       "x": 68.67,
+       "y": 782
+      }
+     }
+    ]
+   },
+   "sheet": {
+    "medium": {
+     "presentedViewFrame": {
+      "height": 442.41,
+      "width": 374,
+      "x": 8,
+      "y": 393.59
+     },
+     "visibleHeight": 442.41,
+     "gapToScreenBottom": 8.0,
+     "frameOfPresentedViewInContainer": {
+      "height": 461.33,
+      "width": 390,
+      "x": 0,
+      "y": 382.67
+     },
+     "swiftUIContentSize": {
+      "width": 374,
+      "height": 409.8
+     }
+    },
+    "large": {
+     "presentedViewFrame": {
+      "height": 797,
+      "width": 390,
+      "x": 0,
+      "y": 47
+     },
+     "topGap": 47,
+     "frameOfPresentedViewInContainer": {
+      "height": 797,
+      "width": 390,
+      "x": 0,
+      "y": 47
+     },
+     "swiftUIContentSize": {
+      "width": 390,
+      "height": 763
+     }
+    }
+   }
+  },
+  "iPhone 18 Pro": {
+   "screen": {
+    "width": 402,
+    "height": 874,
+    "scale": 3
+   },
+   "safeAreaNoBars": {
+    "bottom": 34,
+    "leading": 0,
+    "top": 62,
+    "trailing": 0
+   },
+   "windowSafeAreaInsets": {
+    "bottom": 34,
+    "leading": 0,
+    "top": 62,
+    "trailing": 0
+   },
+   "contentSizeCategory": "UICTContentSizeCategoryL",
+   "dynamicTypeSize": "large",
+   "interfaceOrientationRaw": 1,
+   "navigationBar": {
+    "inlineBarHeight": 54,
+    "inlineAddedToTopInset": 54,
+    "largeBarHeight": 106,
+    "largeAddedToTopInset": 106,
+    "inlineTitleFontPointSize": 17,
+    "largeTitleFontPointSize": 34,
+    "toolbarSymbolButton": {
+     "width": 36,
+     "height": 36
+    },
+    "toolbarSymbolButtonInteractionArea": {
+     "width": 44,
+     "height": 44
+    },
+    "toolbarSymbolButtonSwiftUIFrame": {
+     "width": 35.33,
+     "height": 36
+    },
+    "toolbarSymbolImage": {
+     "width": 23.33,
+     "height": 22
+    },
+    "toolbarTextButtonEdit": {
+     "width": 54.33,
+     "height": 36
+    },
+    "toolbarBarItems": [
+     {
+      "width": 36,
+      "height": 36
+     },
+     {
+      "width": 54.33,
+      "height": 36
+     }
+    ],
+    "trailingItemInsetFromScreenEdge": 20
+   },
+   "tabBar": {
+    "position": "bottom",
+    "addedToBottomInset": 49,
+    "addedToTopInset": 0,
+    "containers": [
+     {
+      "class": "_UIBottomTabBarGroupView",
+      "frame": {
+       "height": 83,
+       "width": 402,
+       "x": 0,
+       "y": 791
+      }
+     }
+    ],
+    "uiTabBarFrame": {
+     "height": 83,
+     "width": 402,
+     "x": 0,
+     "y": 791
+    },
+    "platterFrame": {
+     "height": 62,
+     "width": 360,
+     "x": 21,
+     "y": 791
+    },
+    "tabButton": {
+     "width": 98,
+     "height": 54
+    },
+    "labelFontPointSize": 10,
+    "labels": [
+     {
+      "text": "Home",
+      "frame": {
+       "height": 12,
+       "width": 29.33,
+       "x": 59.33,
+       "y": 830
+      },
+      "fontPointSize": 10
+     },
+     {
+      "text": "Search",
+      "frame": {
+       "height": 12,
+       "width": 35,
+       "x": 141.33,
+       "y": 830
+      },
+      "fontPointSize": 10
+     },
+     {
+      "text": "Library",
+      "frame": {
+       "height": 12,
+       "width": 35.67,
+       "x": 225.67,
+       "y": 830
+      },
+      "fontPointSize": 10
+     },
+     {
+      "text": "Settings",
+      "frame": {
+       "height": 12,
+       "width": 42.33,
+       "x": 307,
+       "y": 830
+      },
+      "fontPointSize": 10
+     }
+    ]
+   },
+   "list": {
+    "defaultMinListRowHeight": 52,
+    "insetGrouped": {
+     "oneLineRowHeight": 52,
+     "titleSubtitleRowHeight": 70.67,
+     "rowFrameLeading": 16,
+     "rowWidth": 370,
+     "contentLeadingFromScreenEdge": 36,
+     "sectionHeaderHeight": 40.33,
+     "sectionHeaderTextLeading": 36
+    },
+    "plain": {
+     "oneLineRowHeight": 52,
+     "titleSubtitleRowHeight": 70.67,
+     "rowFrameLeading": 0,
+     "rowWidth": 402,
+     "contentLeadingFromScreenEdge": 16,
+     "sectionHeaderHeight": 40.33,
+     "sectionHeaderTextLeading": 16
+    },
+    "sidebar": {
+     "oneLineRowHeight": 52,
+     "titleSubtitleRowHeight": 70.67,
+     "rowFrameLeading": 16,
+     "rowWidth": 370,
+     "contentLeadingFromScreenEdge": 36,
+     "sectionHeaderHeight": 40.33,
+     "sectionHeaderTextLeading": 36
+    }
+   },
+   "controls": {
+    "button.bordered": {
+     "small": {
+      "width": 65.67,
+      "height": 28
+     },
+     "regular": {
+      "width": 75,
+      "height": 34.33
+     },
+     "large": {
+      "width": 91,
+      "height": 50.33
+     },
+     "extraLarge": {
+      "width": 91,
+      "height": 50.33
+     }
+    },
+    "button.borderedProminent": {
+     "small": {
+      "width": 65.67,
+      "height": 28
+     },
+     "regular": {
+      "width": 75,
+      "height": 34.33
+     },
+     "large": {
+      "width": 91,
+      "height": 50.33
+     },
+     "extraLarge": {
+      "width": 91,
+      "height": 50.33
+     }
+    },
+    "toggle": {
+     "width": 61,
+     "height": 28
+    },
+    "stepper": {
+     "width": 94,
+     "height": 32
+    },
+    "progressCircular": {
+     "width": 20,
+     "height": 20
+    },
+    "slider": {
+     "height": 31,
+     "widthGiven": 370
+    },
+    "segmented": {
+     "height": 31,
+     "widthGiven": 370
+    },
+    "textFieldRoundedBorder": {
+     "height": 34,
+     "widthGiven": 370
+    },
+    "progressLinear": {
+     "height": 4,
+     "widthGiven": 370
+    }
+   },
+   "search": {
+    "searchTextField": {
+     "height": 28,
+     "width": 346,
+     "x": 28,
+     "y": 808
+    },
+    "tree": [
+     {
+      "class": "UIKitCorePlatformViewHost<PlatformViewRepresentableAdaptor<InlineSearchBarViewRepresentation>>",
+      "frame": {
+       "height": 28,
+       "width": 346,
+       "x": 28,
+       "y": 808
+      }
+     },
+     {
+      "class": "UISearchBarTextField",
+      "frame": {
+       "height": 28,
+       "width": 346,
+       "x": 28,
+       "y": 808
+      }
+     },
+     {
+      "class": "UISearchBarTextFieldLabel",
+      "frame": {
+       "height": 20.33,
+       "width": 54.67,
+       "x": 68.67,
+       "y": 812
+      }
+     }
+    ]
+   },
+   "sheet": {
+    "medium": {
+     "presentedViewFrame": {
+      "height": 450.97,
+      "width": 386,
+      "x": 8,
+      "y": 415.03
+     },
+     "visibleHeight": 450.97,
+     "gapToScreenBottom": 8.0,
+     "frameOfPresentedViewInContainer": {
+      "height": 469.67,
+      "width": 402,
+      "x": 0,
+      "y": 404.33
+     },
+     "swiftUIContentSize": {
+      "width": 386,
+      "height": 418.33
+     }
+    },
+    "large": {
+     "presentedViewFrame": {
+      "height": 812,
+      "width": 402,
+      "x": 0,
+      "y": 62
+     },
+     "topGap": 62,
+     "frameOfPresentedViewInContainer": {
+      "height": 812,
+      "width": 402,
+      "x": 0,
+      "y": 62
+     },
+     "swiftUIContentSize": {
+      "width": 402,
+      "height": 778
+     }
+    }
+   },
+   "rerun": "Probe run twice at the default size; every value matched."
+  },
+  "iPhone Air": {
+   "screen": {
+    "width": 420,
+    "height": 912,
+    "scale": 3
+   },
+   "safeAreaNoBars": {
+    "bottom": 34,
+    "leading": 0,
+    "top": 68,
+    "trailing": 0
+   },
+   "windowSafeAreaInsets": {
+    "bottom": 34,
+    "leading": 0,
+    "top": 68,
+    "trailing": 0
+   },
+   "contentSizeCategory": "UICTContentSizeCategoryL",
+   "dynamicTypeSize": "large",
+   "interfaceOrientationRaw": 1,
+   "navigationBar": {
+    "inlineBarHeight": 54,
+    "inlineAddedToTopInset": 54,
+    "largeBarHeight": 106,
+    "largeAddedToTopInset": 106,
+    "inlineTitleFontPointSize": 17,
+    "largeTitleFontPointSize": 34,
+    "toolbarSymbolButton": {
+     "width": 36,
+     "height": 36
+    },
+    "toolbarSymbolButtonInteractionArea": {
+     "width": 44,
+     "height": 44
+    },
+    "toolbarSymbolButtonSwiftUIFrame": {
+     "width": 35.33,
+     "height": 36
+    },
+    "toolbarSymbolImage": {
+     "width": 23.33,
+     "height": 22
+    },
+    "toolbarTextButtonEdit": {
+     "width": 54.33,
+     "height": 36
+    },
+    "toolbarBarItems": [
+     {
+      "width": 36,
+      "height": 36
+     },
+     {
+      "width": 54.33,
+      "height": 36
+     }
+    ],
+    "trailingItemInsetFromScreenEdge": 24
+   },
+   "tabBar": {
+    "position": "bottom",
+    "addedToBottomInset": 49,
+    "addedToTopInset": 0,
+    "containers": [
+     {
+      "class": "_UIBottomTabBarGroupView",
+      "frame": {
+       "height": 83,
+       "width": 420,
+       "x": 0,
+       "y": 829
+      }
+     }
+    ],
+    "uiTabBarFrame": {
+     "height": 83,
+     "width": 420,
+     "x": 0,
+     "y": 829
+    },
+    "platterFrame": {
+     "height": 62,
+     "width": 378,
+     "x": 21,
+     "y": 829
+    },
+    "tabButton": {
+     "width": 102.5,
+     "height": 54
+    },
+    "labelFontPointSize": 10,
+    "labels": [
+     {
+      "text": "Home",
+      "frame": {
+       "height": 12,
+       "width": 29.33,
+       "x": 61.67,
+       "y": 868
+      },
+      "fontPointSize": 10
+     },
+     {
+      "text": "Search",
+      "frame": {
+       "height": 12,
+       "width": 35,
+       "x": 147.83,
+       "y": 868
+      },
+      "fontPointSize": 10
+     },
+     {
+      "text": "Library",
+      "frame": {
+       "height": 12,
+       "width": 35.67,
+       "x": 236.67,
+       "y": 868
+      },
+      "fontPointSize": 10
+     },
+     {
+      "text": "Settings",
+      "frame": {
+       "height": 12,
+       "width": 42.33,
+       "x": 322.5,
+       "y": 868
+      },
+      "fontPointSize": 10
+     }
+    ]
+   },
+   "list": {
+    "defaultMinListRowHeight": 52,
+    "insetGrouped": {
+     "oneLineRowHeight": 52,
+     "titleSubtitleRowHeight": 70.67,
+     "rowFrameLeading": 20,
+     "rowWidth": 380,
+     "contentLeadingFromScreenEdge": 40,
+     "sectionHeaderHeight": 40.33,
+     "sectionHeaderTextLeading": 40
+    },
+    "plain": {
+     "oneLineRowHeight": 52,
+     "titleSubtitleRowHeight": 70.67,
+     "rowFrameLeading": 0,
+     "rowWidth": 420,
+     "contentLeadingFromScreenEdge": 20,
+     "sectionHeaderHeight": 40.33,
+     "sectionHeaderTextLeading": 20
+    },
+    "sidebar": {
+     "oneLineRowHeight": 52,
+     "titleSubtitleRowHeight": 70.67,
+     "rowFrameLeading": 20,
+     "rowWidth": 380,
+     "contentLeadingFromScreenEdge": 40,
+     "sectionHeaderHeight": 40.33,
+     "sectionHeaderTextLeading": 40
+    }
+   },
+   "controls": {
+    "button.bordered": {
+     "small": {
+      "width": 65.67,
+      "height": 28
+     },
+     "regular": {
+      "width": 75,
+      "height": 34.33
+     },
+     "large": {
+      "width": 91,
+      "height": 50.33
+     },
+     "extraLarge": {
+      "width": 91,
+      "height": 50.33
+     }
+    },
+    "button.borderedProminent": {
+     "small": {
+      "width": 65.67,
+      "height": 28
+     },
+     "regular": {
+      "width": 75,
+      "height": 34.33
+     },
+     "large": {
+      "width": 91,
+      "height": 50.33
+     },
+     "extraLarge": {
+      "width": 91,
+      "height": 50.33
+     }
+    },
+    "toggle": {
+     "width": 61,
+     "height": 28
+    },
+    "stepper": {
+     "width": 94,
+     "height": 32
+    },
+    "progressCircular": {
+     "width": 20,
+     "height": 20
+    },
+    "slider": {
+     "height": 31,
+     "widthGiven": 388
+    },
+    "segmented": {
+     "height": 31,
+     "widthGiven": 388
+    },
+    "textFieldRoundedBorder": {
+     "height": 34,
+     "widthGiven": 388
+    },
+    "progressLinear": {
+     "height": 4,
+     "widthGiven": 388
+    }
+   },
+   "search": {
+    "searchTextField": {
+     "height": 28,
+     "width": 364,
+     "x": 28,
+     "y": 846
+    },
+    "tree": [
+     {
+      "class": "UIKitCorePlatformViewHost<PlatformViewRepresentableAdaptor<InlineSearchBarViewRepresentation>>",
+      "frame": {
+       "height": 28,
+       "width": 364,
+       "x": 28,
+       "y": 846
+      }
+     },
+     {
+      "class": "UISearchBarTextField",
+      "frame": {
+       "height": 28,
+       "width": 364,
+       "x": 28,
+       "y": 846
+      }
+     },
+     {
+      "class": "UISearchBarTextFieldLabel",
+      "frame": {
+       "height": 20.33,
+       "width": 54.67,
+       "x": 68.67,
+       "y": 850
+      }
+     }
+    ]
+   },
+   "sheet": {
+    "medium": {
+     "presentedViewFrame": {
+      "height": 469.09,
+      "width": 404,
+      "x": 8,
+      "y": 434.91
+     },
+     "visibleHeight": 469.09,
+     "gapToScreenBottom": 8.0,
+     "frameOfPresentedViewInContainer": {
+      "height": 487.67,
+      "width": 420,
+      "x": 0,
+      "y": 424.33
+     },
+     "swiftUIContentSize": {
+      "width": 404,
+      "height": 436.38
+     }
+    },
+    "large": {
+     "presentedViewFrame": {
+      "height": 844,
+      "width": 420,
+      "x": 0,
+      "y": 68
+     },
+     "topGap": 68,
+     "frameOfPresentedViewInContainer": {
+      "height": 844,
+      "width": 420,
+      "x": 0,
+      "y": 68
+     },
+     "swiftUIContentSize": {
+      "width": 420,
+      "height": 810
+     }
+    }
+   }
+  },
+  "iPhone 18 Pro Max": {
+   "screen": {
+    "width": 440,
+    "height": 956,
+    "scale": 3
+   },
+   "safeAreaNoBars": {
+    "bottom": 34,
+    "leading": 0,
+    "top": 62,
+    "trailing": 0
+   },
+   "windowSafeAreaInsets": {
+    "bottom": 34,
+    "leading": 0,
+    "top": 62,
+    "trailing": 0
+   },
+   "contentSizeCategory": "UICTContentSizeCategoryL",
+   "dynamicTypeSize": "large",
+   "interfaceOrientationRaw": 1,
+   "navigationBar": {
+    "inlineBarHeight": 54,
+    "inlineAddedToTopInset": 54,
+    "largeBarHeight": 106,
+    "largeAddedToTopInset": 106,
+    "inlineTitleFontPointSize": 17,
+    "largeTitleFontPointSize": 34,
+    "toolbarSymbolButton": {
+     "width": 36,
+     "height": 36
+    },
+    "toolbarSymbolButtonInteractionArea": {
+     "width": 44,
+     "height": 44
+    },
+    "toolbarSymbolButtonSwiftUIFrame": {
+     "width": 35.33,
+     "height": 36
+    },
+    "toolbarSymbolImage": {
+     "width": 23.33,
+     "height": 22
+    },
+    "toolbarTextButtonEdit": {
+     "width": 54.33,
+     "height": 36
+    },
+    "toolbarBarItems": [
+     {
+      "width": 36,
+      "height": 36
+     },
+     {
+      "width": 54.33,
+      "height": 36
+     }
+    ],
+    "trailingItemInsetFromScreenEdge": 24
+   },
+   "tabBar": {
+    "position": "bottom",
+    "addedToBottomInset": 49,
+    "addedToTopInset": 0,
+    "containers": [
+     {
+      "class": "_UIBottomTabBarGroupView",
+      "frame": {
+       "height": 83,
+       "width": 440,
+       "x": 0,
+       "y": 873
+      }
+     }
+    ],
+    "uiTabBarFrame": {
+     "height": 83,
+     "width": 440,
+     "x": 0,
+     "y": 873
+    },
+    "platterFrame": {
+     "height": 62,
+     "width": 398,
+     "x": 21,
+     "y": 873
+    },
+    "tabButton": {
+     "width": 107.5,
+     "height": 54
+    },
+    "labelFontPointSize": 10,
+    "labels": [
+     {
+      "text": "Home",
+      "frame": {
+       "height": 12,
+       "width": 29.33,
+       "x": 64,
+       "y": 912
+      },
+      "fontPointSize": 10
+     },
+     {
+      "text": "Search",
+      "frame": {
+       "height": 12,
+       "width": 35,
+       "x": 155.5,
+       "y": 912
+      },
+      "fontPointSize": 10
+     },
+     {
+      "text": "Library",
+      "frame": {
+       "height": 12,
+       "width": 35.67,
+       "x": 249.33,
+       "y": 912
+      },
+      "fontPointSize": 10
+     },
+     {
+      "text": "Settings",
+      "frame": {
+       "height": 12,
+       "width": 42.33,
+       "x": 340.17,
+       "y": 912
+      },
+      "fontPointSize": 10
+     }
+    ]
+   },
+   "list": {
+    "defaultMinListRowHeight": 52,
+    "insetGrouped": {
+     "oneLineRowHeight": 52,
+     "titleSubtitleRowHeight": 70.67,
+     "rowFrameLeading": 20,
+     "rowWidth": 400,
+     "contentLeadingFromScreenEdge": 40,
+     "sectionHeaderHeight": 40.33,
+     "sectionHeaderTextLeading": 40
+    },
+    "plain": {
+     "oneLineRowHeight": 52,
+     "titleSubtitleRowHeight": 70.67,
+     "rowFrameLeading": 0,
+     "rowWidth": 440,
+     "contentLeadingFromScreenEdge": 20,
+     "sectionHeaderHeight": 40.33,
+     "sectionHeaderTextLeading": 20
+    },
+    "sidebar": {
+     "oneLineRowHeight": 52,
+     "titleSubtitleRowHeight": 70.67,
+     "rowFrameLeading": 20,
+     "rowWidth": 400,
+     "contentLeadingFromScreenEdge": 40,
+     "sectionHeaderHeight": 40.33,
+     "sectionHeaderTextLeading": 40
+    }
+   },
+   "controls": {
+    "button.bordered": {
+     "small": {
+      "width": 65.67,
+      "height": 28
+     },
+     "regular": {
+      "width": 75,
+      "height": 34.33
+     },
+     "large": {
+      "width": 91,
+      "height": 50.33
+     },
+     "extraLarge": {
+      "width": 91,
+      "height": 50.33
+     }
+    },
+    "button.borderedProminent": {
+     "small": {
+      "width": 65.67,
+      "height": 28
+     },
+     "regular": {
+      "width": 75,
+      "height": 34.33
+     },
+     "large": {
+      "width": 91,
+      "height": 50.33
+     },
+     "extraLarge": {
+      "width": 91,
+      "height": 50.33
+     }
+    },
+    "toggle": {
+     "width": 61,
+     "height": 28
+    },
+    "stepper": {
+     "width": 94,
+     "height": 32
+    },
+    "progressCircular": {
+     "width": 20,
+     "height": 20
+    },
+    "slider": {
+     "height": 31,
+     "widthGiven": 408
+    },
+    "segmented": {
+     "height": 31,
+     "widthGiven": 408
+    },
+    "textFieldRoundedBorder": {
+     "height": 34,
+     "widthGiven": 408
+    },
+    "progressLinear": {
+     "height": 4,
+     "widthGiven": 408
+    }
+   },
+   "search": {
+    "searchTextField": {
+     "height": 28,
+     "width": 384,
+     "x": 28,
+     "y": 890
+    },
+    "tree": [
+     {
+      "class": "UIKitCorePlatformViewHost<PlatformViewRepresentableAdaptor<InlineSearchBarViewRepresentation>>",
+      "frame": {
+       "height": 28,
+       "width": 384,
+       "x": 28,
+       "y": 890
+      }
+     },
+     {
+      "class": "UISearchBarTextField",
+      "frame": {
+       "height": 28,
+       "width": 384,
+       "x": 28,
+       "y": 890
+      }
+     },
+     {
+      "class": "UISearchBarTextFieldLabel",
+      "frame": {
+       "height": 20.33,
+       "width": 54.67,
+       "x": 68.67,
+       "y": 894
+      }
+     }
+    ]
+   },
+   "sheet": {
+    "medium": {
+     "presentedViewFrame": {
+      "height": 496.92,
+      "width": 424,
+      "x": 8,
+      "y": 451.08
+     },
+     "visibleHeight": 496.92,
+     "gapToScreenBottom": 8.0,
+     "frameOfPresentedViewInContainer": {
+      "height": 515.67,
+      "width": 440,
+      "x": 0,
+      "y": 440.33
+     },
+     "swiftUIContentSize": {
+      "width": 424,
+      "height": 464.15
+     }
+    },
+    "large": {
+     "presentedViewFrame": {
+      "height": 894,
+      "width": 440,
+      "x": 0,
+      "y": 62
+     },
+     "topGap": 62,
+     "frameOfPresentedViewInContainer": {
+      "height": 894,
+      "width": 440,
+      "x": 0,
+      "y": 62
+     },
+     "swiftUIContentSize": {
+      "width": 440,
+      "height": 860
+     }
+    }
+   }
+  },
+  "iPhone Duo (outer screen, closed)": {
+   "screen": {
+    "width": 466,
+    "height": 678,
+    "scale": 3
+   },
+   "safeAreaNoBars": {
+    "bottom": 34,
+    "leading": 0,
+    "top": 0,
+    "trailing": 84
+   },
+   "windowSafeAreaInsets": {
+    "bottom": 34,
+    "leading": 0,
+    "top": 0,
+    "trailing": 84
+   },
+   "contentSizeCategory": "UICTContentSizeCategoryL",
+   "dynamicTypeSize": "large",
+   "interfaceOrientationRaw": 1,
+   "navigationBar": {
+    "inlineBarHeight": 58,
+    "inlineAddedToTopInset": 82,
+    "largeBarHeight": 58,
+    "largeAddedToTopInset": 82,
+    "inlineTitleFontPointSize": 17,
+    "largeTitleFontPointSize": 28,
+    "toolbarSymbolButton": null,
+    "toolbarSymbolButtonInteractionArea": null,
+    "toolbarSymbolButtonSwiftUIFrame": {
+     "width": 33.33,
+     "height": 36
+    },
+    "toolbarSymbolImage": {
+     "width": 23.33,
+     "height": 22
+    },
+    "toolbarTextButtonEdit": {
+     "width": 54.33,
+     "height": 36
+    },
+    "toolbarBarItems": [
+     {
+      "width": 54.33,
+      "height": 36
+     }
+    ],
+    "trailingItemInsetFromScreenEdge": []
+   },
+   "tabBar": {
+    "position": "bottom",
+    "addedToBottomInset": 0,
+    "addedToTopInset": 0,
+    "containers": [
+     {
+      "class": "_UITabBarExpansionPlatterContainer",
+      "frame": {
+       "height": 212,
+       "width": 48,
+       "x": 394,
+       "y": 442
+      }
+     },
+     {
+      "class": "UITabBar",
+      "frame": {
+       "height": 678,
+       "width": 69,
+       "x": 397,
+       "y": 0
+      }
+     }
+    ],
+    "uiTabBarFrame": {
+     "height": 678,
+     "width": 69,
+     "x": 397,
+     "y": 0
+    },
+    "platterFrame": {
+     "height": 212,
+     "width": 48,
+     "x": 394,
+     "y": 442
+    },
+    "tabButton": {
+     "width": 44,
+     "height": 58
+    },
+    "labelFontPointSize": null,
+    "labels": []
+   },
+   "list": {
+    "defaultMinListRowHeight": 52,
+    "insetGrouped": {
+     "oneLineRowHeight": 52,
+     "titleSubtitleRowHeight": 70.67,
+     "rowFrameLeading": 20,
+     "rowWidth": 362,
+     "contentLeadingFromScreenEdge": 40,
+     "sectionHeaderHeight": 40.33,
+     "sectionHeaderTextLeading": 40
+    },
+    "plain": {
+     "oneLineRowHeight": 52,
+     "titleSubtitleRowHeight": 70.67,
+     "rowFrameLeading": 0,
+     "rowWidth": 466,
+     "contentLeadingFromScreenEdge": 20,
+     "sectionHeaderHeight": 40.33,
+     "sectionHeaderTextLeading": 20
+    },
+    "sidebar": {
+     "oneLineRowHeight": 52,
+     "titleSubtitleRowHeight": 70.67,
+     "rowFrameLeading": 20,
+     "rowWidth": 362,
+     "contentLeadingFromScreenEdge": 40,
+     "sectionHeaderHeight": 40.33,
+     "sectionHeaderTextLeading": 40
+    }
+   },
+   "controls": {
+    "button.bordered": {
+     "small": {
+      "width": 65.67,
+      "height": 28
+     },
+     "regular": {
+      "width": 75,
+      "height": 34.33
+     },
+     "large": {
+      "width": 91,
+      "height": 50.33
+     },
+     "extraLarge": {
+      "width": 91,
+      "height": 50.33
+     }
+    },
+    "button.borderedProminent": {
+     "small": {
+      "width": 65.67,
+      "height": 28
+     },
+     "regular": {
+      "width": 75,
+      "height": 34.33
+     },
+     "large": {
+      "width": 91,
+      "height": 50.33
+     },
+     "extraLarge": {
+      "width": 91,
+      "height": 50.33
+     }
+    },
+    "toggle": {
+     "width": 61,
+     "height": 28
+    },
+    "stepper": {
+     "width": 94,
+     "height": 32
+    },
+    "progressCircular": {
+     "width": 20,
+     "height": 20
+    },
+    "slider": {
+     "height": 31,
+     "widthGiven": 350
+    },
+    "segmented": {
+     "height": 31,
+     "widthGiven": 350
+    },
+    "textFieldRoundedBorder": {
+     "height": 34,
+     "widthGiven": 350
+    },
+    "progressLinear": {
+     "height": 4,
+     "widthGiven": 350
+    }
+   },
+   "search": {
+    "searchTextField": null,
+    "tree": []
+   },
+   "sheet": {
+    "medium": {
+     "presentedViewFrame": {
+      "height": 390,
+      "width": 450,
+      "x": 8,
+      "y": 280
+     },
+     "visibleHeight": 390,
+     "gapToScreenBottom": 8,
+     "frameOfPresentedViewInContainer": {
+      "height": 390,
+      "width": 450,
+      "x": 8,
+      "y": 288
+     },
+     "swiftUIContentSize": {
+      "width": 374,
+      "height": 356
+     }
+    },
+    "large": {
+     "presentedViewFrame": {
+      "height": 670,
+      "width": 450,
+      "x": 8,
+      "y": 8
+     },
+     "topGap": 8,
+     "frameOfPresentedViewInContainer": {
+      "height": 670,
+      "width": 450,
+      "x": 8,
+      "y": 8
+     },
+     "swiftUIContentSize": {
+      "width": 374,
+      "height": 636
+     }
+    }
+   },
+   "outerScreenLayout": {
+    "note": "Measured, and seen in a screenshot: in portrait the outer screen keeps a vertical column on the trailing side (window safe area trailing 84). The status bar, the leading toolbar item and the tab bar sit in that column; the title is leading-aligned in a 58 pt bar that starts at y 24.",
+    "navigationBarFrame": {
+     "x": 0,
+     "y": 24,
+     "width": 466,
+     "height": 58
+    },
+    "contentTopInsetWithNavigationStack": 82,
+    "largeTitleMode": "no separate large-title row: the bar stays 58 pt and the title is 28 pt instead of 17 pt",
+    "toolbarTextButtonEdit": {
+     "width": 54.33,
+     "height": 36
+    },
+    "toolbarTextButtonInteractionArea": {
+     "width": 62.33,
+     "height": 48
+    },
+    "tabBar": "vertical, on the trailing side: UITabBar 69 x 678 at x 397; glass platter 48 x 212 at (394, 442); each tab button 44 x 58; adds nothing to the content's insets beyond the trailing 84",
+    "toolbarSymbolButtonTrailing": "not found in the navigation bar's view tree: the item is drawn in the trailing column, which the probe does not read",
+    "searchField": "no UISearchTextField was found on screen with .searchable in a NavigationStack"
+   }
+  },
+  "iPad (A16)": {
+   "screen": {
+    "width": 820,
+    "height": 1180,
+    "scale": 2
+   },
+   "safeAreaNoBars": {
+    "bottom": 20,
+    "leading": 0,
+    "top": 32,
+    "trailing": 0
+   },
+   "windowSafeAreaInsets": {
+    "bottom": 20,
+    "leading": 0,
+    "top": 32,
+    "trailing": 0
+   },
+   "contentSizeCategory": "UICTContentSizeCategoryL",
+   "dynamicTypeSize": "large",
+   "interfaceOrientationRaw": 1,
+   "navigationBar": {
+    "inlineBarHeight": 54,
+    "inlineAddedToTopInset": 54,
+    "largeBarHeight": 106,
+    "largeAddedToTopInset": 106,
+    "inlineTitleFontPointSize": 17,
+    "largeTitleFontPointSize": 34,
+    "toolbarSymbolButton": {
+     "width": 36,
+     "height": 36
+    },
+    "toolbarSymbolButtonInteractionArea": {
+     "width": 44,
+     "height": 44
+    },
+    "toolbarSymbolButtonSwiftUIFrame": {
+     "width": 35,
+     "height": 36
+    },
+    "toolbarSymbolImage": {
+     "width": 23,
+     "height": 22
+    },
+    "toolbarTextButtonEdit": {
+     "width": 54.5,
+     "height": 36
+    },
+    "toolbarBarItems": [
+     {
+      "width": 36,
+      "height": 36
+     },
+     {
+      "width": 54.5,
+      "height": 36
+     }
+    ],
+    "trailingItemInsetFromScreenEdge": 14
+   },
+   "tabBar": {
+    "position": "top",
+    "addedToBottomInset": 0,
+    "addedToTopInset": 64,
+    "containers": [
+     {
+      "class": "_UIFloatingTabBar",
+      "frame": {
+       "height": 44,
+       "width": 820,
+       "x": 0,
+       "y": 32
+      }
+     }
+    ],
+    "uiTabBarFrame": null,
+    "platterFrame": {
+     "height": 44,
+     "width": 357.5,
+     "x": 231.25,
+     "y": 32
+    },
+    "tabButton": {
+     "width": 78.5,
+     "height": 36
+    },
+    "labelFontPointSize": 17,
+    "labels": [
+     {
+      "text": "Home",
+      "frame": {
+       "height": 20.5,
+       "width": 47.5,
+       "x": 250.75,
+       "y": 44
+      },
+      "fontPointSize": 17
+     },
+     {
+      "text": "Search",
+      "frame": {
+       "height": 20.5,
+       "width": 55,
+       "x": 329.75,
+       "y": 44
+      },
+      "fontPointSize": 17
+     },
+     {
+      "text": "Library",
+      "frame": {
+       "height": 20.5,
+       "width": 55,
+       "x": 416.75,
+       "y": 44
+      },
+      "fontPointSize": 17
+     },
+     {
+      "text": "Settings",
+      "frame": {
+       "height": 20.5,
+       "width": 65,
+       "x": 503.75,
+       "y": 44
+      },
+      "fontPointSize": 17
+     }
+    ]
+   },
+   "list": {
+    "defaultMinListRowHeight": 52,
+    "insetGrouped": {
+     "oneLineRowHeight": 52,
+     "titleSubtitleRowHeight": 71,
+     "rowFrameLeading": 20,
+     "rowWidth": 780,
+     "contentLeadingFromScreenEdge": 40,
+     "sectionHeaderHeight": 40.5,
+     "sectionHeaderTextLeading": 40
+    },
+    "plain": {
+     "oneLineRowHeight": 52,
+     "titleSubtitleRowHeight": 71,
+     "rowFrameLeading": 0,
+     "rowWidth": 820,
+     "contentLeadingFromScreenEdge": 20,
+     "sectionHeaderHeight": 40.5,
+     "sectionHeaderTextLeading": 20
+    },
+    "sidebar": {
+     "oneLineRowHeight": 52,
+     "titleSubtitleRowHeight": 71,
+     "rowFrameLeading": 20,
+     "rowWidth": 780,
+     "contentLeadingFromScreenEdge": 40,
+     "sectionHeaderHeight": 40.5,
+     "sectionHeaderTextLeading": 40
+    }
+   },
+   "controls": {
+    "button.bordered": {
+     "small": {
+      "width": 66,
+      "height": 28
+     },
+     "regular": {
+      "width": 75,
+      "height": 34.5
+     },
+     "large": {
+      "width": 91,
+      "height": 50.5
+     },
+     "extraLarge": {
+      "width": 91,
+      "height": 50.5
+     }
+    },
+    "button.borderedProminent": {
+     "small": {
+      "width": 66,
+      "height": 28
+     },
+     "regular": {
+      "width": 75,
+      "height": 34.5
+     },
+     "large": {
+      "width": 91,
+      "height": 50.5
+     },
+     "extraLarge": {
+      "width": 91,
+      "height": 50.5
+     }
+    },
+    "toggle": {
+     "width": 61,
+     "height": 28
+    },
+    "stepper": {
+     "width": 94,
+     "height": 32
+    },
+    "progressCircular": {
+     "width": 20,
+     "height": 20
+    },
+    "slider": {
+     "height": 31,
+     "widthGiven": 788
+    },
+    "segmented": {
+     "height": 31,
+     "widthGiven": 788
+    },
+    "textFieldRoundedBorder": {
+     "height": 34,
+     "widthGiven": 788
+    },
+    "progressLinear": {
+     "height": 4,
+     "widthGiven": 788
+    }
+   },
+   "search": {
+    "searchTextField": {
+     "height": 44,
+     "width": 240,
+     "x": 570,
+     "y": 32
+    },
+    "tree": [
+     {
+      "class": "UIKitSearchBar",
+      "frame": {
+       "height": 44,
+       "width": 240,
+       "x": 570,
+       "y": 32
+      }
+     },
+     {
+      "class": "UISearchBarBackground",
+      "frame": {
+       "height": 44,
+       "width": 240,
+       "x": 570,
+       "y": 32
+      }
+     },
+     {
+      "class": "_UISearchBarSearchContainerView",
+      "frame": {
+       "height": 44,
+       "width": 240,
+       "x": 570,
+       "y": 32
+      }
+     },
+     {
+      "class": "UISearchBarTextField",
+      "frame": {
+       "height": 44,
+       "width": 240,
+       "x": 570,
+       "y": 32
+      }
+     },
+     {
+      "class": "UISearchBarTextFieldLabel",
+      "frame": {
+       "height": 20.5,
+       "width": 55,
+       "x": 609.5,
+       "y": 44
+      }
+     }
+    ]
+   },
+   "sheet": {
+    "medium": {
+     "presentedViewFrame": {
+      "height": 369.5,
+      "width": 580,
+      "x": 120,
+      "y": 550.5
+     },
+     "visibleHeight": 369.5,
+     "gapToScreenBottom": 260.0,
+     "frameOfPresentedViewInContainer": {
+      "height": 369.5,
+      "width": 580,
+      "x": 120,
+      "y": 550.5
+     },
+     "swiftUIContentSize": {
+      "width": 580,
+      "height": 369.5
+     }
+    },
+    "large": {
+     "presentedViewFrame": {
+      "height": 660,
+      "width": 580,
+      "x": 120,
+      "y": 260
+     },
+     "topGap": 260,
+     "frameOfPresentedViewInContainer": {
+      "height": 660,
+      "width": 580,
+      "x": 120,
+      "y": 260
+     },
+     "swiftUIContentSize": {
+      "width": 580,
+      "height": 660
+     }
+    }
+   }
+  },
+  "iPad mini (A20 Pro)": {
+   "screen": {
+    "width": 756,
+    "height": 1158,
+    "scale": 2
+   },
+   "safeAreaNoBars": {
+    "bottom": 20,
+    "leading": 0,
+    "top": 32,
+    "trailing": 0
+   },
+   "windowSafeAreaInsets": {
+    "bottom": 20,
+    "leading": 0,
+    "top": 32,
+    "trailing": 0
+   },
+   "contentSizeCategory": "UICTContentSizeCategoryL",
+   "dynamicTypeSize": "large",
+   "interfaceOrientationRaw": 1,
+   "navigationBar": {
+    "inlineBarHeight": 54,
+    "inlineAddedToTopInset": 54,
+    "largeBarHeight": 106,
+    "largeAddedToTopInset": 106,
+    "inlineTitleFontPointSize": 17,
+    "largeTitleFontPointSize": 34,
+    "toolbarSymbolButton": {
+     "width": 36,
+     "height": 36
+    },
+    "toolbarSymbolButtonInteractionArea": {
+     "width": 44,
+     "height": 44
+    },
+    "toolbarSymbolButtonSwiftUIFrame": {
+     "width": 35,
+     "height": 36
+    },
+    "toolbarSymbolImage": {
+     "width": 23,
+     "height": 22
+    },
+    "toolbarTextButtonEdit": {
+     "width": 54.5,
+     "height": 36
+    },
+    "toolbarBarItems": [
+     {
+      "width": 36,
+      "height": 36
+     },
+     {
+      "width": 54.5,
+      "height": 36
+     }
+    ],
+    "trailingItemInsetFromScreenEdge": 14
+   },
+   "tabBar": {
+    "position": "top",
+    "addedToBottomInset": 0,
+    "addedToTopInset": 64,
+    "containers": [
+     {
+      "class": "_UIFloatingTabBar",
+      "frame": {
+       "height": 44,
+       "width": 756,
+       "x": 0,
+       "y": 32
+      }
+     }
+    ],
+    "uiTabBarFrame": null,
+    "platterFrame": {
+     "height": 44,
+     "width": 357.5,
+     "x": 199.25,
+     "y": 32
+    },
+    "tabButton": {
+     "width": 78.5,
+     "height": 36
+    },
+    "labelFontPointSize": 17,
+    "labels": [
+     {
+      "text": "Home",
+      "frame": {
+       "height": 20.5,
+       "width": 47.5,
+       "x": 218.75,
+       "y": 44
+      },
+      "fontPointSize": 17
+     },
+     {
+      "text": "Search",
+      "frame": {
+       "height": 20.5,
+       "width": 55,
+       "x": 297.75,
+       "y": 44
+      },
+      "fontPointSize": 17
+     },
+     {
+      "text": "Library",
+      "frame": {
+       "height": 20.5,
+       "width": 55,
+       "x": 384.75,
+       "y": 44
+      },
+      "fontPointSize": 17
+     },
+     {
+      "text": "Settings",
+      "frame": {
+       "height": 20.5,
+       "width": 65,
+       "x": 471.75,
+       "y": 44
+      },
+      "fontPointSize": 17
+     }
+    ]
+   },
+   "list": {
+    "defaultMinListRowHeight": 52,
+    "insetGrouped": {
+     "oneLineRowHeight": 52,
+     "titleSubtitleRowHeight": 71,
+     "rowFrameLeading": 20,
+     "rowWidth": 716,
+     "contentLeadingFromScreenEdge": 40,
+     "sectionHeaderHeight": 40.5,
+     "sectionHeaderTextLeading": 40
+    },
+    "plain": {
+     "oneLineRowHeight": 52,
+     "titleSubtitleRowHeight": 71,
+     "rowFrameLeading": 0,
+     "rowWidth": 756,
+     "contentLeadingFromScreenEdge": 20,
+     "sectionHeaderHeight": 40.5,
+     "sectionHeaderTextLeading": 20
+    },
+    "sidebar": {
+     "oneLineRowHeight": 52,
+     "titleSubtitleRowHeight": 71,
+     "rowFrameLeading": 20,
+     "rowWidth": 716,
+     "contentLeadingFromScreenEdge": 40,
+     "sectionHeaderHeight": 40.5,
+     "sectionHeaderTextLeading": 40
+    }
+   },
+   "controls": {
+    "button.bordered": {
+     "small": {
+      "width": 66,
+      "height": 28
+     },
+     "regular": {
+      "width": 75,
+      "height": 34.5
+     },
+     "large": {
+      "width": 91,
+      "height": 50.5
+     },
+     "extraLarge": {
+      "width": 91,
+      "height": 50.5
+     }
+    },
+    "button.borderedProminent": {
+     "small": {
+      "width": 66,
+      "height": 28
+     },
+     "regular": {
+      "width": 75,
+      "height": 34.5
+     },
+     "large": {
+      "width": 91,
+      "height": 50.5
+     },
+     "extraLarge": {
+      "width": 91,
+      "height": 50.5
+     }
+    },
+    "toggle": {
+     "width": 61,
+     "height": 28
+    },
+    "stepper": {
+     "width": 94,
+     "height": 32
+    },
+    "progressCircular": {
+     "width": 20,
+     "height": 20
+    },
+    "slider": {
+     "height": 31,
+     "widthGiven": 724
+    },
+    "segmented": {
+     "height": 31,
+     "widthGiven": 724
+    },
+    "textFieldRoundedBorder": {
+     "height": 34,
+     "widthGiven": 724
+    },
+    "progressLinear": {
+     "height": 4,
+     "widthGiven": 724
+    }
+   },
+   "search": {
+    "searchTextField": {
+     "height": 44,
+     "width": 240,
+     "x": 506,
+     "y": 32
+    },
+    "tree": [
+     {
+      "class": "UIKitSearchBar",
+      "frame": {
+       "height": 44,
+       "width": 240,
+       "x": 506,
+       "y": 32
+      }
+     },
+     {
+      "class": "UISearchBarBackground",
+      "frame": {
+       "height": 44,
+       "width": 240,
+       "x": 506,
+       "y": 32
+      }
+     },
+     {
+      "class": "_UISearchBarSearchContainerView",
+      "frame": {
+       "height": 44,
+       "width": 240,
+       "x": 506,
+       "y": 32
+      }
+     },
+     {
+      "class": "UISearchBarTextField",
+      "frame": {
+       "height": 44,
+       "width": 240,
+       "x": 506,
+       "y": 32
+      }
+     },
+     {
+      "class": "UISearchBarTextFieldLabel",
+      "frame": {
+       "height": 20.5,
+       "width": 55,
+       "x": 545.5,
+       "y": 44
+      }
+     }
+    ]
+   },
+   "sheet": {
+    "medium": {
+     "presentedViewFrame": {
+      "height": 369.5,
+      "width": 580,
+      "x": 88,
+      "y": 539.5
+     },
+     "visibleHeight": 369.5,
+     "gapToScreenBottom": 249.0,
+     "frameOfPresentedViewInContainer": {
+      "height": 369.5,
+      "width": 580,
+      "x": 88,
+      "y": 539.5
+     },
+     "swiftUIContentSize": {
+      "width": 580,
+      "height": 369.5
+     }
+    },
+    "large": {
+     "presentedViewFrame": {
+      "height": 660,
+      "width": 580,
+      "x": 88,
+      "y": 249
+     },
+     "topGap": 249,
+     "frameOfPresentedViewInContainer": {
+      "height": 660,
+      "width": 580,
+      "x": 88,
+      "y": 249
+     },
+     "swiftUIContentSize": {
+      "width": 580,
+      "height": 660
+     }
+    }
+   }
+  }
+ },
+ "ios-accessibility-xxxl": {
+  "device": "iPhone 18 Pro",
+  "contentSizeCategory": "UICTContentSizeCategoryAccessibilityXXXL",
+  "dynamicTypeSize": "accessibility5",
+  "navigationBar": {
+   "inlineBarHeight": 54,
+   "inlineAddedToTopInset": 54,
+   "largeBarHeight": 127,
+   "largeAddedToTopInset": 127,
+   "inlineTitleFontPointSize": 21,
+   "largeTitleFontPointSize": 60,
+   "toolbarSymbolButton": {
+    "width": 40.67,
+    "height": 36
+   },
+   "toolbarSymbolButtonInteractionArea": {
+    "width": 48.67,
+    "height": 44
+   },
+   "toolbarSymbolButtonSwiftUIFrame": {
+    "width": 40.67,
+    "height": 36
+   },
+   "toolbarSymbolImage": {
+    "width": 28.67,
+    "height": 26.67
+   },
+   "toolbarTextButtonEdit": {
+    "width": 60.33,
+    "height": 36
+   },
+   "toolbarBarItems": [
+    {
+     "width": 39.67,
+     "height": 36
+    },
+    {
+     "width": 60.33,
+     "height": 36
+    }
+   ],
+   "trailingItemInsetFromScreenEdge": 20.0
+  },
+  "tabBar": {
+   "position": "bottom",
+   "addedToBottomInset": 49,
+   "addedToTopInset": 0,
+   "containers": [
+    {
+     "class": "_UIBottomTabBarGroupView",
+     "frame": {
+      "height": 83,
+      "width": 402,
+      "x": 0,
+      "y": 791
+     }
+    }
+   ],
+   "uiTabBarFrame": {
+    "height": 83,
+    "width": 402,
+    "x": 0,
+    "y": 791
+   },
+   "platterFrame": {
+    "height": 62,
+    "width": 360,
+    "x": 21,
+    "y": 791
+   },
+   "tabButton": {
+    "width": 98,
+    "height": 54
+   },
+   "labelFontPointSize": 10,
+   "labels": [
+    {
+     "text": "Home",
+     "frame": {
+      "height": 12,
+      "width": 29.33,
+      "x": 59.33,
+      "y": 830
+     },
+     "fontPointSize": 10
+    },
+    {
+     "text": "Search",
+     "frame": {
+      "height": 12,
+      "width": 35,
+      "x": 141.33,
+      "y": 830
+     },
+     "fontPointSize": 10
+    },
+    {
+     "text": "Library",
+     "frame": {
+      "height": 12,
+      "width": 35.67,
+      "x": 225.67,
+      "y": 830
+     },
+     "fontPointSize": 10
+    },
+    {
+     "text": "Settings",
+     "frame": {
+      "height": 12,
+      "width": 42.33,
+      "x": 307,
+      "y": 830
+     },
+     "fontPointSize": 10
+    }
+   ]
+  },
+  "list": {
+   "defaultMinListRowHeight": 59,
+   "insetGrouped": {
+    "oneLineRowHeight": 93.33,
+    "titleSubtitleRowHeight": 151.67,
+    "rowFrameLeading": 16,
+    "rowWidth": 370,
+    "contentLeadingFromScreenEdge": 36,
+    "sectionHeaderHeight": 83.33,
+    "sectionHeaderTextLeading": 36
+   },
+   "plain": {
+    "oneLineRowHeight": 93.33,
+    "titleSubtitleRowHeight": 151.67,
+    "rowFrameLeading": 0,
+    "rowWidth": 402,
+    "contentLeadingFromScreenEdge": 16,
+    "sectionHeaderHeight": 83.33,
+    "sectionHeaderTextLeading": 16
+   },
+   "sidebar": {
+    "oneLineRowHeight": 93.33,
+    "titleSubtitleRowHeight": 151.67,
+    "rowFrameLeading": 16,
+    "rowWidth": 370,
+    "contentLeadingFromScreenEdge": 36,
+    "sectionHeaderHeight": 83.33,
+    "sectionHeaderTextLeading": 36
+   }
+  },
+  "answer": {
+   "inlineNavigationTitleGrows": "yes, a little: 17 pt -> 21 pt; the bar stays 54 pt (screenshot compared)",
+   "largeTitleGrows": "yes: 34 pt -> 60 pt; the bar grows from 106 to 127 pt",
+   "toolbarButtonsGrow": "yes, in width only: Edit 54.33 -> 60.33 wide, the symbol button 36 -> 40.67 wide (symbol 23.33x22 -> 28.67x26.67); the height stays 36 (screenshot compared)",
+   "tabBarLabelsGrow": "no: labels stay 10 pt and the bar stays 83 pt; the default and AX XXXL screenshots of the tab bar are byte-identical",
+   "how": "launch argument -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXXXL; UIApplication.preferredContentSizeCategory read back UICTContentSizeCategoryAccessibilityXXXL and SwiftUI dynamicTypeSize accessibility5; screenshots with simctl io screenshot"
+  },
+  "controlsNote": "At AX XXXL the bordered buttons measured 68.67 (small), 77.33 (regular), 93.33 (large and extraLarge) tall; roundedBorder TextField 72; circular ProgressView 56.33; Toggle, Stepper, Slider and segmented Picker did not change (28, 32, 31, 31)",
+  "searchFieldHeight": 33,
+  "controlSizeNote": "On every iOS device controlSize .extraLarge measured the same as .large (50.33 pt, 50.5 on iPad), in both iPhone 18 Pro runs."
+ },
+ "macos": {
+  "screen": {
+   "height": 900,
+   "width": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "menuBar": {
+   "mainMenuMenuBarHeight": 30,
+   "statusBarThickness": 22,
+   "screenMinusVisibleFrameHeight": 30
+  },
+  "windowTopArea": {
+   "unifiedToolbar": 52,
+   "unifiedToolbarInSplitViewWindow": 52,
+   "unifiedCompactToolbar": 40,
+   "titleBarNoToolbar": 32,
+   "note": "window frame height minus contentLayoutRect height; matches the SwiftUI top safe-area inset"
+  },
+  "toolbarSymbolButton": {
+   "unified": {
+    "width": 36,
+    "height": 36
+   },
+   "unifiedCompact": {
+    "width": 24,
+    "height": 24
+   }
+  },
+  "list": {
+   "sidebarRowHeight": 32,
+   "sidebarRows": [
+    {
+     "height": 19,
+     "width": 144,
+     "x": 0,
+     "y": 0
+    },
+    {
+     "height": 32,
+     "width": 144,
+     "x": 0,
+     "y": 19
+    },
+    {
+     "height": 32,
+     "width": 144,
+     "x": 0,
+     "y": 51
+    },
+    {
+     "height": 32,
+     "width": 144,
+     "x": 0,
+     "y": 83
+    }
+   ],
+   "sidebarRowContentLeading": 16,
+   "sidebarDefaultWidth": 144,
+   "plainRowHeight": 24,
+   "plainRows": [
+    {
+     "height": 24,
+     "width": 900,
+     "x": 0,
+     "y": 0
+    },
+    {
+     "height": 24,
+     "width": 900,
+     "x": 0,
+     "y": 24
+    },
+    {
+     "height": 24,
+     "width": 900,
+     "x": 0,
+     "y": 48
+    }
+   ],
+   "plainRowContentLeading": 8
+  },
+  "controls": {
+   "button": {
+    "small": {
+     "width": 55,
+     "height": 20
+    },
+    "regular": {
+     "width": 64.5,
+     "height": 24
+    },
+    "large": {
+     "width": 68.5,
+     "height": 28
+    }
+   },
+   "buttonBorderedProminent": {
+    "small": {
+     "width": 55,
+     "height": 20
+    },
+    "regular": {
+     "width": 64.5,
+     "height": 24
+    },
+    "large": {
+     "width": 68.5,
+     "height": 28
+    }
+   },
+   "toggleSwitch": {
+    "small": {
+     "width": 44,
+     "height": 20
+    },
+    "regular": {
+     "width": 54,
+     "height": 24
+    },
+    "large": {
+     "width": 64,
+     "height": 28
+    }
+   },
+   "toggleCheckbox": {
+    "small": {
+     "width": 14,
+     "height": 14
+    },
+    "regular": {
+     "width": 16,
+     "height": 16
+    },
+    "large": {
+     "width": 18,
+     "height": 18
+    }
+   },
+   "pickerMenu": {
+    "small": {
+     "width": 61,
+     "height": 20
+    },
+    "regular": {
+     "width": 72.5,
+     "height": 24
+    },
+    "large": {
+     "width": 80.5,
+     "height": 28
+    }
+   },
+   "pickerSegmented": {
+    "small": {
+     "width": 83,
+     "height": 20
+    },
+    "regular": {
+     "width": 98,
+     "height": 24
+    },
+    "large": {
+     "width": 106,
+     "height": 28
+    }
+   },
+   "stepper": {
+    "small": {
+     "width": 17,
+     "height": 20
+    },
+    "regular": {
+     "width": 20,
+     "height": 24
+    },
+    "large": {
+     "width": 23,
+     "height": 28
+    }
+   },
+   "textField": {
+    "small": {
+     "height": 21,
+     "widthGiven": 120
+    },
+    "regular": {
+     "height": 24,
+     "widthGiven": 120
+    },
+    "large": {
+     "height": 24,
+     "widthGiven": 120
+    }
+   },
+   "slider": {
+    "small": {
+     "height": 14,
+     "widthGiven": 120
+    },
+    "regular": {
+     "height": 16,
+     "widthGiven": 120
+    },
+    "large": {
+     "height": 20,
+     "widthGiven": 120
+    }
+   }
+  },
+  "measuredOn": "this Mac, macOS 27 (Darwin 27.0.0), main screen 1440 x 900 points",
+  "controlsNote": "TextField and Slider are given a width of 120; heights are their own. Button is the default style (.automatic).",
+  "notes": "mainMenu.menuBarHeight and screen minus visibleFrame both read 30; NSStatusBar.system.thickness reads 22 (status item thickness, not the bar's height). The default sidebar width (144) is the width SwiftUI gave in a 1100 pt window.",
+  "rerun": "Probe run twice; every size matched except the toolbar button in the NavigationSplitView window: 36 x 36 in run 1, 13.5 x 12.5 at (11.25, 11.75) in run 2 (likely a different placement or only the glyph); the two plain-window values (unified 36 x 36, unifiedCompact 24 x 24) matched in both runs. TextField large measured 24, the same as regular, in both runs."
+ },
+ "notMeasured": [
+  {
+   "what": "iPhone Duo inner screen (open posture): every value",
+   "why": "simctl and devicectl have no posture or hinge command on this machine (simctl help, devicectl device --help searched); the simulator MCP tool's set_posture needs the owner's per-device access grant, which went unanswered twice. devicectl reported the outer display active (1398x2034 px, 3x) and the inner one inactive (2007x2853 px, rot90). Not guessed."
+  },
+  {
+   "what": "iPhone Duo outer screen: size of the trailing toolbar symbol button and the search field",
+   "why": "drawn in the trailing column outside the UINavigationBar subtree the probe reads; no UISearchTextField found"
+  },
+  {
+   "what": "The visible glass button behind the search field on iPhone (its full height)",
+   "why": "the probe found only the UISearchBarTextField (28 pt tall at default size, 33 pt at AX XXXL) at the bottom; the glass container around it was not identified"
+  },
+  {
+   "what": "Sheet corner radius, glass platter corner radii",
+   "why": "not asked and not exposed as frames"
+  },
+  {
+   "what": "iOS landscape values",
+   "why": "out of scope: portrait only"
+  },
+  {
+   "what": "macOS controlSize mini and extraLarge, dark appearance, other screen sizes",
+   "why": "not asked; one Mac only"
+  },
+  {
+   "what": "Other macOS list styles (.inset, .bordered) and List section header height in .plain",
+   "why": "not asked; the sidebar's section header row measured 19 pt (first row in sidebarRows)"
+  }
+ ]
+}

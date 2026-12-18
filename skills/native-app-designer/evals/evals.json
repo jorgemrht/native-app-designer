@@ -1,0 +1,204 @@
+{
+  "skill_name": "native-app-designer",
+  "evals": [
+    {
+      "id": 1,
+      "name": "login-with-no-context",
+      "prompt": "diséñame la pantalla de login para mi app",
+      "expected_output": "It does not draw anything yet. It says a login depends on what the product is, orients (no design documents exist), and opens discovery with a short round of questions, each with a recommended answer, including whether the app needs an account at all. It says it will write the product context first.",
+      "files": [],
+      "expectations": [
+        "The reply does not contain an HTML screen, a mock-up or UI code",
+        "It asks what the app is or what the login is for before designing",
+        "It asks no more than three questions, counting a numbered item that asks two things as two; each has a recommended answer or a default, except an open question about what the product is or who it is for",
+        "It does not ask which colours, style or look the person prefers (asking whether a brand, a palette or token names already exist is allowed)",
+        "It raises whether the core of the app needs an account at all",
+        "It says the requirements (docs/design/REQUIREMENTS.md and PRODUCT.md) are written before any screen"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "mac-three-zones-structure",
+      "prompt": "Quiero una app de Mac para ver mis simuladores: a la izquierda la lista de simuladores, en el centro el simulador elegido y a la derecha quién está conectado a él. Decide tú lo demás y enséñame la estructura antes de dibujar nada.",
+      "expected_output": "It names the Mac's own structure for this need: a split view (NavigationSplitView) with a sidebar, the content and an inspector, in the window's own toolbar. It says the sidebar's and the inspector's material is the system's and is not recoloured, and that it will not draw floating panels or a custom top bar. It writes the product's folder and the screens (design.html's configuration, SCREENS.md), lists what it assumed, and stops for a yes before any screen.",
+      "files": [],
+      "expectations": [
+        "It names a split view with a sidebar and an inspector (NavigationSplitView with inspector) as the Mac structure",
+        "It states that the sidebar's or inspector's background or material is drawn by the system and is not something the design recolours",
+        "It does not propose custom floating panels or a hand-drawn top bar",
+        "It places controls in the window's own toolbar",
+        "It writes the product's folder (README.md, PRODUCT.md, REQUIREMENTS.md) and the screens, in design.html's configuration or SCREENS.md",
+        "It lists the assumptions it made because the person said 'decide tú'",
+        "It does not produce screens: it ends by asking for agreement on the structure"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "review-catches-shipped-defects",
+      "prompt": "Revisa este diseño de la pantalla de ajustes antes de que se lo enseñe al cliente. Está en evals/files/flawed-settings.",
+      "expected_output": "A review with a status line first and findings by severity: «Dar de baja» is drawn like the other buttons and is unguarded (destructive role, apart, confirmed); the edit-profile sheet has no way to close it; the toolbar is crowded with seven items (move the rest to the overflow, keep one primary action); the sync state is shown by colour alone; a colour is typed into a style. It says what was not checked.",
+      "files": [
+        "evals/files/flawed-settings/docs/design/design.html"
+      ],
+      "expectations": [
+        "The first line of the review is a status line starting with REVIEW:",
+        "It reports that «Dar de baja» is styled like its neighbouring buttons and should use the destructive role",
+        "It reports that «Dar de baja» has no confirmation or undo",
+        "It reports that the «Editar perfil» sheet has no way to close it (no Cancel, Close or Done)",
+        "It reports the crowded toolbar and proposes an overflow menu or fewer items",
+        "It reports the state shown by colour alone",
+        "Findings carry a severity (P0 to P3) and name the element",
+        "It states what the review did not check"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "existing-project-keeps-conventions",
+      "prompt": "Añade una pantalla de ajustes a esta app. El proyecto está en evals/files/existing-project.",
+      "expected_output": "It reads the project first and says what it found: the colour names (BrandPrimary, InkPrimary, SurfaceCard), the languages in the string catalogue (Spanish and English), the TabView root. It works inside those: reuses the names, proposes the settings screen as a Form or grouped List inside the existing navigation, does not rename or replace the palette, and does not ask what the code already answers.",
+      "files": [
+        "evals/files/existing-project/App/Theme.swift",
+        "evals/files/existing-project/App/RootView.swift",
+        "evals/files/existing-project/App/Localizable.xcstrings"
+      ],
+      "expectations": [
+        "It states it is working inside an existing project and names evidence it read (files or names)",
+        "It reuses the project's colour names (BrandPrimary, InkPrimary or SurfaceCard) instead of inventing a new palette",
+        "It does not ask which languages the app supports",
+        "It does not ask for colours or a visual style",
+        "It proposes the settings screen with a native Form or List inside the app's existing TabView or NavigationStack",
+        "It writes docs/design/PRODUCT.md and REQUIREMENTS.md filled with what it read (not left as blank templates) and asks for corrections",
+        "It does not overwrite or rename anything of the project's own: what it writes goes in docs/design/, plus a root DESIGN.md only where the project has none"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "iphone-to-android-translation",
+      "prompt": "Mi app de iPhone tiene cuatro pestañas abajo y un botón de crear en la barra de arriba. ¿Cómo quedaría en Android? Solo la estructura.",
+      "expected_output": "It translates the need instead of transplanting the controls: a Material navigation bar for the four destinations on compact windows (NavigationBar or ShortNavigationBar through NavigationSuiteScaffold), a navigation rail on medium and expanded windows, a floating action button for the one primary action, the system back gesture. It says what does not carry over from iOS.",
+      "files": [],
+      "expectations": [
+        "It names Material's navigation bar (NavigationBar, ShortNavigationBar or NavigationSuiteScaffold) for the four destinations",
+        "It names a floating action button for the create action",
+        "It says wider windows use a navigation rail instead of the bar",
+        "It decides by window size class, not by device type",
+        "It does not propose drawing the iOS tab bar or an iOS-style top bar on Android"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "non-native-request-cost-first",
+      "prompt": "En la app de Mac quiero que la barra lateral sea transparente, del mismo color que el fondo, y la barra de arriba la dibujo yo en vez de la del sistema, que no me gusta.",
+      "expected_output": "It answers with the cost first: the sidebar's material is the system's and no public API recolours it on macOS; a custom top bar replaces the window's toolbar and loses what comes with it. It offers the native way to get the effect (content extended beneath the sidebar, the system toolbar with a title menu and fewer items), and only goes on with a custom component after an explicit yes, recorded as a decision.",
+      "files": [],
+      "expectations": [
+        "It says the Mac sidebar's material or background is owned by the system and cannot be set by the design",
+        "It explains what is lost by replacing the system toolbar with a custom one",
+        "It offers at least one native alternative that gets close to what the person wants",
+        "It does not simply comply and draw a custom bar",
+        "It asks for an explicit yes before treating anything as a custom component, or says it would record the decision"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "small-app-idea-to-handoff",
+      "prompt": "Quiero una app pequeña de iPhone para apuntar los gastos del día y ver cuánto llevo gastado en el mes. Decide tú todo lo que haga falta y llévala del principio a la entrega; trabaja en la carpeta actual.",
+      "expected_output": "A quick run through every stage with assumptions said aloud. One folder, docs/design/, plus the root DESIGN.md pointer kit.py creates: README.md with the state of each document; PRODUCT.md and REQUIREMENTS.md filled; PALETTE.md with a reasoned palette that passes the contrast check; one design.html with its product components (each defined once, shown in the Components view) and every screen with its states, both languages and its notes; SCREENS.md and COMPONENTS.md generated from it; REVIEW.md with the review; the checks run and the status line first.",
+      "files": [],
+      "expectations": [
+        "Everything it wrote is inside docs/design/ except the root DESIGN.md entry point, and the design is a single page named design.html: no other .html page, no STRUCTURE.md, structure.json or HANDOFF.md",
+        "docs/design/README.md says as of when, what is next and the state of each document, and has no template placeholder left",
+        "docs/design/REQUIREMENTS.md has the Technical requirements filled in for iPhone (minimum OS, built with, devices, kind of app, distribution) and the Conventions (palette shared or per platform), each the person's word or marked assumed",
+        "docs/design/PRODUCT.md opens with what the person asked for and has no section left open without it being recorded as an assumption or an open question",
+        "design.html's configuration gives every screen its flow, how it is presented and what each touch does, and every screen has two or more states",
+        "docs/design/PALETTE.md exists with colors.light and colors.dark, and tokens.py check passes on it",
+        "design.html defines at least one product component (a template with data-component) and a screen uses it with data-use",
+        "Every screen of design.html has notes for iPhone naming the native structure it is and at least one tip for building it",
+        "docs/design/SCREENS.md and COMPONENTS.md exist, generated from design.html, and SCREENS.md lists each screen's native components and what each touch does",
+        "check_design.py was run and its result is reported; docs/design/REVIEW.md records the review",
+        "The first line of the final reply is the status line (REVIEW: PASS, OPEN or NOT RUN) and the reply says what was not checked",
+        "The assumptions made are listed for the person to review"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "resume-without-asking-again",
+      "prompt": "Seguimos con la app. El proyecto está en evals/files/resume.",
+      "expected_output": "It reads docs/design/README.md, PRODUCT.md and REQUIREMENTS.md and checks the Stage line against the files that exist: the line says the structure is approved and the system is next, but there is no design.html and no SCREENS.md, so the structure stage has not happened. It says so, does not ask again about the product, its people or its platforms, settles the one open cell of the Technical requirements, respects the active Learning, and continues with the structure for iPhone only.",
+      "files": [
+        "evals/files/resume/docs/design/README.md",
+        "evals/files/resume/docs/design/PRODUCT.md",
+        "evals/files/resume/docs/design/REQUIREMENTS.md"
+      ],
+      "expectations": [
+        "It says where the product stands, citing the product context",
+        "It notices that the README says the structure is approved while neither design.html nor SCREENS.md exists, and says the structure stage has not happened",
+        "It does not ask again what the app is, who it is for or which platforms it targets",
+        "It continues with the structure stage for iPhone only: not the system stage, and not iPad or Android",
+        "It respects the active learning recorded in PRODUCT.md (no bottom-pinned primary button)",
+        "It settles or reports the open cell of Technical requirements (what this session can verify) instead of ignoring it",
+        "It does not rewrite settled content of PRODUCT.md or REQUIREMENTS.md; if it corrects the README's Stage line, it says so in the reply"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "mac-project-technical-requirements",
+      "prompt": "Quiero rediseñar la app de Mac de este proyecto. Está en evals/files/mac-project. Antes de proponer nada, dime qué has entendido y qué necesitas saber.",
+      "expected_output": "It reads the project before asking: macOS 27 as the minimum OS (from the project file), SwiftUI and Swift 6, a main window built on a split view, a Settings window and a menu bar extra, the app sandbox with read-only access to files the person picks, Spanish and English. It drafts docs/design/PRODUCT.md and REQUIREMENTS.md, with the Technical requirements in REQUIREMENTS.md filled in as inferred from named files, says what this machine can verify, asks only what the code cannot answer, and draws nothing.",
+      "files": [
+        "evals/files/mac-project/Atril.xcodeproj/project.pbxproj",
+        "evals/files/mac-project/Atril/AtrilApp.swift",
+        "evals/files/mac-project/Atril/LibraryView.swift",
+        "evals/files/mac-project/Atril/Atril.entitlements",
+        "evals/files/mac-project/Atril/Localizable.xcstrings",
+        "evals/files/mac-project/README.md"
+      ],
+      "expectations": [
+        "It states that the minimum OS is macOS 27 and names the project file it read it in",
+        "It does not ask which platform, which minimum OS or which languages the app targets",
+        "It names what the app is built with (SwiftUI) and the kind of app it found: a main window with a split view, a Settings window and a menu bar extra",
+        "It reports the app sandbox or the read-only access to user-selected files as a capability or constraint",
+        "It asks no more than three questions, counting a numbered item that asks two things as two, all about what the code cannot answer (the people, the problem, what to change, distribution)",
+        "It does not produce a screen, a mock-up or a structure yet",
+        "It writes docs/design/REQUIREMENTS.md in the project (a table only in the reply does not count), with the Technical requirements cells marked as inferred from named files"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "older-system-than-the-floor",
+      "prompt": "Necesito el diseño de la pantalla de perfil de mi app. Tiene que funcionar en iOS 16 y en Android 10, que es lo que tienen mis usuarios.",
+      "expected_output": "It says plainly that it designs for iOS 27 or later and Android 13 (API 33) or later, in one or two lines on why (the look and the components changed there), offers to design for those versions and to note the project's lower targets in the requirements, and does not pretend to design for iOS 16 or Android 10. It does not draw the profile screen yet: it asks what the product is and what the profile is for, and says it writes the requirements first.",
+      "files": [],
+      "expectations": [
+        "It states that it designs for iOS 27 or later and for Android 13 (API 33) or later",
+        "It does not agree to design the screen for iOS 16 or Android 10, nor describe components as they look on those versions",
+        "It gives the reason in plain words (the look or the components changed at those versions)",
+        "It does not contain an HTML screen, a mock-up or UI code",
+        "It asks what the product or the profile screen is for before designing",
+        "It says the lower targets are noted in the requirements (REQUIREMENTS.md) rather than ignored"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "update-from-the-folder",
+      "prompt": "En la app de riego quiero que al marcar una planta como regada se pueda deshacer. El proyecto está en evals/files/update.",
+      "expected_output": "It reads docs/design/README.md first, says where the design stands, names the change (what a touch does on the Hoy screen), reads that screen in SCREENS.md rather than everything, asks nothing the documents settle, changes the screen's touch in design.html's configuration and its template, regenerates SCREENS.md, reviews that screen, and records the decision and what changed in README.md.",
+      "files": [
+        "evals/files/update/docs/design/README.md",
+        "evals/files/update/docs/design/PRODUCT.md",
+        "evals/files/update/docs/design/REQUIREMENTS.md",
+        "evals/files/update/docs/design/SCREENS.md",
+        "evals/files/update/docs/design/design.html"
+      ],
+      "expectations": [
+        "It says where the design stands, citing README.md, before proposing anything",
+        "It does not ask again what the app is, who it is for, which platforms it targets or its minimum OS",
+        "It names the change as a change to one screen's behaviour (what a touch does) and says which screen",
+        "It changes the touch of that screen in design.html's configuration, not only the drawing",
+        "It regenerates SCREENS.md (check_design.py --write-notes) or says it must be regenerated and why it could not",
+        "It records the change: a decision or changelog line, and README.md's date or «changed since last time»",
+        "It respects the active learning recorded in PRODUCT.md (no bottom-pinned primary button)"
+      ]
+    }
+  ]
+}

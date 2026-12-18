@@ -1,0 +1,718 @@
+{
+  "source": {
+    "url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+    "changeLog": "December 16, 2025 — Added emphasized weights to the Dynamic Type style specifications for each platform.",
+    "fetched": "2026-11-30",
+    "notes": [
+      "Values in points, [size, leading]. Keys are the SwiftUI Font.TextStyle names; 'hig' is the name the HIG table uses.",
+      "The HIG names the default size 'Large (default)'; 'defaultSize' records it.",
+      "macOS has no Dynamic Type; its table column is 'Line height (points)', stored here as leading.",
+      "Parsed from the page's Markdown (.md) by script; every style present at every size."
+    ]
+  },
+  "ios": {
+    "defaultSize": "Large",
+    "sizes": [
+      "xSmall",
+      "Small",
+      "Medium",
+      "Large",
+      "xLarge",
+      "xxLarge",
+      "xxxLarge",
+      "AX1",
+      "AX2",
+      "AX3",
+      "AX4",
+      "AX5"
+    ],
+    "styles": {
+      "largeTitle": {
+        "hig": "Large Title",
+        "weight": "Regular",
+        "emphasizedWeight": "Bold",
+        "values": {
+          "xSmall": [
+            31,
+            38
+          ],
+          "Small": [
+            32,
+            39
+          ],
+          "Medium": [
+            33,
+            40
+          ],
+          "Large": [
+            34,
+            41
+          ],
+          "xLarge": [
+            36,
+            43
+          ],
+          "xxLarge": [
+            38,
+            46
+          ],
+          "xxxLarge": [
+            40,
+            48
+          ],
+          "AX1": [
+            44,
+            52
+          ],
+          "AX2": [
+            48,
+            57
+          ],
+          "AX3": [
+            52,
+            61
+          ],
+          "AX4": [
+            56,
+            66
+          ],
+          "AX5": [
+            60,
+            70
+          ]
+        }
+      },
+      "title": {
+        "hig": "Title 1",
+        "weight": "Regular",
+        "emphasizedWeight": "Bold",
+        "values": {
+          "xSmall": [
+            25,
+            31
+          ],
+          "Small": [
+            26,
+            32
+          ],
+          "Medium": [
+            27,
+            33
+          ],
+          "Large": [
+            28,
+            34
+          ],
+          "xLarge": [
+            30,
+            37
+          ],
+          "xxLarge": [
+            32,
+            39
+          ],
+          "xxxLarge": [
+            34,
+            41
+          ],
+          "AX1": [
+            38,
+            46
+          ],
+          "AX2": [
+            43,
+            51
+          ],
+          "AX3": [
+            48,
+            57
+          ],
+          "AX4": [
+            53,
+            62
+          ],
+          "AX5": [
+            58,
+            68
+          ]
+        }
+      },
+      "title2": {
+        "hig": "Title 2",
+        "weight": "Regular",
+        "emphasizedWeight": "Bold",
+        "values": {
+          "xSmall": [
+            19,
+            24
+          ],
+          "Small": [
+            20,
+            25
+          ],
+          "Medium": [
+            21,
+            26
+          ],
+          "Large": [
+            22,
+            28
+          ],
+          "xLarge": [
+            24,
+            30
+          ],
+          "xxLarge": [
+            26,
+            32
+          ],
+          "xxxLarge": [
+            28,
+            34
+          ],
+          "AX1": [
+            34,
+            41
+          ],
+          "AX2": [
+            39,
+            47
+          ],
+          "AX3": [
+            44,
+            52
+          ],
+          "AX4": [
+            50,
+            59
+          ],
+          "AX5": [
+            56,
+            66
+          ]
+        }
+      },
+      "title3": {
+        "hig": "Title 3",
+        "weight": "Regular",
+        "emphasizedWeight": "Semibold",
+        "values": {
+          "xSmall": [
+            17,
+            22
+          ],
+          "Small": [
+            18,
+            23
+          ],
+          "Medium": [
+            19,
+            24
+          ],
+          "Large": [
+            20,
+            25
+          ],
+          "xLarge": [
+            22,
+            28
+          ],
+          "xxLarge": [
+            24,
+            30
+          ],
+          "xxxLarge": [
+            26,
+            32
+          ],
+          "AX1": [
+            31,
+            38
+          ],
+          "AX2": [
+            37,
+            44
+          ],
+          "AX3": [
+            43,
+            51
+          ],
+          "AX4": [
+            49,
+            58
+          ],
+          "AX5": [
+            55,
+            65
+          ]
+        }
+      },
+      "headline": {
+        "hig": "Headline",
+        "weight": "Semibold",
+        "emphasizedWeight": "Semibold",
+        "values": {
+          "xSmall": [
+            14,
+            19
+          ],
+          "Small": [
+            15,
+            20
+          ],
+          "Medium": [
+            16,
+            21
+          ],
+          "Large": [
+            17,
+            22
+          ],
+          "xLarge": [
+            19,
+            24
+          ],
+          "xxLarge": [
+            21,
+            26
+          ],
+          "xxxLarge": [
+            23,
+            29
+          ],
+          "AX1": [
+            28,
+            34
+          ],
+          "AX2": [
+            33,
+            40
+          ],
+          "AX3": [
+            40,
+            48
+          ],
+          "AX4": [
+            47,
+            56
+          ],
+          "AX5": [
+            53,
+            62
+          ]
+        }
+      },
+      "body": {
+        "hig": "Body",
+        "weight": "Regular",
+        "emphasizedWeight": "Semibold",
+        "values": {
+          "xSmall": [
+            14,
+            19
+          ],
+          "Small": [
+            15,
+            20
+          ],
+          "Medium": [
+            16,
+            21
+          ],
+          "Large": [
+            17,
+            22
+          ],
+          "xLarge": [
+            19,
+            24
+          ],
+          "xxLarge": [
+            21,
+            26
+          ],
+          "xxxLarge": [
+            23,
+            29
+          ],
+          "AX1": [
+            28,
+            34
+          ],
+          "AX2": [
+            33,
+            40
+          ],
+          "AX3": [
+            40,
+            48
+          ],
+          "AX4": [
+            47,
+            56
+          ],
+          "AX5": [
+            53,
+            62
+          ]
+        }
+      },
+      "callout": {
+        "hig": "Callout",
+        "weight": "Regular",
+        "emphasizedWeight": "Semibold",
+        "values": {
+          "xSmall": [
+            13,
+            18
+          ],
+          "Small": [
+            14,
+            19
+          ],
+          "Medium": [
+            15,
+            20
+          ],
+          "Large": [
+            16,
+            21
+          ],
+          "xLarge": [
+            18,
+            23
+          ],
+          "xxLarge": [
+            20,
+            25
+          ],
+          "xxxLarge": [
+            22,
+            28
+          ],
+          "AX1": [
+            26,
+            32
+          ],
+          "AX2": [
+            32,
+            39
+          ],
+          "AX3": [
+            38,
+            46
+          ],
+          "AX4": [
+            44,
+            52
+          ],
+          "AX5": [
+            51,
+            60
+          ]
+        }
+      },
+      "subheadline": {
+        "hig": "Subhead",
+        "weight": "Regular",
+        "emphasizedWeight": "Semibold",
+        "values": {
+          "xSmall": [
+            12,
+            16
+          ],
+          "Small": [
+            13,
+            18
+          ],
+          "Medium": [
+            14,
+            19
+          ],
+          "Large": [
+            15,
+            20
+          ],
+          "xLarge": [
+            17,
+            22
+          ],
+          "xxLarge": [
+            19,
+            24
+          ],
+          "xxxLarge": [
+            21,
+            28
+          ],
+          "AX1": [
+            25,
+            31
+          ],
+          "AX2": [
+            30,
+            37
+          ],
+          "AX3": [
+            36,
+            43
+          ],
+          "AX4": [
+            42,
+            50
+          ],
+          "AX5": [
+            49,
+            58
+          ]
+        }
+      },
+      "footnote": {
+        "hig": "Footnote",
+        "weight": "Regular",
+        "emphasizedWeight": "Semibold",
+        "values": {
+          "xSmall": [
+            12,
+            16
+          ],
+          "Small": [
+            12,
+            16
+          ],
+          "Medium": [
+            12,
+            16
+          ],
+          "Large": [
+            13,
+            18
+          ],
+          "xLarge": [
+            15,
+            20
+          ],
+          "xxLarge": [
+            17,
+            22
+          ],
+          "xxxLarge": [
+            19,
+            24
+          ],
+          "AX1": [
+            23,
+            29
+          ],
+          "AX2": [
+            27,
+            33
+          ],
+          "AX3": [
+            33,
+            40
+          ],
+          "AX4": [
+            38,
+            46
+          ],
+          "AX5": [
+            44,
+            52
+          ]
+        }
+      },
+      "caption": {
+        "hig": "Caption 1",
+        "weight": "Regular",
+        "emphasizedWeight": "Semibold",
+        "values": {
+          "xSmall": [
+            11,
+            13
+          ],
+          "Small": [
+            11,
+            13
+          ],
+          "Medium": [
+            11,
+            13
+          ],
+          "Large": [
+            12,
+            16
+          ],
+          "xLarge": [
+            14,
+            19
+          ],
+          "xxLarge": [
+            16,
+            21
+          ],
+          "xxxLarge": [
+            18,
+            23
+          ],
+          "AX1": [
+            22,
+            28
+          ],
+          "AX2": [
+            26,
+            32
+          ],
+          "AX3": [
+            32,
+            39
+          ],
+          "AX4": [
+            37,
+            44
+          ],
+          "AX5": [
+            43,
+            51
+          ]
+        }
+      },
+      "caption2": {
+        "hig": "Caption 2",
+        "weight": "Regular",
+        "emphasizedWeight": "Semibold",
+        "values": {
+          "xSmall": [
+            11,
+            13
+          ],
+          "Small": [
+            11,
+            13
+          ],
+          "Medium": [
+            11,
+            13
+          ],
+          "Large": [
+            11,
+            13
+          ],
+          "xLarge": [
+            13,
+            18
+          ],
+          "xxLarge": [
+            15,
+            20
+          ],
+          "xxxLarge": [
+            17,
+            22
+          ],
+          "AX1": [
+            20,
+            25
+          ],
+          "AX2": [
+            24,
+            30
+          ],
+          "AX3": [
+            29,
+            35
+          ],
+          "AX4": [
+            34,
+            41
+          ],
+          "AX5": [
+            40,
+            48
+          ]
+        }
+      }
+    }
+  },
+  "macos": {
+    "styles": {
+      "largeTitle": {
+        "hig": "Large Title",
+        "size": 26,
+        "leading": 32,
+        "weight": "Regular",
+        "emphasizedWeight": "Bold"
+      },
+      "title": {
+        "hig": "Title 1",
+        "size": 22,
+        "leading": 26,
+        "weight": "Regular",
+        "emphasizedWeight": "Bold"
+      },
+      "title2": {
+        "hig": "Title 2",
+        "size": 17,
+        "leading": 22,
+        "weight": "Regular",
+        "emphasizedWeight": "Bold"
+      },
+      "title3": {
+        "hig": "Title 3",
+        "size": 15,
+        "leading": 20,
+        "weight": "Regular",
+        "emphasizedWeight": "Semibold"
+      },
+      "headline": {
+        "hig": "Headline",
+        "size": 13,
+        "leading": 16,
+        "weight": "Bold",
+        "emphasizedWeight": "Heavy"
+      },
+      "body": {
+        "hig": "Body",
+        "size": 13,
+        "leading": 16,
+        "weight": "Regular",
+        "emphasizedWeight": "Semibold"
+      },
+      "callout": {
+        "hig": "Callout",
+        "size": 12,
+        "leading": 15,
+        "weight": "Regular",
+        "emphasizedWeight": "Semibold"
+      },
+      "subheadline": {
+        "hig": "Subheadline",
+        "size": 11,
+        "leading": 14,
+        "weight": "Regular",
+        "emphasizedWeight": "Semibold"
+      },
+      "footnote": {
+        "hig": "Footnote",
+        "size": 10,
+        "leading": 13,
+        "weight": "Regular",
+        "emphasizedWeight": "Semibold"
+      },
+      "caption": {
+        "hig": "Caption 1",
+        "size": 10,
+        "leading": 13,
+        "weight": "Regular",
+        "emphasizedWeight": "Medium"
+      },
+      "caption2": {
+        "hig": "Caption 2",
+        "size": 10,
+        "leading": 13,
+        "weight": "Medium",
+        "emphasizedWeight": "Semibold"
+      }
+    }
+  }
+}

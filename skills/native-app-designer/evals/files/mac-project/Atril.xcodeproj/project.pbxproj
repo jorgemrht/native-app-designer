@@ -1,0 +1,21 @@
+// !$*UTF8*$!
+{
+	objects = {
+		A1 /* Atril */ = {
+			isa = PBXNativeTarget;
+			name = Atril;
+			productType = "com.apple.product-type.application";
+		};
+		B1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+	};
+}

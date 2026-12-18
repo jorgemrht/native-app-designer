@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product · Design</title>
+<link rel="stylesheet" href="kit/pd.css">
+<link rel="stylesheet" href="kit/ios.css">
+<link rel="stylesheet" href="kit/macos.css">
+<link rel="stylesheet" href="kit/android.css">
+<link rel="stylesheet" href="kit/tokens.css">
+</head>
+<body>
+
+<!-- The whole design is this one page. Each screen is written here first (its flow, how it is presented, what each
+     touch does, its notes for whoever builds it) and drawn after, in a template further down. -->
+<script type="application/json" id="pd-config">
+{
+  "product": "Product name",
+  "page": "Design",
+  "intro": "The design of the product: its system (palette and components) and every screen, on each platform.",
+  "platforms": ["ios", "macos", "android"],
+  "languages": ["en", "es"],
+  "menuBar": [
+    { "role": "app", "title": "menu.app" },
+    { "role": "file", "title": "menu.file", "items": [["menu.file.new", "⌘N"], "-", ["menu.file.close", "⌘W"]] },
+    { "role": "edit", "title": "menu.edit" },
+    { "role": "view", "title": "menu.view" },
+    { "role": "window", "title": "menu.window" },
+    { "role": "help", "title": "menu.help" }
+  ],
+  "start": "home",
+  "screens": [
+    { "id": "home", "title": "Home", "flow": "notes", "presentation": "root", "states": ["full", "empty"],
+      "what": "The list of notes; the app opens here.",
+      "touch": [
+        { "do": "Tap a note", "then": "opens that note to read and edit", "to": "end" },
+        { "do": "Tap New Note", "then": "starts an empty note with the keyboard up", "to": "end" }
+      ],
+      "notes": {
+        "ios": {
+          "structure": "A NavigationStack whose root is this list, with a large title.",
+          "tips": [
+            "The large title collapses into the bar as the list scrolls: the system does it, nothing is built for it.",
+            "The list is List with the .insetGrouped style; each row is a NavigationLink, which draws the chevron itself.",
+            "New Note is the one primary action: a ToolbarItem placed at .primaryAction.",
+            "With no notes the screen is a ContentUnavailableView, which centres its own symbol, title and text."
+          ]
+        },
+        "macos": {
+          "structure": "One window with a NavigationSplitView: a sidebar and a detail column.",
+          "tips": [
+            "The sidebar is List with the .sidebar style: its material is the system's and takes no background colour.",
+            "New Note is in the toolbar and also in the File menu with its shortcut: every toolbar action is a menu command.",
+            "The window resizes: the detail column takes the width and the sidebar keeps its own, which the person can drag or hide."
+          ]
+        },
+        "android": {
+          "structure": "A Scaffold with a TopAppBar and a LazyColumn; the root destination of the app.",
+          "tips": [
+            "New Note is the floating action button, in the Scaffold's own slot: one per screen.",
+            "Each row is a ListItem with a headline and supporting text; the whole row is the target.",
+            "There is no back arrow on the root: the system back gesture leaves the app."
+          ]
+        }
+      } }
+  ]
+}
+</script>
+
+<!-- Every visible string, in every language of the product. -->
+<script type="application/json" id="pd-strings">
+{
+  "en": {
+    "sys.row": "A note", "sys.row.detail": "Its second line",
+    "home.title": "Notes", "home.add": "New Note", "home.search": "Search",
+    "menu.app": "Product", "menu.file": "File", "menu.edit": "Edit", "menu.view": "View", "menu.window": "Window", "menu.help": "Help",
+    "menu.file.new": "New Note", "menu.file.close": "Close",
+    "home.item1": "Shopping list", "home.item1.detail": "Today, 9:41",
+    "home.item2": "Ideas for the trip", "home.item2.detail": "Yesterday",
+    "home.empty.title": "No Notes", "home.empty.text": "Notes you write appear here."
+  },
+  "es": {
+    "sys.row": "Una nota", "sys.row.detail": "Su segunda línea",
+    "home.title": "Notas", "home.add": "Nueva nota", "home.search": "Buscar",
+    "menu.app": "Producto", "menu.file": "Archivo", "menu.edit": "Edición", "menu.view": "Visualización", "menu.window": "Ventana", "menu.help": "Ayuda",
+    "menu.file.new": "Nueva nota", "menu.file.close": "Cerrar",
+    "home.item1": "Lista de la compra", "home.item1.detail": "Hoy, 9:41",
+    "home.item2": "Ideas para el viaje", "home.item2.detail": "Ayer",
+    "home.empty.title": "Sin notas", "home.empty.text": "Las notas que escribas aparecen aquí."
+  }
+}
+</script>
+
+<main id="pd"></main>
+
+<!-- pd:generated -->
+<section class="pd-sys"><p>Run <code>python3 &lt;skill&gt;/scripts/kit.py palette docs/design</code>: the palette, contrast, type, shape and motion tables are generated from PALETTE.md.</p></section>
+<!-- /pd:generated -->
+
+<!-- THE PRODUCT'S COMPONENTS. Each is defined here once per platform, in that platform's own composition, with its
+     parameters in braces; a screen places one with data-use. data-sample fills the live preview in Components view;
+     data-level (atom|molecule|organism), data-use-when and data-avoid-when go to COMPONENTS.md. -->
+<template data-component="note-row" data-platform="ios ipados" data-level="molecule" data-sample="title:sys.row detail:sys.row.detail" data-use-when="A note in a list that opens it" data-avoid-when="A setting or a value: use LabeledContent">
+  <button class="ios-row" data-native="NavigationLink › VStack(Text, Text)"><span class="ios-row-body"><span data-t="{title}"></span><small data-t="{detail}"></small></span><span class="ios-chevron"><i data-icon="forward" data-directional></i></span></button>
+</template>
+<template data-component="note-row" data-platform="macos" data-level="molecule" data-sample="title:sys.row detail:sys.row.detail" data-use-when="A note in a list that opens it" data-avoid-when="A setting or a value: use LabeledContent">
+  <button class="mac-row tall" data-native="NavigationLink › VStack(Text, Text)"><span class="mac-row-body"><span data-t="{title}"></span><small data-t="{detail}"></small></span></button>
+</template>
+<template data-component="note-row" data-platform="android" data-level="molecule" data-sample="title:sys.row detail:sys.row.detail" data-use-when="A note in a list that opens it" data-avoid-when="A setting or a value: use a ListItem with a trailing value">
+  <button class="md-list-item two" data-native="ListItem (headline, supporting)"><span class="md-list-item-body"><span data-t="{title}"></span><small data-t="{detail}"></small></span></button>
+</template>
+
+<!-- THE SCREENS: one template per screen and platform. A screen is composed, not drawn: the product's components
+     with data-use, and the platform's standard ones. Every element names the native component to build it with. -->
+<template data-screen="home" data-platform="ios" data-class="grouped">
+  <header class="ios-nav" data-bar="toolbar" data-bar-max="4" data-native="NavigationStack › toolbar">
+    <div class="ios-nav-row">
+      <div class="ios-nav-side"></div>
+      <div class="ios-nav-side trailing">
+        <button class="ios-bar-btn icon prominent" data-bar-item data-prominence="primary" data-native="ToolbarItem(.primaryAction) › Button" data-t-attr="aria-label:home.add"><i data-icon="add"></i></button>
+      </div>
+    </div>
+    <h1 class="ios-large-title t-large-title" data-native="navigationTitle (large)" data-t="home.title"></h1>
+  </header>
+  <main class="ios-scroll" data-state="full" data-native="List(.insetGrouped)">
+    <section class="ios-section">
+      <div class="ios-rows">
+        <div data-use="note-row" data-with="title:home.item1 detail:home.item1.detail"></div>
+        <div data-use="note-row" data-with="title:home.item2 detail:home.item2.detail"></div>
+      </div>
+    </section>
+  </main>
+  <div class="ios-empty" data-state="empty" data-native="ContentUnavailableView">
+    <i data-icon="doc"></i>
+    <h3 data-t="home.empty.title"></h3>
+    <p data-t="home.empty.text"></p>
+    <button class="ios-btn large" data-native="Button(.bordered), controlSize(.large)" data-t="home.add"></button>
+  </div>
+</template>
+
+<template data-screen="home" data-platform="macos">
+  <div class="mac-window has-sidebar" data-native="WindowGroup › NavigationSplitView">
+    <header class="mac-toolbar" data-bar="toolbar" data-bar-max="6" data-native="toolbar">
+      <span class="mac-traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="mac-toolbar-main">
+        <div class="mac-title" data-native="navigationTitle" data-t="home.title"></div>
+        <span class="mac-spacer"></span>
+        <button class="mac-tb-btn" data-bar-item data-prominence="primary" data-command="menu.file.new" data-native="ToolbarItem(.primaryAction) › Button" data-t-attr="aria-label:home.add"><i data-icon="add"></i></button>
+        <label class="mac-search" data-bar-item data-native="searchable"><i data-icon="search"></i><input type="search" data-t-attr="placeholder:home.search aria-label:home.search"></label>
+      </div>
+    </header>
+    <div class="mac-split">
+      <nav class="mac-sidebar" data-native="List(.sidebar)">
+        <button class="mac-source selected" data-native="NavigationLink"><i data-icon="doc"></i><span data-t="home.title"></span></button>
+      </nav>
+      <section class="mac-column" data-native="NavigationSplitView › detail">
+        <div class="mac-scroll" data-state="full" data-native="List">
+          <div data-use="note-row" data-with="title:home.item1 detail:home.item1.detail"></div>
+          <div data-use="note-row" data-with="title:home.item2 detail:home.item2.detail"></div>
+        </div>
+        <div class="mac-empty" data-state="empty" data-native="ContentUnavailableView">
+          <i data-icon="doc"></i>
+          <h3 data-t="home.empty.title"></h3>
+          <p data-t="home.empty.text"></p>
+          <button class="mac-btn" data-native="Button" data-t="home.add"></button>
+        </div>
+      </section>
+    </div>
+  </div>
+</template>
+
+<template data-screen="home" data-platform="android">
+  <header class="md-appbar" data-bar="app-bar" data-bar-max="4" data-native="TopAppBar">
+    <h1 class="md-appbar-title" data-t="home.title"></h1>
+    <button class="md-icon-btn" data-bar-item data-native="IconButton" data-t-attr="aria-label:home.search"><i data-icon="search"></i></button>
+  </header>
+  <main class="md-scroll" data-state="full" data-native="LazyColumn">
+    <div data-use="note-row" data-with="title:home.item1 detail:home.item1.detail"></div>
+    <div data-use="note-row" data-with="title:home.item2 detail:home.item2.detail"></div>
+  </main>
+  <div class="md-empty" data-state="empty" data-native="Column (empty state: Icon, Text, Button)">
+    <i data-icon="doc"></i>
+    <h3 data-t="home.empty.title"></h3>
+    <p data-t="home.empty.text"></p>
+  </div>
+  <button class="md-fab" data-prominence="primary" data-native="FloatingActionButton" data-t-attr="aria-label:home.add"><i data-icon="add"></i></button>
+</template>
+
+<script src="kit/data.js"></script>
+<script src="kit/icons.js"></script>
+<script src="kit/pd.js"></script>
+</body>
+</html>

@@ -1,0 +1,544 @@
+{
+  "source": {
+    "url": "https://developer.apple.com/design/human-interface-guidelines/color",
+    "section": "Specifications",
+    "changeLog": "December 16, 2025 \u2014 Updated guidance for Liquid Glass. (Values last changed June 9, 2025 \u2014 Updated system color values, and added guidance for Liquid Glass.)",
+    "fetched": "2026-11-30"
+  },
+  "caveat": {
+    "rule": "Avoid hard-coding system color values in your app.",
+    "explanation": "Apple says the documented values are for reference while designing; the actual values may change from release to release and with environmental variables. Apply system colours through the Color API (SwiftUI), UIColor (UIKit) or NSColor (AppKit).",
+    "alsoNotes": [
+      "The page publishes one System colors table (its image files are named colors-unified-*, so inferred: one set for all platforms) and says visionOS system colors use the default dark values.",
+      "The page says the SwiftUI equivalent of systemGray is Color.gray; it lists systemGray2-6 with UIKit API only.",
+      "hex is derived from the published RGB by script, not published by Apple."
+    ]
+  },
+  "format": "0-255 integers [R, G, B] exactly as the page prints them; the page does not name the colour space.",
+  "systemColors": {
+    "red": {
+      "api": "SwiftUI Color.red",
+      "light": [
+        255,
+        56,
+        60
+      ],
+      "dark": [
+        255,
+        66,
+        69
+      ],
+      "lightIncreasedContrast": [
+        233,
+        21,
+        45
+      ],
+      "darkIncreasedContrast": [
+        255,
+        97,
+        101
+      ],
+      "hex": {
+        "light": "#FF383C",
+        "dark": "#FF4245",
+        "lightIncreasedContrast": "#E9152D",
+        "darkIncreasedContrast": "#FF6165"
+      }
+    },
+    "orange": {
+      "api": "SwiftUI Color.orange",
+      "light": [
+        255,
+        141,
+        40
+      ],
+      "dark": [
+        255,
+        146,
+        48
+      ],
+      "lightIncreasedContrast": [
+        197,
+        83,
+        0
+      ],
+      "darkIncreasedContrast": [
+        255,
+        160,
+        86
+      ],
+      "hex": {
+        "light": "#FF8D28",
+        "dark": "#FF9230",
+        "lightIncreasedContrast": "#C55300",
+        "darkIncreasedContrast": "#FFA056"
+      }
+    },
+    "yellow": {
+      "api": "SwiftUI Color.yellow",
+      "light": [
+        255,
+        204,
+        0
+      ],
+      "dark": [
+        255,
+        214,
+        0
+      ],
+      "lightIncreasedContrast": [
+        161,
+        106,
+        0
+      ],
+      "darkIncreasedContrast": [
+        254,
+        223,
+        67
+      ],
+      "hex": {
+        "light": "#FFCC00",
+        "dark": "#FFD600",
+        "lightIncreasedContrast": "#A16A00",
+        "darkIncreasedContrast": "#FEDF43"
+      }
+    },
+    "green": {
+      "api": "SwiftUI Color.green",
+      "light": [
+        52,
+        199,
+        89
+      ],
+      "dark": [
+        48,
+        209,
+        88
+      ],
+      "lightIncreasedContrast": [
+        0,
+        137,
+        50
+      ],
+      "darkIncreasedContrast": [
+        74,
+        217,
+        104
+      ],
+      "hex": {
+        "light": "#34C759",
+        "dark": "#30D158",
+        "lightIncreasedContrast": "#008932",
+        "darkIncreasedContrast": "#4AD968"
+      }
+    },
+    "mint": {
+      "api": "SwiftUI Color.mint",
+      "light": [
+        0,
+        200,
+        179
+      ],
+      "dark": [
+        0,
+        218,
+        195
+      ],
+      "lightIncreasedContrast": [
+        0,
+        133,
+        117
+      ],
+      "darkIncreasedContrast": [
+        84,
+        223,
+        203
+      ],
+      "hex": {
+        "light": "#00C8B3",
+        "dark": "#00DAC3",
+        "lightIncreasedContrast": "#008575",
+        "darkIncreasedContrast": "#54DFCB"
+      }
+    },
+    "teal": {
+      "api": "SwiftUI Color.teal",
+      "light": [
+        0,
+        195,
+        208
+      ],
+      "dark": [
+        0,
+        210,
+        224
+      ],
+      "lightIncreasedContrast": [
+        0,
+        129,
+        152
+      ],
+      "darkIncreasedContrast": [
+        59,
+        221,
+        236
+      ],
+      "hex": {
+        "light": "#00C3D0",
+        "dark": "#00D2E0",
+        "lightIncreasedContrast": "#008198",
+        "darkIncreasedContrast": "#3BDDEC"
+      }
+    },
+    "cyan": {
+      "api": "SwiftUI Color.cyan",
+      "light": [
+        0,
+        192,
+        232
+      ],
+      "dark": [
+        60,
+        211,
+        254
+      ],
+      "lightIncreasedContrast": [
+        0,
+        126,
+        174
+      ],
+      "darkIncreasedContrast": [
+        109,
+        217,
+        255
+      ],
+      "hex": {
+        "light": "#00C0E8",
+        "dark": "#3CD3FE",
+        "lightIncreasedContrast": "#007EAE",
+        "darkIncreasedContrast": "#6DD9FF"
+      }
+    },
+    "blue": {
+      "api": "SwiftUI Color.blue",
+      "light": [
+        0,
+        136,
+        255
+      ],
+      "dark": [
+        0,
+        145,
+        255
+      ],
+      "lightIncreasedContrast": [
+        30,
+        110,
+        244
+      ],
+      "darkIncreasedContrast": [
+        92,
+        184,
+        255
+      ],
+      "hex": {
+        "light": "#0088FF",
+        "dark": "#0091FF",
+        "lightIncreasedContrast": "#1E6EF4",
+        "darkIncreasedContrast": "#5CB8FF"
+      }
+    },
+    "indigo": {
+      "api": "SwiftUI Color.indigo",
+      "light": [
+        97,
+        85,
+        245
+      ],
+      "dark": [
+        109,
+        124,
+        255
+      ],
+      "lightIncreasedContrast": [
+        86,
+        74,
+        222
+      ],
+      "darkIncreasedContrast": [
+        167,
+        170,
+        255
+      ],
+      "hex": {
+        "light": "#6155F5",
+        "dark": "#6D7CFF",
+        "lightIncreasedContrast": "#564ADE",
+        "darkIncreasedContrast": "#A7AAFF"
+      }
+    },
+    "purple": {
+      "api": "SwiftUI Color.purple",
+      "light": [
+        203,
+        48,
+        224
+      ],
+      "dark": [
+        219,
+        52,
+        242
+      ],
+      "lightIncreasedContrast": [
+        176,
+        47,
+        194
+      ],
+      "darkIncreasedContrast": [
+        234,
+        141,
+        255
+      ],
+      "hex": {
+        "light": "#CB30E0",
+        "dark": "#DB34F2",
+        "lightIncreasedContrast": "#B02FC2",
+        "darkIncreasedContrast": "#EA8DFF"
+      }
+    },
+    "pink": {
+      "api": "SwiftUI Color.pink",
+      "light": [
+        255,
+        45,
+        85
+      ],
+      "dark": [
+        255,
+        55,
+        95
+      ],
+      "lightIncreasedContrast": [
+        231,
+        18,
+        77
+      ],
+      "darkIncreasedContrast": [
+        255,
+        138,
+        196
+      ],
+      "hex": {
+        "light": "#FF2D55",
+        "dark": "#FF375F",
+        "lightIncreasedContrast": "#E7124D",
+        "darkIncreasedContrast": "#FF8AC4"
+      }
+    },
+    "brown": {
+      "api": "SwiftUI Color.brown",
+      "light": [
+        172,
+        127,
+        94
+      ],
+      "dark": [
+        183,
+        138,
+        102
+      ],
+      "lightIncreasedContrast": [
+        149,
+        109,
+        81
+      ],
+      "darkIncreasedContrast": [
+        219,
+        166,
+        121
+      ],
+      "hex": {
+        "light": "#AC7F5E",
+        "dark": "#B78A66",
+        "lightIncreasedContrast": "#956D51",
+        "darkIncreasedContrast": "#DBA679"
+      }
+    }
+  },
+  "iosSystemGrays": {
+    "systemGray": {
+      "api": "UIKit UIColor.systemGray",
+      "light": [
+        142,
+        142,
+        147
+      ],
+      "dark": [
+        142,
+        142,
+        147
+      ],
+      "lightIncreasedContrast": [
+        108,
+        108,
+        112
+      ],
+      "darkIncreasedContrast": [
+        174,
+        174,
+        178
+      ],
+      "hex": {
+        "light": "#8E8E93",
+        "dark": "#8E8E93",
+        "lightIncreasedContrast": "#6C6C70",
+        "darkIncreasedContrast": "#AEAEB2"
+      }
+    },
+    "systemGray2": {
+      "api": "UIKit UIColor.systemGray2",
+      "light": [
+        174,
+        174,
+        178
+      ],
+      "dark": [
+        99,
+        99,
+        102
+      ],
+      "lightIncreasedContrast": [
+        142,
+        142,
+        147
+      ],
+      "darkIncreasedContrast": [
+        124,
+        124,
+        128
+      ],
+      "hex": {
+        "light": "#AEAEB2",
+        "dark": "#636366",
+        "lightIncreasedContrast": "#8E8E93",
+        "darkIncreasedContrast": "#7C7C80"
+      }
+    },
+    "systemGray3": {
+      "api": "UIKit UIColor.systemGray3",
+      "light": [
+        199,
+        199,
+        204
+      ],
+      "dark": [
+        72,
+        72,
+        74
+      ],
+      "lightIncreasedContrast": [
+        174,
+        174,
+        178
+      ],
+      "darkIncreasedContrast": [
+        84,
+        84,
+        86
+      ],
+      "hex": {
+        "light": "#C7C7CC",
+        "dark": "#48484A",
+        "lightIncreasedContrast": "#AEAEB2",
+        "darkIncreasedContrast": "#545456"
+      }
+    },
+    "systemGray4": {
+      "api": "UIKit UIColor.systemGray4",
+      "light": [
+        209,
+        209,
+        214
+      ],
+      "dark": [
+        58,
+        58,
+        60
+      ],
+      "lightIncreasedContrast": [
+        188,
+        188,
+        192
+      ],
+      "darkIncreasedContrast": [
+        68,
+        68,
+        70
+      ],
+      "hex": {
+        "light": "#D1D1D6",
+        "dark": "#3A3A3C",
+        "lightIncreasedContrast": "#BCBCC0",
+        "darkIncreasedContrast": "#444446"
+      }
+    },
+    "systemGray5": {
+      "api": "UIKit UIColor.systemGray5",
+      "light": [
+        229,
+        229,
+        234
+      ],
+      "dark": [
+        44,
+        44,
+        46
+      ],
+      "lightIncreasedContrast": [
+        216,
+        216,
+        220
+      ],
+      "darkIncreasedContrast": [
+        54,
+        54,
+        56
+      ],
+      "hex": {
+        "light": "#E5E5EA",
+        "dark": "#2C2C2E",
+        "lightIncreasedContrast": "#D8D8DC",
+        "darkIncreasedContrast": "#363638"
+      }
+    },
+    "systemGray6": {
+      "api": "UIKit UIColor.systemGray6",
+      "light": [
+        242,
+        242,
+        247
+      ],
+      "dark": [
+        28,
+        28,
+        30
+      ],
+      "lightIncreasedContrast": [
+        235,
+        235,
+        240
+      ],
+      "darkIncreasedContrast": [
+        36,
+        36,
+        38
+      ],
+      "hex": {
+        "light": "#F2F2F7",
+        "dark": "#1C1C1E",
+        "lightIncreasedContrast": "#EBEBF0",
+        "darkIncreasedContrast": "#242426"
+      }
+    }
+  }
+}

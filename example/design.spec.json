@@ -1,0 +1,577 @@
+{
+  "schemaVersion": "1.0",
+  "generatedBy": "native-app-designer",
+  "product": "SimDrop",
+  "platforms": [
+    "ios"
+  ],
+  "languages": [
+    "es",
+    "en"
+  ],
+  "start": "connect",
+  "devices": {
+    "ios": [
+      "iphone-17e",
+      "iphone-18-pro",
+      "iphone-air",
+      "iphone-18-pro-max",
+      "iphone-duo-closed",
+      "iphone-duo-open"
+    ]
+  },
+  "flows": {
+    "connect-and-view": [
+      "connect",
+      "certificates",
+      "scan-qr",
+      "paste-link",
+      "simulator-session"
+    ]
+  },
+  "screens": [
+    {
+      "id": "connect",
+      "title": "Conectar",
+      "flow": "connect-and-view",
+      "presentation": "root",
+      "states": [
+        "ready",
+        "welcome",
+        "loading",
+        "error"
+      ],
+      "what": "Root screen with Mac certificate readiness, paired Mac Access cards (iPhone, iPad, Apple Watch), a clean Welcome onboarding card when empty, and bottom Scan QR dock.",
+      "rules": [
+        "No TabView: NavigationStack is the root because the app has one core job.",
+        "Top-right Certificates toolbar item is icon-only circular Liquid Glass (checkmark.shield) with aria-label.",
+        "Welcome state introduces SimDrop clearly with a 3-step setup card.",
+        "Loading and Error states render vertically centered native ContentUnavailableView / ProgressView; the bottom dock is hidden."
+      ],
+      "touch": [
+        {
+          "do": "Tocar Escanear QR",
+          "then": "abre la cámara nativa para leer el QR de SimDrop en tu Mac",
+          "to": "scan-qr"
+        },
+        {
+          "do": "Tocar Pegar enlace",
+          "then": "abre la hoja para conectar con un Link copiado",
+          "to": "paste-link"
+        },
+        {
+          "do": "Tocar Certificados",
+          "then": "abre el gestor de certificados locales del Mac",
+          "to": "certificates"
+        },
+        {
+          "do": "Tocar Conectar en un Simulator",
+          "then": "abre la sesión a pantalla completa del Simulator",
+          "to": "simulator-session"
+        },
+        {
+          "do": "Sin red local",
+          "then": "muestra ContentUnavailableView centrado con Reintentar",
+          "to": "connect",
+          "toState": "error",
+          "outcome": "error"
+        }
+      ],
+      "platforms": {
+        "ios": {
+          "structure": "NavigationStack root with large title (SimDrop), icon-only trailing Certificates toolbar button, Mac-anchored Access cards (iPhone, iPad, Apple Watch), and bottom action dock.",
+          "tips": [
+            "Large title collapses automatically into the Liquid Glass navigation bar on scroll.",
+            "Keep the trailing Certificates ToolbarItem icon-only (.topBarTrailing) with accessibilityLabel.",
+            "Center both ProgressView (loading) and ContentUnavailableView (error) vertically in the viewport and hide the bottom dock."
+          ],
+          "nativeComponents": [
+            "Button (.bordered › Paste Link)",
+            "Button (.borderedProminent Capsule)",
+            "Button (.borderedProminent)",
+            "Button (Certificate setup card)",
+            "Button (Certificate status card)",
+            "ContentUnavailableView (with prominent Retry action)",
+            "HStack (Numbered circle + VStack)",
+            "HStack (Rounded card + compact borderedProminent Capsule Connect)",
+            "NavigationStack › toolbar",
+            "ProgressView",
+            "ScrollView",
+            "Section",
+            "Section › footer",
+            "Section › header",
+            "ToolbarItem (.topBarTrailing) › Button (icon-only Liquid Glass)",
+            "VStack (Welcome onboarding card)",
+            "navigationTitle (.large)",
+            "safeAreaInset(edge: .bottom)"
+          ],
+          "libraryComponents": [],
+          "productComponents": [
+            "access-card",
+            "guided-step"
+          ],
+          "symbols": [
+            "applewatch",
+            "checkmark.shield",
+            "chevron.forward",
+            "ipad.sizes",
+            "iphone",
+            "link",
+            "qrcode",
+            "wifi.slash"
+          ]
+        }
+      }
+    },
+    {
+      "id": "certificates",
+      "title": "Certificados",
+      "flow": "connect-and-view",
+      "presentation": "sheet",
+      "states": [
+        "installed",
+        "empty",
+        "error"
+      ],
+      "what": "Guided in-app Mac certificate manager: upload a .cer/.pem file, verify its full SHA-256 fingerprint without truncation, or follow the 3-step install guide.",
+      "rules": [
+        "SimDrop serves HTTPS only; the app pins each Mac's local authority certificate in Keychain.",
+        "Zero critical-data truncation: hostnames and full SHA-256 fingerprints span full row width with trust status stacked below.",
+        "Single canonical upload action in the bottom thumb zone (no redundant + button in the sheet toolbar)."
+      ],
+      "touch": [
+        {
+          "do": "Tocar Subir certificado",
+          "then": "abre el selector nativo de Archivos para importar .cer o .pem",
+          "to": "certificates",
+          "toState": "installed"
+        },
+        {
+          "do": "Tocar Escanear QR de certificado",
+          "then": "abre el escáner para descargar y verificar desde el Mac",
+          "to": "scan-qr"
+        },
+        {
+          "do": "Subir archivo no válido",
+          "then": "muestra aviso de error y mantiene los certificados previos",
+          "to": "certificates",
+          "toState": "error",
+          "outcome": "validation"
+        },
+        {
+          "do": "Tocar Cerrar",
+          "then": "cierra la hoja y vuelve a Conectar",
+          "to": "dismiss"
+        }
+      ],
+      "platforms": {
+        "ios": {
+          "structure": "NavigationStack inside a .large modal sheet with leading Close button, full-width Mac certificate rows (or 3-step install guide when empty), and bottom Upload CTA.",
+          "tips": [
+            "Use SwiftUI .fileImporter(isPresented:allowedContentTypes: [.x509Certificate, .data]) for uploading .cer/.pem/.der files.",
+            "Render the SHA-256 fingerprint with .font(.caption.monospaced()) and .textSelection(.enabled) on its own full-width line."
+          ],
+          "nativeComponents": [
+            "Button (.bordered › Scan Certificate QR)",
+            "Button (.borderedProminent › fileImporter)",
+            "HStack (List .insetGrouped row + swipeActions .destructive)",
+            "HStack (Numbered circle + VStack)",
+            "HStack (inline error callout)",
+            "List (.insetGrouped)",
+            "NavigationStack › toolbar (Sheet)",
+            "Section",
+            "Section › footer",
+            "Section › header",
+            "ToolbarItem (.cancellationAction) › Button",
+            "VStack (3-step certificate install card)",
+            "safeAreaInset(edge: .bottom)"
+          ],
+          "libraryComponents": [],
+          "productComponents": [
+            "certificate-row",
+            "guided-step"
+          ],
+          "symbols": [
+            "arrow.up.circle",
+            "checkmark.shield",
+            "exclamationmark.triangle",
+            "qrcode",
+            "xmark"
+          ]
+        }
+      }
+    },
+    {
+      "id": "scan-qr",
+      "title": "Escanear QR",
+      "flow": "connect-and-view",
+      "presentation": "sheet",
+      "states": [
+        "scanning",
+        "loading",
+        "no-camera",
+        "error"
+      ],
+      "what": "Authentic Apple Camera QR scanner (DataScannerViewController) focusing directly on the SimDrop Mac app's QR code, with Paste Link fallback.",
+      "rules": [
+        "Dark camera sheet keeps white status bar (9:41, signal, battery) and circular dark Liquid Glass Close and Torch controls.",
+        "Loading, No-camera, and Error states center vertically using ProgressView / ContentUnavailableView.",
+        "If the Mac's certificate is not yet installed, route directly to Certificates."
+      ],
+      "touch": [
+        {
+          "do": "Detectar QR de SimDrop",
+          "then": "conecta con el Mac y abre la sesión del Simulator",
+          "to": "simulator-session"
+        },
+        {
+          "do": "Tocar Pegar enlace",
+          "then": "abre la hoja para introducir el Link manualmente",
+          "to": "paste-link"
+        },
+        {
+          "do": "QR de Mac sin certificado",
+          "then": "abre Certificados para instalar y confiar en el Mac",
+          "to": "certificates"
+        },
+        {
+          "do": "Sin permiso de cámara",
+          "then": "muestra estado centrado con Abrir Ajustes y Pegar enlace",
+          "to": "scan-qr",
+          "toState": "no-camera"
+        },
+        {
+          "do": "Tocar Cerrar",
+          "then": "cierra el escáner y vuelve a Conectar",
+          "to": "dismiss"
+        }
+      ],
+      "platforms": {
+        "ios": {
+          "structure": "Full-bleed camera viewfinder inside a .large modal sheet on dark-canvas with circular Liquid Glass Close and Torch controls and bottom Paste Link pill.",
+          "tips": [
+            "Wrap VisionKit DataScannerViewController (recognizedDataTypes: [.barcode(symbologies: [.qr])]) or AVCaptureSession.",
+            "Keep .preferredColorScheme(.dark) on the camera sheet so status bar and overlay chrome stay crisp white over video."
+          ],
+          "nativeComponents": [
+            "Apple Camera QR Scanner (3x3 grid + yellow QR detection pill)",
+            "Apple Camera detected QR Link pill",
+            "Apple Camera shutter deck",
+            "Button (.bordered › Paste Link fallback)",
+            "Button (.borderedProminent › Install Certificate)",
+            "Button (.borderedProminent › Open Settings)",
+            "Button (.glassEffect Circle)",
+            "Camera Shutter Button",
+            "Camera top controls (Flash, Live, Torch)",
+            "ContentUnavailableView",
+            "ProgressView (verifying QR)",
+            "QR viewfinder reticle",
+            "Toolbar (Liquid Glass overlay)",
+            "safeAreaInset(edge: .bottom)"
+          ],
+          "libraryComponents": [],
+          "productComponents": [],
+          "symbols": [
+            "arrow.clockwise",
+            "bolt",
+            "camera",
+            "checkmark.shield",
+            "link",
+            "photo",
+            "qrcode",
+            "safari",
+            "xmark"
+          ]
+        }
+      }
+    },
+    {
+      "id": "paste-link",
+      "title": "Pegar enlace",
+      "flow": "connect-and-view",
+      "presentation": "sheet",
+      "states": [
+        "ready",
+        "loading",
+        "error"
+      ],
+      "what": "Compact .medium sheet to paste a SimDrop HTTPS Link (including its certificate fingerprint fragment) and connect.",
+      "rules": [
+        "Single full-width grouped HTTPS URL field with .keyboardType(.URL) and .autocorrectionDisabled().",
+        "Native PasteButton so Viewers connect in one tap without an unexpected Allow Paste alert.",
+        "Loading state centers vertically and hides the bottom Connect CTA."
+      ],
+      "touch": [
+        {
+          "do": "Tocar Conectar (Link válido)",
+          "then": "inicia la sesión con el Simulator del Mac",
+          "to": "simulator-session"
+        },
+        {
+          "do": "Link inválido o caducado",
+          "then": "muestra el motivo exacto debajo del campo",
+          "to": "paste-link",
+          "toState": "error",
+          "outcome": "validation"
+        },
+        {
+          "do": "Tocar Cerrar",
+          "then": "descarta la hoja sin conectar",
+          "to": "dismiss"
+        }
+      ],
+      "platforms": {
+        "ios": {
+          "structure": "NavigationStack inside a .medium/.large modal sheet with full-width grouped URL TextField, native PasteButton, and bottom Connect CTA.",
+          "tips": [
+            "Use SwiftUI PasteButton(payloadType: URL.self) so iOS never shows an unexpected Allow Paste banner.",
+            "Keep the primary Conectar button anchored at the bottom via .safeAreaInset(edge: .bottom)."
+          ],
+          "nativeComponents": [
+            "Button (.borderedProminent)",
+            "Form",
+            "NavigationStack › toolbar (Medium Sheet)",
+            "PasteButton",
+            "PasteButton(payloadType: URL.self)",
+            "ProgressView",
+            "Section",
+            "TextField (.keyboardType(.URL))",
+            "ToolbarItem (.cancellationAction) › Button",
+            "safeAreaInset(edge: .bottom)"
+          ],
+          "libraryComponents": [],
+          "productComponents": [],
+          "symbols": [
+            "document.on.document",
+            "xmark"
+          ]
+        }
+      }
+    },
+    {
+      "id": "simulator-session",
+      "title": "Sesión del Simulator",
+      "flow": "connect-and-view",
+      "presentation": "full-screen",
+      "states": [
+        "live",
+        "loading",
+        "paused",
+        "error"
+      ],
+      "what": "Pure-black full-screen Simulator viewport with centered Apple-style top bar (Close leading, Simulator title centered, Access pill trailing) and direct screen touch — zero web toolbars.",
+      "rules": [
+        "v1 contains ZERO web or hardware bottom toolbars (no Home, App Switcher, Lock, Rotate, Screenshot, Grid, or Keyboard).",
+        "Top bar follows Apple 3-column alignment: circular X leading, centered Simulator title + Live subtitle, trailing Control / Solo lectura pill.",
+        "Loading, Paused, and Error states render vertically centered on pure black with consistent layout."
+      ],
+      "touch": [
+        {
+          "do": "Tocar la pantalla del Simulator",
+          "then": "envía el toque directamente al Simulator en el Mac (en modo Control)",
+          "to": "simulator-session"
+        },
+        {
+          "do": "Tocar X (Cerrar sesión)",
+          "then": "cierra la sesión y vuelve a Conectar",
+          "to": "dismiss"
+        },
+        {
+          "do": "Pausa desde el Mac",
+          "then": "muestra estado en pausa centrado hasta que el Mac reanude",
+          "to": "simulator-session",
+          "toState": "paused"
+        },
+        {
+          "do": "Caída de red o Access caducado",
+          "then": "muestra error centrado con Reintentar",
+          "to": "simulator-session",
+          "toState": "error",
+          "outcome": "error"
+        }
+      ],
+      "platforms": {
+        "ios": {
+          "structure": "fullScreenCover on pure black (#000000) with centered 3-column top overlay (X leading, Simulator title centered, Access pill trailing) and full-screen interactive Simulator canvas.",
+          "tips": [
+            "Keep the top overlay below the Dynamic Island safe area and center the Simulator title as Apple HIG specifies.",
+            "Map SwiftUI/UIKit touch coordinates directly to the Simulator logical point space."
+          ],
+          "nativeComponents": [
+            "Button (.borderedProminent)",
+            "Button (.glassEffect Circle › Dismiss)",
+            "ContentUnavailableView",
+            "ContentUnavailableView (with prominent Retry action)",
+            "HStack (safeAreaInset .top › Close + Centered Title + Access pill)",
+            "HStack (safeAreaInset .top › Close + Centered Title + Paused pill)",
+            "HStack (safeAreaInset .top › Close + Centered Title)",
+            "SimulatorVideoView (direct touch forwarding)",
+            "ZStack › fullScreenCover Simulator canvas + centered Apple top overlay",
+            "fullScreenCover › ContentUnavailableView",
+            "fullScreenCover › ProgressView"
+          ],
+          "libraryComponents": [],
+          "productComponents": [],
+          "symbols": [
+            "pause.fill",
+            "wifi.slash",
+            "xmark"
+          ]
+        }
+      }
+    }
+  ],
+  "components": {
+    "access-card": {
+      "ios": {
+        "native": "HStack (Rounded card + compact borderedProminent Capsule Connect)",
+        "level": "molecule",
+        "parts": [],
+        "params": [
+          "cta",
+          "icon",
+          "sub",
+          "title"
+        ],
+        "useWhen": "Mac-anchored Simulator Access cards on Connect (iPhone, iPad, Apple Watch) with a compact 1-tap Connect pill.",
+        "avoidWhen": "Do not use for certificates (use certificate-row)."
+      }
+    },
+    "certificate-row": {
+      "ios": {
+        "native": "HStack (List .insetGrouped row + swipeActions .destructive)",
+        "level": "molecule",
+        "parts": [],
+        "params": [
+          "fp",
+          "status",
+          "title"
+        ],
+        "useWhen": "Showing an installed Mac authority certificate with its full hostname, verifiable SHA-256 fingerprint, and trust status without truncating critical data.",
+        "avoidWhen": "Do not use for live Simulator sessions or Access links."
+      }
+    },
+    "guided-step": {
+      "ios": {
+        "native": "HStack (Numbered circle + VStack)",
+        "level": "molecule",
+        "parts": [],
+        "params": [
+          "num",
+          "sub",
+          "title"
+        ],
+        "useWhen": "Numbered 1-2-3 setup walkthrough rows on Connect Welcome and Certificates empty state.",
+        "avoidWhen": "Do not use for interactive lists or selectable options."
+      }
+    }
+  },
+  "tokens": {
+    "colors": {
+      "light": {
+        "primary": "#0A54BC",
+        "on-primary": "#FFFFFF",
+        "primary-container": "#D8E7FA",
+        "on-primary-container": "#06203D",
+        "secondary": "#374A5F",
+        "on-secondary": "#FFFFFF",
+        "secondary-container": "#D9E2EE",
+        "on-secondary-container": "#0C1A26",
+        "tertiary": "#0A7048",
+        "on-tertiary": "#FFFFFF",
+        "sky-top": "#D9E2EE",
+        "sky-middle": "#BFCEE1",
+        "sky-bottom": "#9FB3CE",
+        "surface": "#EEF3F9",
+        "surface-container-lowest": "#FFFFFF",
+        "surface-container-low": "#E5ECF5",
+        "surface-container": "#D9E2EE",
+        "surface-container-high": "#CCD8E7",
+        "surface-container-highest": "#BFCEE1",
+        "on-surface": "#0C1A26",
+        "on-surface-variant": "#374A5F",
+        "outline": "#4A5D72",
+        "outline-variant": "#C2CFE0",
+        "inverse-surface": "#121D2D",
+        "inverse-on-surface": "#EEF5FA",
+        "inverse-primary": "#6FAEFF",
+        "error": "#B52317",
+        "on-error": "#FFFFFF",
+        "error-container": "#FBE4E2",
+        "on-error-container": "#7A1009",
+        "success": "#0A7048",
+        "on-success": "#FFFFFF",
+        "warning": "#965A00",
+        "on-warning": "#FFFFFF",
+        "screen": "#000000",
+        "frame": "#050506"
+      },
+      "dark": {
+        "primary": "#6FAEFF",
+        "on-primary": "#06203D",
+        "primary-container": "#13345D",
+        "on-primary-container": "#D8E7FA",
+        "secondary": "#BCCAD8",
+        "on-secondary": "#0C1A26",
+        "secondary-container": "#1E2E44",
+        "on-secondary-container": "#EEF5FA",
+        "tertiary": "#5AD6A0",
+        "on-tertiary": "#04291A",
+        "sky-top": "#0C1420",
+        "sky-middle": "#121D2D",
+        "sky-bottom": "#19293D",
+        "surface": "#0C1420",
+        "surface-container-lowest": "#080E17",
+        "surface-container-low": "#121D2D",
+        "surface-container": "#19293D",
+        "surface-container-high": "#22344D",
+        "surface-container-highest": "#2C415E",
+        "on-surface": "#EEF5FA",
+        "on-surface-variant": "#BCCAD8",
+        "outline": "#9FB0C2",
+        "outline-variant": "#2C4059",
+        "inverse-surface": "#EEF3F9",
+        "inverse-on-surface": "#0C1A26",
+        "inverse-primary": "#0A54BC",
+        "error": "#FFA59C",
+        "on-error": "#4A0B06",
+        "error-container": "#4A1916",
+        "on-error-container": "#FFD5D0",
+        "success": "#5AD6A0",
+        "on-success": "#04291A",
+        "warning": "#FFC56B",
+        "on-warning": "#3D2200",
+        "screen": "#000000",
+        "frame": "#050506"
+      }
+    },
+    "roles": {},
+    "typography": {
+      "ios": {}
+    },
+    "rounded": {
+      "card": "16px"
+    },
+    "spacing": {
+      "xs": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "32px"
+    },
+    "motion": {
+      "session-pill": {
+        "purpose": "Reveal or auto-hide the compact Liquid Glass status pill over the live Simulator canvas",
+        "duration": "350ms",
+        "curve": "spring(duration: 0.35, bounce: 0.12)",
+        "reduced": "opacity crossfade 200ms"
+      },
+      "scanner-lock": {
+        "purpose": "Confirm QR code detection before opening the live Simulator Session",
+        "duration": "280ms",
+        "curve": "spring(duration: 0.28, bounce: 0.18)",
+        "reduced": "immediate highlight border without scale"
+      }
+    }
+  }
+}

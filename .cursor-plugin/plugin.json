@@ -1,0 +1,29 @@
+{
+  "name": "native-app-designer",
+  "displayName": "Native App Designer",
+  "version": "1.0.0",
+  "category": "Design",
+  "description": "Senior product designer for native apps on iPhone, iPad, Mac (iOS/iPadOS/macOS 27+, SwiftUI Liquid Glass) and Android (13+, Material 3 Expressive).",
+  "author": {
+    "name": "Jorgemrht"
+  },
+  "homepage": "https://github.com/jorgemrht/native-app-designer",
+  "repository": "https://github.com/jorgemrht/native-app-designer",
+  "license": "MIT",
+  "keywords": [
+    "native-app-design",
+    "product-design",
+    "apple-hig",
+    "swiftui",
+    "liquid-glass",
+    "material-3-expressive",
+    "jetpack-compose",
+    "ios",
+    "macos",
+    "android"
+  ],
+  "logo": "skills/native-app-designer/assets/icon.png",
+  "skills": [
+    "skills/native-app-designer"
+  ]
+}

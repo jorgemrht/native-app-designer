@@ -1,0 +1,9 @@
+{
+  "sourceLanguage" : "es",
+  "strings" : {
+    "Abrir…" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Open…" } } } },
+    "Elige una partitura" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose a score" } } } },
+    "El pedal pasa de página" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "The pedal turns the page" } } } }
+  },
+  "version" : "1.0"
+}

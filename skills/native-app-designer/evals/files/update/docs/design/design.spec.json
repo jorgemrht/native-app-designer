@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "1.0",
+  "generatedBy": "native-app-designer",
+  "product": "Riego",
+  "platforms": [
+    "ios"
+  ],
+  "languages": [
+    "es",
+    "en"
+  ],
+  "start": "home",
+  "devices": {},
+  "flows": {
+    "regar": [
+      "home",
+      "plant"
+    ]
+  },
+  "screens": [
+    {
+      "id": "home",
+      "title": "Hoy",
+      "flow": "regar",
+      "presentation": "root",
+      "states": [
+        "full",
+        "empty"
+      ],
+      "what": "Las plantas que toca regar hoy; la app se abre aquí.",
+      "rules": [],
+      "touch": [
+        {
+          "do": "Tocar una planta",
+          "then": "abre su ficha",
+          "to": "plant"
+        },
+        {
+          "do": "Deslizar una planta hacia la derecha",
+          "then": "la marca como regada: sale de la lista de hoy y se fija su próxima fecha",
+          "to": "home"
+        },
+        {
+          "do": "Tocar Añadir",
+          "then": "abre la hoja para dar de alta una planta (flujo Añadir, aún sin diseñar)",
+          "to": "end"
+        }
+      ],
+      "platforms": {
+        "ios": {
+          "structure": "La raíz de una NavigationStack, con título grande y una List(.insetGrouped).",
+          "tips": [
+            "Marcar como regada es swipeActions(edge: .leading) con un Button «Regada» y allowsFullSwipe: la página no puede imitar el gesto.",
+            "Cada fila es un NavigationLink, que dibuja él mismo el chevron; la fila entera es el destino.",
+            "Sin plantas para hoy, la lista deja paso a un ContentUnavailableView, que centra su símbolo, su título y su texto.",
+            "Añadir es la única acción principal: un ToolbarItem en .primaryAction."
+          ],
+          "nativeComponents": [
+            "ContentUnavailableView",
+            "List(.insetGrouped)",
+            "NavigationLink › VStack(Text, Text), swipeActions(edge: .leading)",
+            "NavigationStack › toolbar",
+            "Section › footer",
+            "ToolbarItem(.primaryAction) › Button",
+            "navigationTitle (large)"
+          ],
+          "libraryComponents": [],
+          "productComponents": [
+            "plant-row"
+          ],
+          "symbols": [
+            "checkmark",
+            "chevron.forward",
+            "plus"
+          ]
+        }
+      }
+    },
+    {
+      "id": "plant",
+      "title": "Planta",
+      "flow": "regar",
+      "presentation": "push",
+      "states": [
+        "default",
+        "overdue"
+      ],
+      "what": "La ficha de una planta: cada cuánto se riega, cuándo se regó y cuándo toca.",
+      "rules": [],
+      "touch": [
+        {
+          "do": "Tocar atrás",
+          "then": "vuelve a Hoy",
+          "to": "back"
+        },
+        {
+          "do": "Tocar Regar ahora",
+          "then": "la marca como regada, fija su próxima fecha y vuelve a Hoy",
+          "to": "home"
+        }
+      ],
+      "platforms": {
+        "ios": {
+          "structure": "Una pantalla apilada en la NavigationStack de Hoy, con título en línea y un Form.",
+          "tips": [
+            "El botón atrás es el del sistema: no se declara ni se dibuja.",
+            "Cada dato es un LabeledContent: la etiqueta a un lado y el valor al otro los alinea el sistema.",
+            "«Regar ahora» es un Button en su propia Section, al final del contenido: nunca fijado al borde inferior (aprendizaje activo en PRODUCT.md).",
+            "Cuando el riego va con retraso, el valor de «Toca» usa el color de error de la paleta y lo dice con palabras, no solo con el color."
+          ],
+          "nativeComponents": [
+            "Button",
+            "Form",
+            "LabeledContent",
+            "NavigationStack › toolbar",
+            "back button (the system's)",
+            "navigationTitle (inline)"
+          ],
+          "libraryComponents": [],
+          "productComponents": [],
+          "symbols": [
+            "chevron.backward"
+          ]
+        }
+      }
+    }
+  ],
+  "components": {
+    "plant-row": {
+      "ios": {
+        "native": "NavigationLink › VStack(Text, Text), swipeActions(edge: .leading)",
+        "level": "molecule",
+        "parts": [],
+        "params": [
+          "detail",
+          "title"
+        ],
+        "useWhen": "Una planta en una lista, que abre su ficha",
+        "avoidWhen": "Un dato de la ficha: usa LabeledContent"
+      },
+      "ipados": {
+        "native": "NavigationLink › VStack(Text, Text), swipeActions(edge: .leading)",
+        "level": "molecule",
+        "parts": [],
+        "params": [
+          "detail",
+          "title"
+        ],
+        "useWhen": "Una planta en una lista, que abre su ficha",
+        "avoidWhen": "Un dato de la ficha: usa LabeledContent"
+      }
+    }
+  },
+  "tokens": {
+    "colors": {
+      "light": {
+        "primary": "#1F6B3A",
+        "on-primary": "#FFFFFF",
+        "surface": "#FFFFFF",
+        "on-surface": "#1A1C1E",
+        "on-surface-variant": "#44474E",
+        "error": "#B3261E",
+        "on-error": "#FFFFFF"
+      },
+      "dark": {
+        "primary": "#8FD9A5",
+        "on-primary": "#00391A",
+        "surface": "#111318",
+        "on-surface": "#E2E2E9",
+        "on-surface-variant": "#C4C6D0",
+        "error": "#F2B8B5",
+        "on-error": "#601410"
+      }
+    },
+    "roles": {},
+    "typography": {
+      "ios": {},
+      "android": {}
+    },
+    "rounded": {
+      "card": "16px"
+    },
+    "spacing": {
+      "xs": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "32px"
+    },
+    "motion": {
+      "state-change": {
+        "duration": "200ms",
+        "delay": "0ms",
+        "timingFunction": "ease-out"
+      }
+    }
+  }
+}

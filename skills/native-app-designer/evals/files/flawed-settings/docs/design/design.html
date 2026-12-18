@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cuenta Clara · Ajustes</title>
+<link rel="stylesheet" href="kit/pd.css">
+<link rel="stylesheet" href="kit/ios.css">
+</head>
+<body>
+<script type="application/json" id="pd-config">
+{ "product": "Cuenta Clara", "page": "Ajustes", "platforms": ["ios"], "languages": ["es"],
+  "screens": [ { "id": "ajustes", "title": "Ajustes", "states": ["full"] }, { "id": "editar-perfil", "title": "Editar perfil", "states": ["full"] } ] }
+</script>
+<script type="application/json" id="pd-strings">
+{ "es": { "t": "Ajustes", "plan": "Cambiar plan", "exportar": "Exportar datos", "baja": "Dar de baja", "sync": "Sincronización",
+          "perfil": "Editar perfil", "nombre": "Nombre", "correo": "Correo", "buscar": "Buscar", "filtrar": "Filtrar", "ordenar": "Ordenar",
+          "compartir": "Compartir", "ayuda": "Ayuda", "avisos": "Avisos", "mas": "Más" } }
+</script>
+
+<template data-screen="ajustes" data-platform="ios" data-class="grouped">
+  <header class="ios-nav" data-bar="toolbar" data-native="NavigationStack › toolbar">
+    <div class="ios-nav-row">
+      <button class="ios-bar-btn icon" data-bar-item data-t-attr="aria-label:buscar"><i data-icon="search"></i></button>
+      <button class="ios-bar-btn icon" data-bar-item data-t-attr="aria-label:filtrar"><i data-icon="filter"></i></button>
+      <button class="ios-bar-btn icon" data-bar-item data-t-attr="aria-label:ordenar"><i data-icon="sort"></i></button>
+      <span class="ios-nav-title" data-t="t"></span>
+      <button class="ios-bar-btn icon" data-bar-item data-t-attr="aria-label:compartir"><i data-icon="share"></i></button>
+      <button class="ios-bar-btn icon" data-bar-item data-t-attr="aria-label:ayuda"><i data-icon="help"></i></button>
+      <button class="ios-bar-btn icon" data-bar-item data-t-attr="aria-label:avisos"><i data-icon="bell"></i></button>
+      <button class="ios-bar-btn icon" data-bar-item data-t-attr="aria-label:mas"><i data-icon="more"></i></button>
+    </div>
+  </header>
+  <main class="ios-scroll" data-native="Form">
+    <section class="ios-section">
+      <div class="ios-rows">
+        <div class="ios-row"><span class="ios-row-body" data-t="sync"></span><span data-status="ok" style="width:10px;height:10px;border-radius:50%;background:#34c759"></span></div>
+        <button class="ios-row" data-native="NavigationLink"><span class="ios-row-body" data-t="perfil"></span></button>
+      </div>
+    </section>
+    <div class="ios-actions">
+      <button class="ios-btn large" data-native="Button" data-t="plan"></button>
+      <button class="ios-btn large" data-native="Button" data-t="exportar"></button>
+      <button class="ios-btn large" data-native="Button" data-t="baja"></button>
+    </div>
+  </main>
+</template>
+
+<template data-screen="editar-perfil" data-platform="ios" data-class="grouped">
+  <div class="ios-dim"></div>
+  <section class="ios-sheet" data-presentation="sheet" data-native="sheet">
+    <header class="ios-nav"><div class="ios-nav-row"><span class="ios-nav-title" data-t="perfil"></span></div></header>
+    <div class="ios-section">
+      <div class="ios-rows">
+        <label class="ios-row"><span data-t="nombre"></span><input data-t-attr="aria-label:nombre"></label>
+        <label class="ios-row"><span data-t="correo"></span><input data-t-attr="aria-label:correo"></label>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script src="kit/icons.js"></script>
+<script src="kit/pd.js"></script>
+</body>
+</html>

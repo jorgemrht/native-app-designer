@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SimDrop · Design</title>
+<link rel="stylesheet" href="kit/pd.css">
+<link rel="stylesheet" href="kit/ios.css">
+<link rel="stylesheet" href="kit/macos.css">
+<link rel="stylesheet" href="kit/android.css">
+<link rel="stylesheet" href="kit/tokens.css">
+</head>
+<body>
+
+<script type="application/json" id="pd-config">
+{
+  "product": "SimDrop",
+  "page": "Design",
+  "intro": "Native iOS 27 design for SimDrop built 100% from native kit primitives (zero inline CSS): guided Mac certificate setup, Mac-anchored Access cards (iPhone, iPad, Apple Watch), live Apple Camera QR scanner focusing on SimDrop for Mac, Paste Link fallback, and pure-black full-screen Simulator Session with direct touch and zero web toolbars.",
+  "platforms": ["ios"],
+  "languages": ["es", "en"],
+  "devices": {
+    "ios": ["iphone-17e", "iphone-18-pro", "iphone-air", "iphone-18-pro-max", "iphone-duo-closed", "iphone-duo-open"]
+  },
+  "start": "connect",
+  "screens": [
+    {
+      "id": "connect",
+      "title": "Conectar",
+      "flow": "connect-and-view",
+      "presentation": "root",
+      "states": ["ready", "welcome", "loading", "error"],
+      "what": "Root screen with Mac certificate readiness, paired Mac Access cards (iPhone, iPad, Apple Watch), a clean Welcome onboarding card when empty, and bottom Scan QR dock.",
+      "rules": [
+        "No TabView: NavigationStack is the root because the app has one core job.",
+        "Top-right Certificates toolbar item is icon-only circular Liquid Glass (checkmark.shield) with aria-label.",
+        "Welcome state introduces SimDrop clearly with a 3-step setup card.",
+        "Loading and Error states render vertically centered native ContentUnavailableView / ProgressView; the bottom dock is hidden."
+      ],
+      "symbols": ["qrcode.viewfinder", "link", "checkmark.shield.fill", "iphone", "ipad", "applewatch", "wifi.slash"],
+      "touch": [
+        { "do": "Tocar Escanear QR", "then": "abre la cámara nativa para leer el QR de SimDrop en tu Mac", "to": "scan-qr" },
+        { "do": "Tocar Pegar enlace", "then": "abre la hoja para conectar con un Link copiado", "to": "paste-link" },
+        { "do": "Tocar Certificados", "then": "abre el gestor de certificados locales del Mac", "to": "certificates" },
+        { "do": "Tocar Conectar en un Simulator", "then": "abre la sesión a pantalla completa del Simulator", "to": "simulator-session" },
+        { "do": "Sin red local", "then": "muestra ContentUnavailableView centrado con Reintentar", "to": "connect", "toState": "error", "outcome": "error" }
+      ],
+      "notes": {
+        "ios": {
+          "structure": "NavigationStack root with large title (SimDrop), icon-only trailing Certificates toolbar button, Mac-anchored Access cards (iPhone, iPad, Apple Watch), and bottom action dock.",
+          "tips": [
+            "Large title collapses automatically into the Liquid Glass navigation bar on scroll.",
+            "Keep the trailing Certificates ToolbarItem icon-only (.topBarTrailing) with accessibilityLabel.",
+            "Center both ProgressView (loading) and ContentUnavailableView (error) vertically in the viewport and hide the bottom dock."
+          ]
+        }
+      }
+    },
+    {
+      "id": "certificates",
+      "title": "Certificados",
+      "flow": "connect-and-view",
+      "presentation": "sheet",
+      "states": ["installed", "empty", "error"],
+      "what": "Guided in-app Mac certificate manager: upload a .cer/.pem file, verify its full SHA-256 fingerprint without truncation, or follow the 3-step install guide.",
+      "rules": [
+        "SimDrop serves HTTPS only; the app pins each Mac's local authority certificate in Keychain.",
+        "Zero critical-data truncation: hostnames and full SHA-256 fingerprints span full row width with trust status stacked below.",
+        "Single canonical upload action in the bottom thumb zone (no redundant + button in the sheet toolbar)."
+      ],
+      "symbols": ["checkmark.shield.fill", "exclamationmark.triangle", "arrow.up.circle", "qrcode", "xmark"],
+      "touch": [
+        { "do": "Tocar Subir certificado", "then": "abre el selector nativo de Archivos para importar .cer o .pem", "to": "certificates", "toState": "installed" },
+        { "do": "Tocar Escanear QR de certificado", "then": "abre el escáner para descargar y verificar desde el Mac", "to": "scan-qr" },
+        { "do": "Subir archivo no válido", "then": "muestra aviso de error y mantiene los certificados previos", "to": "certificates", "toState": "error", "outcome": "validation" },
+        { "do": "Tocar Cerrar", "then": "cierra la hoja y vuelve a Conectar", "to": "dismiss" }
+      ],
+      "notes": {
+        "ios": {
+          "structure": "NavigationStack inside a .large modal sheet with leading Close button, full-width Mac certificate rows (or 3-step install guide when empty), and bottom Upload CTA.",
+          "tips": [
+            "Use SwiftUI .fileImporter(isPresented:allowedContentTypes: [.x509Certificate, .data]) for uploading .cer/.pem/.der files.",
+            "Render the SHA-256 fingerprint with .font(.caption.monospaced()) and .textSelection(.enabled) on its own full-width line."
+          ]
+        }
+      }
+    },
+    {
+      "id": "scan-qr",
+      "title": "Escanear QR",
+      "flow": "connect-and-view",
+      "presentation": "sheet",
+      "states": ["scanning", "loading", "no-camera", "error"],
+      "what": "Authentic Apple Camera QR scanner (DataScannerViewController) focusing directly on the SimDrop Mac app's QR code, with Paste Link fallback.",
+      "rules": [
+        "Dark camera sheet keeps white status bar (9:41, signal, battery) and circular dark Liquid Glass Close and Torch controls.",
+        "Loading, No-camera, and Error states center vertically using ProgressView / ContentUnavailableView.",
+        "If the Mac's certificate is not yet installed, route directly to Certificates."
+      ],
+      "symbols": ["qrcode", "xmark", "bolt", "link", "camera", "checkmark.shield"],
+      "touch": [
+        { "do": "Detectar QR de SimDrop", "then": "conecta con el Mac y abre la sesión del Simulator", "to": "simulator-session" },
+        { "do": "Tocar Pegar enlace", "then": "abre la hoja para introducir el Link manualmente", "to": "paste-link" },
+        { "do": "QR de Mac sin certificado", "then": "abre Certificados para instalar y confiar en el Mac", "to": "certificates" },
+        { "do": "Sin permiso de cámara", "then": "muestra estado centrado con Abrir Ajustes y Pegar enlace", "to": "scan-qr", "toState": "no-camera" },
+        { "do": "Tocar Cerrar", "then": "cierra el escáner y vuelve a Conectar", "to": "dismiss" }
+      ],
+      "notes": {
+        "ios": {
+          "structure": "Full-bleed camera viewfinder inside a .large modal sheet on dark-canvas with circular Liquid Glass Close and Torch controls and bottom Paste Link pill.",
+          "tips": [
+            "Wrap VisionKit DataScannerViewController (recognizedDataTypes: [.barcode(symbologies: [.qr])]) or AVCaptureSession.",
+            "Keep .preferredColorScheme(.dark) on the camera sheet so status bar and overlay chrome stay crisp white over video."
+          ]
+        }
+      }
+    },
+    {
+      "id": "paste-link",
+      "title": "Pegar enlace",
+      "flow": "connect-and-view",
+      "presentation": "sheet",
+      "states": ["ready", "loading", "error"],
+      "what": "Compact .medium sheet to paste a SimDrop HTTPS Link (including its certificate fingerprint fragment) and connect.",
+      "rules": [
+        "Single full-width grouped HTTPS URL field with .keyboardType(.URL) and .autocorrectionDisabled().",
+        "Native PasteButton so Viewers connect in one tap without an unexpected Allow Paste alert.",
+        "Loading state centers vertically and hides the bottom Connect CTA."
+      ],
+      "symbols": ["link", "document.on.document", "xmark"],
+      "touch": [
+        { "do": "Tocar Conectar (Link válido)", "then": "inicia la sesión con el Simulator del Mac", "to": "simulator-session" },
+        { "do": "Link inválido o caducado", "then": "muestra el motivo exacto debajo del campo", "to": "paste-link", "toState": "error", "outcome": "validation" },
+        { "do": "Tocar Cerrar", "then": "descarta la hoja sin conectar", "to": "dismiss" }
+      ],
+      "notes": {
+        "ios": {
+          "structure": "NavigationStack inside a .medium/.large modal sheet with full-width grouped URL TextField, native PasteButton, and bottom Connect CTA.",
+          "tips": [
+            "Use SwiftUI PasteButton(payloadType: URL.self) so iOS never shows an unexpected Allow Paste banner.",
+            "Keep the primary Conectar button anchored at the bottom via .safeAreaInset(edge: .bottom)."
+          ]
+        }
+      }
+    },
+    {
+      "id": "simulator-session",
+      "title": "Sesión del Simulator",
+      "flow": "connect-and-view",
+      "presentation": "full-screen",
+      "states": ["live", "loading", "paused", "error"],
+      "what": "Pure-black full-screen Simulator viewport with centered Apple-style top bar (Close leading, Simulator title centered, Access pill trailing) and direct screen touch — zero web toolbars.",
+      "rules": [
+        "v1 contains ZERO web or hardware bottom toolbars (no Home, App Switcher, Lock, Rotate, Screenshot, Grid, or Keyboard).",
+        "Top bar follows Apple 3-column alignment: circular X leading, centered Simulator title + Live subtitle, trailing Control / Solo lectura pill.",
+        "Loading, Paused, and Error states render vertically centered on pure black with consistent layout."
+      ],
+      "symbols": ["iphone", "xmark", "pause.fill", "wifi.slash"],
+      "touch": [
+        { "do": "Tocar la pantalla del Simulator", "then": "envía el toque directamente al Simulator en el Mac (en modo Control)", "to": "simulator-session" },
+        { "do": "Tocar X (Cerrar sesión)", "then": "cierra la sesión y vuelve a Conectar", "to": "dismiss" },
+        { "do": "Pausa desde el Mac", "then": "muestra estado en pausa centrado hasta que el Mac reanude", "to": "simulator-session", "toState": "paused" },
+        { "do": "Caída de red o Access caducado", "then": "muestra error centrado con Reintentar", "to": "simulator-session", "toState": "error", "outcome": "error" }
+      ],
+      "notes": {
+        "ios": {
+          "structure": "fullScreenCover on pure black (#000000) with centered 3-column top overlay (X leading, Simulator title centered, Access pill trailing) and full-screen interactive Simulator canvas.",
+          "tips": [
+            "Keep the top overlay below the Dynamic Island safe area and center the Simulator title as Apple HIG specifies.",
+            "Map SwiftUI/UIKit touch coordinates directly to the Simulator logical point space."
+          ]
+        }
+      }
+    }
+  ]
+}
+</script>
+
+<script type="application/json" id="pd-strings">
+{
+  "es": {
+    "app.title": "SimDrop",
+    "nav.certificates": "Certificados",
+    "nav.close": "Cerrar",
+    "nav.torch": "Linterna",
+
+    "connect.cert.ok.title": "1 certificado de Mac instalado",
+    "connect.cert.ok.sub": "MacBook-Pro.local · De confianza",
+    "connect.cert.empty.title": "Instala primero el certificado del Mac",
+    "connect.cert.empty.sub": "Sube el archivo .cer / .pem o escanea su QR",
+    "connect.recent.header": "Tus Macs y accesos",
+    "connect.recent.footer": "Toca Conectar para abrir el Simulator a pantalla completa.",
+    "connect.card1.title": "iPhone 18 Pro",
+    "connect.card1.sub": "MacBook-Pro.local",
+    "connect.card2.title": "iPad Air 11″",
+    "connect.card2.sub": "MacBook-Pro.local",
+    "connect.card3.title": "Apple Watch Series 11",
+    "connect.card3.sub": "Mac-Studio.local",
+    "connect.cta.connect": "Conectar",
+    "connect.cta.scan": "Escanear QR",
+    "connect.cta.paste": "Pegar enlace",
+    "connect.welcome.title": "Tu Simulator en la mano",
+    "connect.welcome.text": "Ve y toca cualquier Simulator de tu Mac a pantalla completa sin barras de navegador.",
+    "connect.step1.title": "Instala el certificado del Mac",
+    "connect.step1.sub": "Solo una vez por Mac desde Certificados.",
+    "connect.step2.title": "Escanea el QR de SimDrop",
+    "connect.step2.sub": "Apunta la cámara al QR que muestra tu Mac.",
+    "connect.step3.title": "Prueba tu app tocando la pantalla",
+    "connect.step3.sub": "El Simulator se abre a pantalla completa al instante.",
+    "connect.loading.text": "Comprobando accesos en tu red local…",
+    "connect.error.title": "Sin acceso a la red local",
+    "connect.error.text": "Activa el permiso de red local en Ajustes o comprueba que tu iPhone y tu Mac están en la misma red.",
+    "connect.error.retry": "Reintentar",
+
+    "cert.title": "Certificados",
+    "cert.list.header": "Autoridades instaladas en SimDrop",
+    "cert.list.footer": "SimDrop solo sirve HTTPS. Si regeneras el certificado en el Mac, elimina el anterior y sube el nuevo archivo .cer o .pem.",
+    "cert.row1.title": "MacBook-Pro.local",
+    "cert.row1.fp": "SHA-256 · 4F:92:A1:C8:0E:7B:33:D1",
+    "cert.row1.status": "De confianza",
+    "cert.row2.title": "Mac-Studio.local",
+    "cert.row2.fp": "SHA-256 · 8B:10:E4:55:9A:2C:71:0F",
+    "cert.row2.status": "De confianza",
+    "cert.cta.upload": "Subir certificado (.cer / .pem)",
+    "cert.cta.qr": "Escanear QR de certificado",
+    "cert.guide.step1.title": "Exporta o abre Certificado en el Mac",
+    "cert.guide.step1.sub": "En SimDrop para Mac ve a Ajustes › Certificado.",
+    "cert.guide.step2.title": "Sube el archivo .cer o .pem aquí",
+    "cert.guide.step2.sub": "Envíalo por AirDrop o guárdalo en Archivos e impórtalo.",
+    "cert.guide.step3.title": "Comprueba la huella SHA-256",
+    "cert.guide.step3.sub": "La app guardará la autoridad en el Llavero para futuras sesiones.",
+    "cert.error.title": "Archivo no válido",
+    "cert.error.text": "El archivo seleccionado no es un certificado de autoridad SimDrop (.cer, .pem o .der). Comprueba la exportación en tu Mac.",
+
+    "scan.title": "Escanear QR",
+    "scan.hint": "Enfoca el código QR de SimDrop en tu Mac",
+    "scan.detected": "mrht.local",
+    "scan.mode.video": "VÍDEO",
+    "scan.mode.photo": "FOTO",
+    "scan.mode.portrait": "RETRATO",
+    "scan.shutter": "Abrir enlace QR",
+    "scan.alt": "Vista previa de la cámara enfocando el código QR de SimDrop para Mac",
+    "scan.loading": "Verificando certificado y conectando…",
+    "scan.empty.title": "Cámara no disponible",
+    "scan.empty.text": "Permite el acceso a la cámara en Ajustes para leer el código QR, o pega el enlace del Mac directamente.",
+    "scan.empty.settings": "Abrir Ajustes",
+    "scan.error.title": "Certificado del Mac no instalado",
+    "scan.error.text": "Este QR pertenece a MacBook-Pro.local, pero su certificado aún no está instalado en la app.",
+    "scan.error.install": "Instalar certificado",
+
+    "paste.title": "Pegar enlace",
+    "paste.field.label": "Enlace de acceso HTTPS",
+    "paste.field.placeholder": "https://macbook-pro.local:47380/#…",
+    "paste.field.help": "Copia el enlace desde SimDrop en tu Mac (incluye el token y la huella del certificado).",
+    "paste.clipboard": "Pegar del portapapeles",
+    "paste.cta": "Conectar",
+    "paste.loading": "Conectando con MacBook-Pro.local…",
+    "paste.error": "El enlace no es válido o el acceso ha caducado. Genera uno nuevo en tu Mac.",
+
+    "session.sim.name": "iPhone 18 Pro",
+    "session.live": "En vivo · Control",
+    "session.status.control": "Control",
+    "session.disconnect": "Desconectar",
+    "session.loading.title": "Conectando con MacBook-Pro.local",
+    "session.loading.text": "Esperando la imagen del Simulator por HTTPS…",
+    "session.paused.title": "Sesión en pausa desde el Mac",
+    "session.paused.text": "El dueño del Mac ha pausado este acceso. Volverá automáticamente cuando lo reanude.",
+    "session.error.title": "Conexión interrumpida",
+    "session.error.text": "El Mac no responde o el Simulator se ha cerrado. Comprueba la red e inténtalo de nuevo.",
+    "session.retry": "Reintentar",
+    "session.mock.title": "App en prueba",
+    "session.mock.badge": "iOS 27",
+    "session.mock.card1.title": "Vista previa interactiva",
+    "session.mock.card1.body": "Toca directamente cualquier control del Simulator para probar tu app en mano.",
+    "session.mock.card2.title": "Sin barras del navegador",
+    "session.mock.card2.body": "Solo el Simulator a pantalla completa y la salida mínima arriba.",
+
+    "comp.step.num1": "1",
+    "comp.step.num2": "2",
+    "comp.step.num3": "3"
+  },
+  "en": {
+    "app.title": "SimDrop",
+    "nav.certificates": "Certificates",
+    "nav.close": "Close",
+    "nav.torch": "Flashlight",
+
+    "connect.cert.ok.title": "1 Mac certificate installed",
+    "connect.cert.ok.sub": "MacBook-Pro.local · Trusted",
+    "connect.cert.empty.title": "Install your Mac certificate first",
+    "connect.cert.empty.sub": "Upload the .cer / .pem file or scan its QR",
+    "connect.recent.header": "Your Macs & accesses",
+    "connect.recent.footer": "Tap Connect to open the Simulator full-screen.",
+    "connect.card1.title": "iPhone 18 Pro",
+    "connect.card1.sub": "MacBook-Pro.local",
+    "connect.card2.title": "iPad Air 11″",
+    "connect.card2.sub": "MacBook-Pro.local",
+    "connect.card3.title": "Apple Watch Series 11",
+    "connect.card3.sub": "Mac-Studio.local",
+    "connect.cta.connect": "Connect",
+    "connect.cta.scan": "Scan QR",
+    "connect.cta.paste": "Paste Link",
+    "connect.welcome.title": "Your Simulator in hand",
+    "connect.welcome.text": "View and touch any Simulator running on your Mac full-screen with zero browser chrome.",
+    "connect.step1.title": "Install your Mac certificate",
+    "connect.step1.sub": "Done once per Mac from Certificates.",
+    "connect.step2.title": "Scan the SimDrop QR",
+    "connect.step2.sub": "Point your camera at the QR shown on your Mac.",
+    "connect.step3.title": "Test your app by touching the screen",
+    "connect.step3.sub": "The Simulator opens full-screen right away.",
+    "connect.loading.text": "Checking accesses on your local network…",
+    "connect.error.title": "Local network unavailable",
+    "connect.error.text": "Allow Local Network access in Settings or check that your iPhone and Mac are on the same network.",
+    "connect.error.retry": "Retry",
+
+    "cert.title": "Certificates",
+    "cert.list.header": "Installed SimDrop authorities",
+    "cert.list.footer": "SimDrop serves HTTPS only. If you regenerate the certificate on your Mac, remove the old one and upload the new .cer or .pem file.",
+    "cert.row1.title": "MacBook-Pro.local",
+    "cert.row1.fp": "SHA-256 · 4F:92:A1:C8:0E:7B:33:D1",
+    "cert.row1.status": "Trusted",
+    "cert.row2.title": "Mac-Studio.local",
+    "cert.row2.fp": "SHA-256 · 8B:10:E4:55:9A:2C:71:0F",
+    "cert.row2.status": "Trusted",
+    "cert.cta.upload": "Upload certificate (.cer / .pem)",
+    "cert.cta.qr": "Scan certificate QR",
+    "cert.guide.step1.title": "Open Certificate on your Mac",
+    "cert.guide.step1.sub": "In SimDrop for Mac, go to Settings › Certificate.",
+    "cert.guide.step2.title": "Upload the .cer or .pem file here",
+    "cert.guide.step2.sub": "AirDrop it or save to Files, then import it below.",
+    "cert.guide.step3.title": "Match the SHA-256 fingerprint",
+    "cert.guide.step3.sub": "The app pins the authority in Keychain for future sessions.",
+    "cert.error.title": "Invalid certificate file",
+    "cert.error.text": "The selected file is not a valid SimDrop authority certificate (.cer, .pem, or .der). Check the export on your Mac.",
+
+    "scan.title": "Scan QR",
+    "scan.hint": "Point at the SimDrop QR code on your Mac",
+    "scan.detected": "mrht.local",
+    "scan.mode.video": "VIDEO",
+    "scan.mode.photo": "PHOTO",
+    "scan.mode.portrait": "PORTRAIT",
+    "scan.shutter": "Open QR Link",
+    "scan.alt": "Live camera preview focusing on the SimDrop for Mac QR code",
+    "scan.loading": "Verifying certificate and connecting…",
+    "scan.empty.title": "Camera unavailable",
+    "scan.empty.text": "Allow Camera access in Settings to scan the QR code, or paste the Link from your Mac directly.",
+    "scan.empty.settings": "Open Settings",
+    "scan.error.title": "Mac certificate not installed",
+    "scan.error.text": "This QR belongs to MacBook-Pro.local, but its certificate is not installed in the app yet.",
+    "scan.error.install": "Install certificate",
+
+    "paste.title": "Paste Link",
+    "paste.field.label": "HTTPS Access Link",
+    "paste.field.placeholder": "https://macbook-pro.local:47380/#…",
+    "paste.field.help": "Copy the Link from SimDrop on your Mac (includes token and certificate fingerprint).",
+    "paste.clipboard": "Paste from Clipboard",
+    "paste.cta": "Connect",
+    "paste.loading": "Connecting to MacBook-Pro.local…",
+    "paste.error": "This Link is invalid or the Access has expired. Create a new one on your Mac.",
+
+    "session.sim.name": "iPhone 18 Pro",
+    "session.live": "Live · Control",
+    "session.status.control": "Control",
+    "session.disconnect": "Disconnect",
+    "session.loading.title": "Connecting to MacBook-Pro.local",
+    "session.loading.text": "Waiting for the Simulator picture over HTTPS…",
+    "session.paused.title": "Session paused from Mac",
+    "session.paused.text": "The Mac owner paused this Access. It will resume automatically when unpaused.",
+    "session.error.title": "Connection lost",
+    "session.error.text": "The Mac is unreachable or the Simulator shut down. Check your network and try again.",
+    "session.retry": "Retry",
+    "session.mock.title": "App under test",
+    "session.mock.badge": "iOS 27",
+    "session.mock.card1.title": "Interactive preview",
+    "session.mock.card1.body": "Touch any Simulator control directly to test your app in hand.",
+    "session.mock.card2.title": "Zero browser chrome",
+    "session.mock.card2.body": "Only the full-screen Simulator and minimal exit at the top.",
+
+    "comp.step.num1": "1",
+    "comp.step.num2": "2",
+    "comp.step.num3": "3"
+  }
+}
+</script>
+
+<main id="pd"></main>
+
+<!-- pd:generated -->
+<section class="pd-sys">
+<h2>Palette · light</h2>
+<div class="pd-swatches" data-appearance="light">
+<figure class="pd-sw"><i style="background: var(--color-primary);"></i><figcaption><b>primary</b><br>#0A54BC</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-primary);"></i><figcaption><b>on-primary</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-primary-container);"></i><figcaption><b>primary-container</b><br>#D8E7FA</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-primary-container);"></i><figcaption><b>on-primary-container</b><br>#06203D</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-secondary);"></i><figcaption><b>secondary</b><br>#374A5F</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-secondary);"></i><figcaption><b>on-secondary</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-secondary-container);"></i><figcaption><b>secondary-container</b><br>#D9E2EE</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-secondary-container);"></i><figcaption><b>on-secondary-container</b><br>#0C1A26</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-tertiary);"></i><figcaption><b>tertiary</b><br>#0A7048</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-tertiary);"></i><figcaption><b>on-tertiary</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-sky-top);"></i><figcaption><b>sky-top</b><br>#D9E2EE</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-sky-middle);"></i><figcaption><b>sky-middle</b><br>#BFCEE1</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-sky-bottom);"></i><figcaption><b>sky-bottom</b><br>#9FB3CE</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-surface);"></i><figcaption><b>surface</b><br>#EEF3F9</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-surface-container-lowest);"></i><figcaption><b>surface-container-lowest</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-surface-container-low);"></i><figcaption><b>surface-container-low</b><br>#E5ECF5</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-surface-container);"></i><figcaption><b>surface-container</b><br>#D9E2EE</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-surface-container-high);"></i><figcaption><b>surface-container-high</b><br>#CCD8E7</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-surface-container-highest);"></i><figcaption><b>surface-container-highest</b><br>#BFCEE1</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-surface);"></i><figcaption><b>on-surface</b><br>#0C1A26</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-surface-variant);"></i><figcaption><b>on-surface-variant</b><br>#374A5F</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-outline);"></i><figcaption><b>outline</b><br>#4A5D72</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-outline-variant);"></i><figcaption><b>outline-variant</b><br>#C2CFE0</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-inverse-surface);"></i><figcaption><b>inverse-surface</b><br>#121D2D</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-inverse-on-surface);"></i><figcaption><b>inverse-on-surface</b><br>#EEF5FA</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-inverse-primary);"></i><figcaption><b>inverse-primary</b><br>#6FAEFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-error);"></i><figcaption><b>error</b><br>#B52317</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-error);"></i><figcaption><b>on-error</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-error-container);"></i><figcaption><b>error-container</b><br>#FBE4E2</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-error-container);"></i><figcaption><b>on-error-container</b><br>#7A1009</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-success);"></i><figcaption><b>success</b><br>#0A7048</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-success);"></i><figcaption><b>on-success</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-warning);"></i><figcaption><b>warning</b><br>#965A00</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-warning);"></i><figcaption><b>on-warning</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-screen);"></i><figcaption><b>screen</b><br>#000000</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-frame);"></i><figcaption><b>frame</b><br>#050506</figcaption></figure>
+</div>
+<h2>Palette · dark</h2>
+<div class="pd-swatches" data-appearance="dark">
+<figure class="pd-sw"><i style="background: var(--color-primary);"></i><figcaption><b>primary</b><br>#6FAEFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-primary);"></i><figcaption><b>on-primary</b><br>#06203D</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-primary-container);"></i><figcaption><b>primary-container</b><br>#13345D</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-primary-container);"></i><figcaption><b>on-primary-container</b><br>#D8E7FA</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-secondary);"></i><figcaption><b>secondary</b><br>#BCCAD8</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-secondary);"></i><figcaption><b>on-secondary</b><br>#0C1A26</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-secondary-container);"></i><figcaption><b>secondary-container</b><br>#1E2E44</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-secondary-container);"></i><figcaption><b>on-secondary-container</b><br>#EEF5FA</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-tertiary);"></i><figcaption><b>tertiary</b><br>#5AD6A0</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-tertiary);"></i><figcaption><b>on-tertiary</b><br>#04291A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-sky-top);"></i><figcaption><b>sky-top</b><br>#0C1420</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-sky-middle);"></i><figcaption><b>sky-middle</b><br>#121D2D</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-sky-bottom);"></i><figcaption><b>sky-bottom</b><br>#19293D</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-surface);"></i><figcaption><b>surface</b><br>#0C1420</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-surface-container-lowest);"></i><figcaption><b>surface-container-lowest</b><br>#080E17</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-surface-container-low);"></i><figcaption><b>surface-container-low</b><br>#121D2D</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-surface-container);"></i><figcaption><b>surface-container</b><br>#19293D</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-surface-container-high);"></i><figcaption><b>surface-container-high</b><br>#22344D</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-surface-container-highest);"></i><figcaption><b>surface-container-highest</b><br>#2C415E</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-surface);"></i><figcaption><b>on-surface</b><br>#EEF5FA</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-surface-variant);"></i><figcaption><b>on-surface-variant</b><br>#BCCAD8</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-outline);"></i><figcaption><b>outline</b><br>#9FB0C2</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-outline-variant);"></i><figcaption><b>outline-variant</b><br>#2C4059</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-inverse-surface);"></i><figcaption><b>inverse-surface</b><br>#EEF3F9</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-inverse-on-surface);"></i><figcaption><b>inverse-on-surface</b><br>#0C1A26</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-inverse-primary);"></i><figcaption><b>inverse-primary</b><br>#0A54BC</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-error);"></i><figcaption><b>error</b><br>#FFA59C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-error);"></i><figcaption><b>on-error</b><br>#4A0B06</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-error-container);"></i><figcaption><b>error-container</b><br>#4A1916</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-error-container);"></i><figcaption><b>on-error-container</b><br>#FFD5D0</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-success);"></i><figcaption><b>success</b><br>#5AD6A0</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-success);"></i><figcaption><b>on-success</b><br>#04291A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-warning);"></i><figcaption><b>warning</b><br>#FFC56B</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-on-warning);"></i><figcaption><b>on-warning</b><br>#3D2200</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-screen);"></i><figcaption><b>screen</b><br>#000000</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-frame);"></i><figcaption><b>frame</b><br>#050506</figcaption></figure>
+</div>
+<h2>Contrast, measured by tokens.py (8 pairs)</h2>
+<table><tr><th>Component</th><th>Appearance</th><th>Text on background, as drawn</th><th>Ratio</th><th>Needs</th><th></th></tr>
+<tr><td>body-text</td><td>light</td><td>#0C1A26 on #EEF3F9</td><td>15.80 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>secondary-text</td><td>light</td><td>#374A5F on #EEF3F9</td><td>8.16 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>primary-action</td><td>light</td><td>#FFFFFF on #0A54BC</td><td>6.98 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>primary-container-text</td><td>light</td><td>#06203D on #D8E7FA</td><td>13.05 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>error-text</td><td>light</td><td>#B52317 on #EEF3F9</td><td>5.85 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>error-banner</td><td>light</td><td>#7A1009 on #FBE4E2</td><td>9.08 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>success-text</td><td>light</td><td>#0A7048 on #EEF3F9</td><td>5.50 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>warning-text</td><td>light</td><td>#965A00 on #EEF3F9</td><td>5.01 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>body-text</td><td>dark</td><td>#EEF5FA on #0C1420</td><td>16.78 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>secondary-text</td><td>dark</td><td>#BCCAD8 on #0C1420</td><td>11.07 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>primary-action</td><td>dark</td><td>#06203D on #6FAEFF</td><td>7.16 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>primary-container-text</td><td>dark</td><td>#D8E7FA on #13345D</td><td>9.98 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>error-text</td><td>dark</td><td>#FFA59C on #0C1420</td><td>9.78 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>error-banner</td><td>dark</td><td>#FFD5D0 on #4A1916</td><td>10.88 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>success-text</td><td>dark</td><td>#5AD6A0 on #0C1420</td><td>10.17 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>warning-text</td><td>dark</td><td>#FFC56B on #0C1420</td><td>11.83 : 1</td><td>4.5</td><td>ok</td></tr>
+</table>
+<h2>Shape</h2>
+<table><tr><th>Token</th><th>Value</th></tr>
+<tr><td>card</td><td>16px</td></tr>
+</table>
+<h2>Spacing</h2>
+<table><tr><th>Token</th><th>Value</th></tr>
+<tr><td>xs</td><td>4px</td></tr>
+<tr><td>sm</td><td>8px</td></tr>
+<tr><td>md</td><td>16px</td></tr>
+<tr><td>lg</td><td>24px</td></tr>
+<tr><td>xl</td><td>32px</td></tr>
+</table>
+<h2>Motion</h2>
+<table><tr><th>Token</th><th>Value</th></tr>
+<tr><td>session-pill.purpose</td><td>Reveal or auto-hide the compact Liquid Glass status pill over the live Simulator canvas</td></tr>
+<tr><td>session-pill.duration</td><td>350ms</td></tr>
+<tr><td>session-pill.curve</td><td>spring(duration: 0.35, bounce: 0.12)</td></tr>
+<tr><td>session-pill.reduced</td><td>opacity crossfade 200ms</td></tr>
+<tr><td>scanner-lock.purpose</td><td>Confirm QR code detection before opening the live Simulator Session</td></tr>
+<tr><td>scanner-lock.duration</td><td>280ms</td></tr>
+<tr><td>scanner-lock.curve</td><td>spring(duration: 0.28, bounce: 0.18)</td></tr>
+<tr><td>scanner-lock.reduced</td><td>immediate highlight border without scale</td></tr>
+</table>
+<p>Generated from PALETTE.md. Text sizes follow the Text size control in the gallery above; nothing here is a measure to copy.</p>
+</section>
+<!-- /pd:generated -->
+
+<!-- ==================== MODULAR PRODUCT COMPONENTS ==================== -->
+
+<template data-component="guided-step" data-platform="ios"
+  data-level="molecule"
+  data-sample="num:comp.step.num1 title:connect.step1.title sub:connect.step1.sub"
+  data-use-when="Numbered 1-2-3 setup walkthrough rows on Connect Welcome and Certificates empty state."
+  data-avoid-when="Do not use for interactive lists or selectable options.">
+  <div class="ios-step-row" data-native="HStack (Numbered circle + VStack)">
+    <span class="ios-step-num t-footnote" data-t="{num}" aria-hidden="true"></span>
+    <div class="ios-step-body">
+      <strong class="t-subhead" data-t="{title}"></strong>
+      <span class="t-footnote ios-sec" data-t="{sub}"></span>
+    </div>
+  </div>
+</template>
+
+<template data-component="access-card" data-platform="ios"
+  data-level="molecule"
+  data-sample="icon:iphone title:connect.card1.title sub:connect.card1.sub cta:connect.cta.connect"
+  data-use-when="Mac-anchored Simulator Access cards on Connect (iPhone, iPad, Apple Watch) with a compact 1-tap Connect pill."
+  data-avoid-when="Do not use for certificates (use certificate-row).">
+  <div class="ios-action-card" data-native="HStack (Rounded card + compact borderedProminent Capsule Connect)">
+    <span class="ios-summary-icon" aria-hidden="true"><i data-icon="{icon}"></i></span>
+    <div class="ios-summary-body">
+      <strong class="t-body" data-t="{title}"></strong>
+      <span class="t-footnote ios-sec" data-t="{sub}"></span>
+    </div>
+    <button class="ios-action-pill" data-native="Button (.borderedProminent Capsule)" data-t="{cta}"></button>
+  </div>
+</template>
+
+<template data-component="certificate-row" data-platform="ios"
+  data-level="molecule"
+  data-sample="title:cert.row1.title fp:cert.row1.fp status:cert.row1.status"
+  data-use-when="Showing an installed Mac authority certificate with its full hostname, verifiable SHA-256 fingerprint, and trust status without truncating critical data."
+  data-avoid-when="Do not use for live Simulator sessions or Access links.">
+  <div class="ios-row has-icon" data-native="HStack (List .insetGrouped row + swipeActions .destructive)">
+    <i class="ios-row-icon" data-icon="shield" aria-hidden="true"></i>
+    <span class="ios-row-body">
+      <strong class="t-body" data-t="{title}"></strong>
+      <small class="ios-mono" data-t="{fp}"></small>
+      <span class="ios-status-meta t-caption" data-status="ok">
+        <span class="ios-status-dot" aria-hidden="true"></span>
+        <span data-t="{status}"></span>
+      </span>
+    </span>
+  </div>
+</template>
+
+<!-- ==================== SCREEN 1: CONNECT (ROOT) ==================== -->
+
+<template data-screen="connect" data-platform="ios" data-class="sky">
+  <header class="ios-nav" data-native="NavigationStack › toolbar" data-bar="toolbar" data-bar-max="3">
+    <div class="ios-nav-row">
+      <div class="ios-nav-side"></div>
+      <div class="ios-nav-title t-headline"></div>
+      <div class="ios-nav-side trailing">
+        <button class="ios-bar-btn icon" data-native="ToolbarItem (.topBarTrailing) › Button (icon-only Liquid Glass)" data-bar-item data-go="certificates" data-t-attr="aria-label:nav.certificates">
+          <i data-icon="shield" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <h1 class="ios-large-title t-large-title" data-native="navigationTitle (.large)" data-t="app.title"></h1>
+  </header>
+
+  <div class="ios-scroll ios-pad" data-native="ScrollView">
+    <button class="ios-summary-card" data-state="ready" data-native="Button (Certificate status card)" data-go="certificates">
+      <span class="ios-summary-icon" aria-hidden="true"><i data-icon="shield"></i></span>
+      <span class="ios-summary-body">
+        <strong class="t-subhead" data-t="connect.cert.ok.title"></strong>
+        <span class="t-footnote ios-sec" data-t="connect.cert.ok.sub"></span>
+      </span>
+      <i class="ios-chevron" data-icon="chevron-right" data-directional aria-hidden="true"></i>
+    </button>
+
+    <button class="ios-summary-card" data-state="welcome" data-native="Button (Certificate setup card)" data-go="certificates">
+      <span class="ios-summary-icon" aria-hidden="true"><i data-icon="shield"></i></span>
+      <span class="ios-summary-body">
+        <strong class="t-subhead" data-t="connect.cert.empty.title"></strong>
+        <span class="t-footnote ios-sec" data-t="connect.cert.empty.sub"></span>
+      </span>
+      <i class="ios-chevron" data-icon="chevron-right" data-directional aria-hidden="true"></i>
+    </button>
+
+    <section class="ios-section" data-state="ready" data-native="Section">
+      <h2 class="ios-section-header t-footnote" data-native="Section › header" data-t="connect.recent.header"></h2>
+      <div data-use="access-card" data-go="simulator-session" data-with="icon:iphone title:connect.card1.title sub:connect.card1.sub cta:connect.cta.connect"></div>
+      <div data-use="access-card" data-go="simulator-session" data-with="icon:ipad title:connect.card2.title sub:connect.card2.sub cta:connect.cta.connect"></div>
+      <div data-use="access-card" data-go="simulator-session" data-with="icon:watch title:connect.card3.title sub:connect.card3.sub cta:connect.cta.connect"></div>
+      <p class="ios-section-footer t-footnote" data-native="Section › footer" data-t="connect.recent.footer"></p>
+    </section>
+
+    <div class="ios-guide-card" data-state="welcome" data-native="VStack (Welcome onboarding card)">
+      <div class="ios-step-body">
+        <strong class="t-headline" data-t="connect.welcome.title"></strong>
+        <span class="t-footnote ios-sec" data-t="connect.welcome.text"></span>
+      </div>
+      <div data-use="guided-step" data-with="num:comp.step.num1 title:connect.step1.title sub:connect.step1.sub"></div>
+      <div data-use="guided-step" data-with="num:comp.step.num2 title:connect.step2.title sub:connect.step2.sub"></div>
+      <div data-use="guided-step" data-with="num:comp.step.num3 title:connect.step3.title sub:connect.step3.sub"></div>
+    </div>
+
+    <div class="ios-empty" data-state="loading" data-native="ProgressView">
+      <span class="ios-spinner" aria-hidden="true"></span>
+      <p class="t-subhead" data-t="connect.loading.text"></p>
+    </div>
+
+    <div class="ios-empty" data-state="error" data-native="ContentUnavailableView (with prominent Retry action)">
+      <i data-icon="wifi-off" aria-hidden="true"></i>
+      <h3 class="t-title-2" data-t="connect.error.title"></h3>
+      <p class="t-subhead" data-t="connect.error.text"></p>
+      <button class="ios-btn prominent" data-native="Button (.borderedProminent)" data-prominence="primary" data-go="connect" data-go-state="ready" data-t="connect.error.retry"></button>
+    </div>
+  </div>
+
+  <footer class="ios-bottom-dock" data-state="ready welcome" data-native="safeAreaInset(edge: .bottom)">
+    <button class="ios-btn prominent large" data-native="Button (.borderedProminent)" data-prominence="primary" data-go="scan-qr">
+      <i data-icon="qr" aria-hidden="true"></i>
+      <span data-t="connect.cta.scan"></span>
+    </button>
+    <button class="ios-btn large" data-native="Button (.bordered › Paste Link)" data-go="paste-link">
+      <i data-icon="link" aria-hidden="true"></i>
+      <span data-t="connect.cta.paste"></span>
+    </button>
+  </footer>
+</template>
+
+<!-- ==================== SCREEN 2: CERTIFICATES (SHEET) ==================== -->
+
+<template data-screen="certificates" data-platform="ios" data-class="grouped" data-presentation="sheet">
+  <header class="ios-nav" data-native="NavigationStack › toolbar (Sheet)" data-bar="toolbar" data-bar-max="2">
+    <div class="ios-nav-row">
+      <div class="ios-nav-side">
+        <button class="ios-bar-btn icon" data-native="ToolbarItem (.cancellationAction) › Button" data-bar-item data-dismiss data-go="connect" data-t-attr="aria-label:nav.close">
+          <i data-icon="close" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="ios-nav-title t-headline" data-t="cert.title"></div>
+      <div class="ios-nav-side trailing"></div>
+    </div>
+  </header>
+
+  <div class="ios-scroll ios-pad" data-native="List (.insetGrouped)">
+    <div class="ios-err-banner" data-state="error" data-native="HStack (inline error callout)" data-status="err">
+      <i data-icon="warning" aria-hidden="true"></i>
+      <div>
+        <strong class="t-subhead" data-t="cert.error.title"></strong>
+        <p class="t-footnote" data-t="cert.error.text"></p>
+      </div>
+    </div>
+
+    <section class="ios-section" data-state="installed error" data-native="Section">
+      <h2 class="ios-section-header t-footnote" data-native="Section › header" data-t="cert.list.header"></h2>
+      <div class="ios-rows" data-native="List (.insetGrouped)">
+        <div data-use="certificate-row" data-with="title:cert.row1.title fp:cert.row1.fp status:cert.row1.status"></div>
+        <div data-use="certificate-row" data-with="title:cert.row2.title fp:cert.row2.fp status:cert.row2.status"></div>
+      </div>
+      <p class="ios-section-footer t-footnote" data-native="Section › footer" data-t="cert.list.footer"></p>
+    </section>
+
+    <div class="ios-guide-card" data-state="empty" data-native="VStack (3-step certificate install card)">
+      <div data-use="guided-step" data-with="num:comp.step.num1 title:cert.guide.step1.title sub:cert.guide.step1.sub"></div>
+      <div data-use="guided-step" data-with="num:comp.step.num2 title:cert.guide.step2.title sub:cert.guide.step2.sub"></div>
+      <div data-use="guided-step" data-with="num:comp.step.num3 title:cert.guide.step3.title sub:cert.guide.step3.sub"></div>
+    </div>
+  </div>
+
+  <footer class="ios-bottom-dock" data-native="safeAreaInset(edge: .bottom)">
+    <button class="ios-btn prominent large" data-native="Button (.borderedProminent › fileImporter)" data-prominence="primary" data-go="certificates" data-go-state="installed">
+      <i data-icon="upload" aria-hidden="true"></i>
+      <span data-t="cert.cta.upload"></span>
+    </button>
+    <button class="ios-btn large" data-native="Button (.bordered › Scan Certificate QR)" data-go="scan-qr">
+      <i data-icon="qr" aria-hidden="true"></i>
+      <span data-t="cert.cta.qr"></span>
+    </button>
+  </footer>
+</template>
+
+<!-- ==================== SCREEN 3: SCAN QR (SHEET) ==================== -->
+
+<template data-screen="scan-qr" data-platform="ios" data-class="dark-canvas" data-presentation="sheet">
+  <header class="ios-camera-top" data-state="scanning" data-native="Camera top controls (Flash, Live, Torch)">
+    <button class="ios-bar-btn icon" data-native="Button (.glassEffect Circle)" data-dismiss data-go="connect" data-t-attr="aria-label:nav.close">
+      <i data-icon="close" aria-hidden="true"></i>
+    </button>
+    <div class="ios-camera-top-icons" aria-hidden="true">
+      <i data-icon="bolt"></i>
+      <i data-icon="camera"></i>
+      <i data-icon="qr"></i>
+    </div>
+    <span></span>
+  </header>
+
+  <header class="ios-nav" data-not-state="scanning" data-native="Toolbar (Liquid Glass overlay)" data-bar="toolbar" data-bar-max="2">
+    <div class="ios-nav-row">
+      <div class="ios-nav-side">
+        <button class="ios-bar-btn icon" data-native="Button (.glassEffect Circle)" data-bar-item data-dismiss data-go="connect" data-t-attr="aria-label:nav.close">
+          <i data-icon="close" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="ios-nav-title t-headline" data-t="scan.title"></div>
+      <div class="ios-nav-side trailing"></div>
+    </div>
+  </header>
+
+  <div class="ios-camera-stage" data-state="scanning" data-native="Apple Camera QR Scanner (3x3 grid + yellow QR detection pill)">
+    <img class="ios-camera-bg" src="assets/simdrop-mac-qr.png" alt="SimDrop Mac QR" data-t-attr="alt:scan.alt">
+    <button class="ios-camera-reticle" data-native="QR viewfinder reticle" data-go="simulator-session" data-t-attr="aria-label:scan.hint"></button>
+    <button class="ios-camera-qr-pill" data-native="Apple Camera detected QR Link pill" data-go="simulator-session">
+      <i data-icon="compass" aria-hidden="true"></i>
+      <span data-t="scan.detected"></span>
+    </button>
+  </div>
+
+  <footer class="ios-camera-bottom" data-state="scanning" data-native="Apple Camera shutter deck">
+    <div class="ios-camera-shutter-row">
+      <span class="ios-camera-side-btn" aria-hidden="true"><i data-icon="photo"></i></span>
+      <button class="ios-camera-shutter" data-native="Camera Shutter Button" data-go="simulator-session" data-t-attr="aria-label:scan.shutter"></button>
+      <span class="ios-camera-side-btn" aria-hidden="true"><i data-icon="refresh"></i></span>
+    </div>
+    <div class="ios-camera-modes" aria-hidden="true">
+      <span data-t="scan.mode.video"></span>
+      <span class="active" data-t="scan.mode.photo"></span>
+      <span data-t="scan.mode.portrait"></span>
+    </div>
+  </footer>
+
+  <div class="ios-empty" data-state="loading" data-native="ProgressView (verifying QR)">
+    <span class="ios-spinner" aria-hidden="true"></span>
+    <p class="t-subhead" data-t="scan.loading"></p>
+  </div>
+
+  <div class="ios-empty" data-state="no-camera" data-native="ContentUnavailableView">
+    <i data-icon="camera" aria-hidden="true"></i>
+    <h3 class="t-title-2" data-t="scan.empty.title"></h3>
+    <p class="t-subhead" data-t="scan.empty.text"></p>
+  </div>
+  <div class="ios-empty" data-state="error" data-native="ContentUnavailableView">
+    <i data-icon="shield" aria-hidden="true"></i>
+    <h3 class="t-title-2" data-t="scan.error.title"></h3>
+    <p class="t-subhead" data-t="scan.error.text"></p>
+  </div>
+
+  <footer class="ios-bottom-dock" data-state="no-camera error" data-native="safeAreaInset(edge: .bottom)">
+    <button class="ios-btn prominent large" data-state="no-camera" data-native="Button (.borderedProminent › Open Settings)" data-prominence="primary" data-go="connect" data-t="scan.empty.settings"></button>
+    <button class="ios-btn prominent large" data-state="error" data-native="Button (.borderedProminent › Install Certificate)" data-prominence="primary" data-go="certificates" data-go-state="empty" data-t="scan.error.install"></button>
+    <button class="ios-btn large" data-state="no-camera" data-native="Button (.bordered › Paste Link fallback)" data-go="paste-link">
+      <i data-icon="link" aria-hidden="true"></i>
+      <span data-t="connect.cta.paste"></span>
+    </button>
+  </footer>
+</template>
+
+<!-- ==================== SCREEN 4: PASTE LINK (SHEET) ==================== -->
+
+<template data-screen="paste-link" data-platform="ios" data-class="grouped" data-presentation="sheet">
+  <header class="ios-nav" data-native="NavigationStack › toolbar (Medium Sheet)" data-bar="toolbar" data-bar-max="2">
+    <div class="ios-nav-row">
+      <div class="ios-nav-side">
+        <button class="ios-bar-btn icon" data-native="ToolbarItem (.cancellationAction) › Button" data-bar-item data-dismiss data-go="connect" data-t-attr="aria-label:nav.close">
+          <i data-icon="close" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="ios-nav-title t-headline" data-t="paste.title"></div>
+      <div class="ios-nav-side trailing"></div>
+    </div>
+  </header>
+
+  <div class="ios-scroll ios-pad" data-native="Form">
+    <section class="ios-section" data-state="ready error" data-native="Section">
+      <label class="ios-field-label t-footnote" for="sd-link-input" data-t="paste.field.label"></label>
+      <div class="ios-field" data-native="TextField (.keyboardType(.URL))">
+        <input id="sd-link-input" type="url" data-t-attr="placeholder:paste.field.placeholder">
+      </div>
+      <p class="ios-field-help t-footnote" data-state="ready" data-t="paste.field.help"></p>
+      <p class="ios-field-help error t-footnote" data-state="error" data-status="err" data-t="paste.error"></p>
+    </section>
+
+    <div class="ios-actions" data-state="ready error" data-native="PasteButton(payloadType: URL.self)">
+      <button class="ios-btn" data-native="PasteButton" data-go="paste-link" data-go-state="loading">
+        <i data-icon="copy" aria-hidden="true"></i>
+        <span data-t="paste.clipboard"></span>
+      </button>
+    </div>
+
+    <div class="ios-empty" data-state="loading" data-native="ProgressView">
+      <span class="ios-spinner" aria-hidden="true"></span>
+      <p class="t-subhead" data-t="paste.loading"></p>
+    </div>
+  </div>
+
+  <footer class="ios-bottom-dock" data-not-state="loading" data-native="safeAreaInset(edge: .bottom)">
+    <button class="ios-btn prominent large" data-native="Button (.borderedProminent)" data-prominence="primary" data-go="simulator-session" data-t="paste.cta"></button>
+  </footer>
+</template>
+
+<!-- ==================== SCREEN 5: SIMULATOR SESSION (FULL SCREEN) ==================== -->
+
+<template data-screen="simulator-session" data-platform="ios" data-class="dark-canvas" data-presentation="full-screen">
+  <div class="ios-fullscreen-stage" data-state="live" data-native="ZStack › fullScreenCover Simulator canvas + centered Apple top overlay">
+    <header class="ios-stream-bar" data-native="HStack (safeAreaInset .top › Close + Centered Title + Access pill)">
+      <div class="ios-stream-leading">
+        <button class="ios-bar-btn icon" data-native="Button (.glassEffect Circle › Dismiss)" data-dismiss data-go="connect" data-t-attr="aria-label:session.disconnect">
+          <i data-icon="close" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="ios-stream-titles">
+        <span class="ios-stream-name t-subhead" data-t="session.sim.name" data-truncate></span>
+        <span class="ios-stream-live t-caption" data-status="live">
+          <span class="ios-status-dot" aria-hidden="true"></span>
+          <span data-t="session.live"></span>
+        </span>
+      </div>
+      <div class="ios-stream-trailing"></div>
+    </header>
+    <div class="ios-canvas-viewport" data-native="SimulatorVideoView (direct touch forwarding)" data-hit data-t-attr="aria-label:session.sim.name">
+      <div class="ios-canvas-bar">
+        <strong class="t-headline" data-t="session.mock.title"></strong>
+        <span class="ios-status-pill ok t-caption" data-status="live" data-t="session.mock.badge"></span>
+      </div>
+      <div class="ios-canvas-body">
+        <div class="ios-canvas-card">
+          <strong class="t-subhead" data-t="session.mock.card1.title"></strong>
+          <p class="t-footnote" data-t="session.mock.card1.body"></p>
+        </div>
+        <div class="ios-canvas-card">
+          <strong class="t-subhead" data-t="session.mock.card2.title"></strong>
+          <p class="t-footnote" data-t="session.mock.card2.body"></p>
+        </div>
+      </div>
+      <span class="ios-touch-dot" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <div class="ios-fullscreen-stage" data-state="loading" data-native="fullScreenCover › ProgressView">
+    <header class="ios-stream-bar" data-native="HStack (safeAreaInset .top › Close + Centered Title)">
+      <div class="ios-stream-leading">
+        <button class="ios-bar-btn icon" data-native="Button (.glassEffect Circle › Dismiss)" data-dismiss data-go="connect" data-t-attr="aria-label:session.disconnect">
+          <i data-icon="close" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="ios-stream-titles">
+        <span class="ios-stream-name t-subhead" data-t="session.sim.name" data-truncate></span>
+      </div>
+      <div class="ios-stream-trailing"></div>
+    </header>
+    <div class="ios-empty">
+      <span class="ios-spinner" aria-hidden="true"></span>
+      <h3 class="t-title-2" data-t="session.loading.title"></h3>
+      <p class="t-subhead" data-t="session.loading.text"></p>
+    </div>
+  </div>
+
+  <div class="ios-fullscreen-stage" data-state="paused" data-native="fullScreenCover › ContentUnavailableView">
+    <header class="ios-stream-bar" data-native="HStack (safeAreaInset .top › Close + Centered Title + Paused pill)">
+      <div class="ios-stream-leading">
+        <button class="ios-bar-btn icon" data-native="Button (.glassEffect Circle › Dismiss)" data-dismiss data-go="connect" data-t-attr="aria-label:session.disconnect">
+          <i data-icon="close" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="ios-stream-titles">
+        <span class="ios-stream-name t-subhead" data-t="session.sim.name" data-truncate></span>
+      </div>
+      <div class="ios-stream-trailing"></div>
+    </header>
+    <div class="ios-empty" data-native="ContentUnavailableView">
+      <i data-icon="pause" aria-hidden="true"></i>
+      <h3 class="t-title-2" data-t="session.paused.title"></h3>
+      <p class="t-subhead" data-t="session.paused.text"></p>
+    </div>
+  </div>
+
+  <div class="ios-fullscreen-stage" data-state="error" data-native="fullScreenCover › ContentUnavailableView">
+    <header class="ios-stream-bar" data-native="HStack (safeAreaInset .top › Close + Centered Title)">
+      <div class="ios-stream-leading">
+        <button class="ios-bar-btn icon" data-native="Button (.glassEffect Circle › Dismiss)" data-dismiss data-go="connect" data-t-attr="aria-label:session.disconnect">
+          <i data-icon="close" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="ios-stream-titles">
+        <span class="ios-stream-name t-subhead" data-t="session.sim.name" data-truncate></span>
+      </div>
+      <div class="ios-stream-trailing"></div>
+    </header>
+    <div class="ios-empty" data-native="ContentUnavailableView (with prominent Retry action)">
+      <i data-icon="wifi-off" aria-hidden="true"></i>
+      <h3 class="t-title-2" data-t="session.error.title"></h3>
+      <p class="t-subhead" data-t="session.error.text"></p>
+      <button class="ios-btn prominent" data-native="Button (.borderedProminent)" data-prominence="primary" data-go="simulator-session" data-go-state="live" data-t="session.retry"></button>
+    </div>
+  </div>
+</template>
+
+<script src="kit/data.js"></script>
+<script src="kit/icons.js"></script>
+<script src="kit/pd.js"></script>
+</body>
+</html>

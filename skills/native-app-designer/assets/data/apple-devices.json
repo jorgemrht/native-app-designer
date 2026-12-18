@@ -1,0 +1,931 @@
+{
+ "source": {
+  "what": "ScreenDimensionsCapability in the simulator device types installed with Xcode",
+  "path": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/<device>.simdevicetype/Contents/Resources/capabilities.plist",
+  "xcode": "Xcode 27.3 Build version 27B52",
+  "read": "2026-11-30",
+  "note": "Measured on this Mac, not published by Apple: the HIG Layout page no longer lists device sizes. Points = pixels / scale. Safe-area insets and bar heights are not in these files."
+ },
+ "devices": [
+  {
+   "name": "iPad (A16)",
+   "pixels": [
+    1640,
+    2360
+   ],
+   "scale": 2.0,
+   "points": [
+    820.0,
+    1180.0
+   ],
+   "cornerRadii": [
+    25.0,
+    25.0,
+    25.0,
+    25.0
+   ]
+  },
+  {
+   "name": "iPad Air (3rd generation)",
+   "pixels": [
+    1668,
+    2224
+   ],
+   "scale": 2.0,
+   "points": [
+    834.0,
+    1112.0
+   ],
+   "cornerRadii": [
+    18.0,
+    18.0,
+    18.0,
+    18.0
+   ]
+  },
+  {
+   "name": "iPad Air (4th generation)",
+   "pixels": [
+    1640,
+    2360
+   ],
+   "scale": 2.0,
+   "points": [
+    820.0,
+    1180.0
+   ],
+   "cornerRadii": [
+    18.0,
+    18.0,
+    18.0,
+    18.0
+   ]
+  },
+  {
+   "name": "iPad Air (5th generation)",
+   "pixels": [
+    1640,
+    2360
+   ],
+   "scale": 2.0,
+   "points": [
+    820.0,
+    1180.0
+   ],
+   "cornerRadii": [
+    18.0,
+    18.0,
+    18.0,
+    18.0
+   ]
+  },
+  {
+   "name": "iPad Air 11-inch (M2)",
+   "pixels": [
+    1640,
+    2360
+   ],
+   "scale": 2.0,
+   "points": [
+    820.0,
+    1180.0
+   ],
+   "cornerRadii": [
+    18.0,
+    18.0,
+    18.0,
+    18.0
+   ]
+  },
+  {
+   "name": "iPad Air 11-inch (M3)",
+   "pixels": [
+    1640,
+    2360
+   ],
+   "scale": 2.0,
+   "points": [
+    820.0,
+    1180.0
+   ],
+   "cornerRadii": [
+    18.0,
+    18.0,
+    18.0,
+    18.0
+   ]
+  },
+  {
+   "name": "iPad Air 11-inch (M4)",
+   "pixels": [
+    1640,
+    2360
+   ],
+   "scale": 2.0,
+   "points": [
+    820.0,
+    1180.0
+   ],
+   "cornerRadii": [
+    18.0,
+    18.0,
+    18.0,
+    18.0
+   ]
+  },
+  {
+   "name": "iPad Air 13-inch (M2)",
+   "pixels": [
+    2048,
+    2732
+   ],
+   "scale": 2.0,
+   "points": [
+    1024.0,
+    1366.0
+   ],
+   "cornerRadii": [
+    18.0,
+    18.0,
+    18.0,
+    18.0
+   ]
+  },
+  {
+   "name": "iPad Air 13-inch (M3)",
+   "pixels": [
+    2048,
+    2732
+   ],
+   "scale": 2.0,
+   "points": [
+    1024.0,
+    1366.0
+   ],
+   "cornerRadii": [
+    18.0,
+    18.0,
+    18.0,
+    18.0
+   ]
+  },
+  {
+   "name": "iPad Air 13-inch (M4)",
+   "pixels": [
+    2048,
+    2732
+   ],
+   "scale": 2.0,
+   "points": [
+    1024.0,
+    1366.0
+   ],
+   "cornerRadii": [
+    18.0,
+    18.0,
+    18.0,
+    18.0
+   ]
+  },
+  {
+   "name": "iPad Pro (10.5-inch)",
+   "pixels": [
+    1668,
+    2224
+   ],
+   "scale": 2.0,
+   "points": [
+    834.0,
+    1112.0
+   ],
+   "cornerRadii": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "iPad Pro (11-inch) (1st generation)",
+   "pixels": [
+    1668,
+    2388
+   ],
+   "scale": 2.0,
+   "points": [
+    834.0,
+    1194.0
+   ],
+   "cornerRadii": [
+    18.0,
+    18.0,
+    18.0,
+    18.0
+   ]
+  },
+  {
+   "name": "iPad Pro (11-inch) (2nd generation)",
+   "pixels": [
+    1668,
+    2388
+   ],
+   "scale": 2.0,
+   "points": [
+    834.0,
+    1194.0
+   ],
+   "cornerRadii": [
+    18.0,
+    18.0,
+    18.0,
+    18.0
+   ]
+  },
+  {
+   "name": "iPad Pro (11-inch) (3rd generation)",
+   "pixels": [
+    1668,
+    2388
+   ],
+   "scale": 2.0,
+   "points": [
+    834.0,
+    1194.0
+   ],
+   "cornerRadii": [
+    18.0,
+    18.0,
+    18.0,
+    18.0
+   ]
+  },
+  {
+   "name": "iPad Pro (11-inch) (4th generation) (16GB)",
+   "pixels": [
+    1668,
+    2388
+   ],
+   "scale": 2.0,
+   "points": [
+    834.0,
+    1194.0
+   ],
+   "cornerRadii": [
+    18.0,
+    18.0,
+    18.0,
+    18.0
+   ]
+  },
+  {
+   "name": "iPad Pro (11-inch) (4th generation)",
+   "pixels": [
+    1668,
+    2388
+   ],
+   "scale": 2.0,
+   "points": [
+    834.0,
+    1194.0
+   ],
+   "cornerRadii": [
+    18.0,
+    18.0,
+    18.0,
+    18.0
+   ]
+  },
+  {
+   "name": "iPad Pro (12.9-inch) (1st generation)",
+   "pixels": [
+    2048,
+    2732
+   ],
+   "scale": 2.0,
+   "points": [
+    1024.0,
+    1366.0
+   ],
+   "cornerRadii": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "iPad Pro (12.9-inch) (2nd generation)",
+   "pixels": [
+    2048,
+    2732
+   ],
+   "scale": 2.0,
+   "points": [
+    1024.0,
+    1366.0
+   ],
+   "cornerRadii": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "iPad Pro (12.9-inch) (3rd generation)",
+   "pixels": [
+    2048,
+    2732
+   ],
+   "scale": 2.0,
+   "points": [
+    1024.0,
+    1366.0
+   ],
+   "cornerRadii": [
+    18.0,
+    18.0,
+    18.0,
+    18.0
+   ]
+  },
+  {
+   "name": "iPad Pro (12.9-inch) (4th generation)",
+   "pixels": [
+    2048,
+    2732
+   ],
+   "scale": 2.0,
+   "points": [
+    1024.0,
+    1366.0
+   ],
+   "cornerRadii": [
+    18.0,
+    18.0,
+    18.0,
+    18.0
+   ]
+  },
+  {
+   "name": "iPad Pro (12.9-inch) (5th generation)",
+   "pixels": [
+    2048,
+    2732
+   ],
+   "scale": 2.0,
+   "points": [
+    1024.0,
+    1366.0
+   ],
+   "cornerRadii": [
+    18.0,
+    18.0,
+    18.0,
+    18.0
+   ]
+  },
+  {
+   "name": "iPad Pro (12.9-inch) (6th generation) (16GB)",
+   "pixels": [
+    2048,
+    2732
+   ],
+   "scale": 2.0,
+   "points": [
+    1024.0,
+    1366.0
+   ],
+   "cornerRadii": [
+    18.0,
+    18.0,
+    18.0,
+    18.0
+   ]
+  },
+  {
+   "name": "iPad Pro (12.9-inch) (6th generation)",
+   "pixels": [
+    2048,
+    2732
+   ],
+   "scale": 2.0,
+   "points": [
+    1024.0,
+    1366.0
+   ],
+   "cornerRadii": [
+    18.0,
+    18.0,
+    18.0,
+    18.0
+   ]
+  },
+  {
+   "name": "iPad Pro 11-inch (M4) (16GB)",
+   "pixels": [
+    1668,
+    2420
+   ],
+   "scale": 2.0,
+   "points": [
+    834.0,
+    1210.0
+   ],
+   "cornerRadii": [
+    30.0,
+    30.0,
+    30.0,
+    30.0
+   ]
+  },
+  {
+   "name": "iPad Pro 11-inch (M4)",
+   "pixels": [
+    1668,
+    2420
+   ],
+   "scale": 2.0,
+   "points": [
+    834.0,
+    1210.0
+   ],
+   "cornerRadii": [
+    30.0,
+    30.0,
+    30.0,
+    30.0
+   ]
+  },
+  {
+   "name": "iPad Pro 11-inch (M5) (16GB)",
+   "pixels": [
+    1668,
+    2420
+   ],
+   "scale": 2.0,
+   "points": [
+    834.0,
+    1210.0
+   ],
+   "cornerRadii": [
+    30.0,
+    30.0,
+    30.0,
+    30.0
+   ]
+  },
+  {
+   "name": "iPad Pro 11-inch (M5)",
+   "pixels": [
+    1668,
+    2420
+   ],
+   "scale": 2.0,
+   "points": [
+    834.0,
+    1210.0
+   ],
+   "cornerRadii": [
+    30.0,
+    30.0,
+    30.0,
+    30.0
+   ]
+  },
+  {
+   "name": "iPad Pro 13-inch (M4) (16GB)",
+   "pixels": [
+    2064,
+    2752
+   ],
+   "scale": 2.0,
+   "points": [
+    1032.0,
+    1376.0
+   ],
+   "cornerRadii": [
+    30.0,
+    30.0,
+    30.0,
+    30.0
+   ]
+  },
+  {
+   "name": "iPad Pro 13-inch (M4)",
+   "pixels": [
+    2064,
+    2752
+   ],
+   "scale": 2.0,
+   "points": [
+    1032.0,
+    1376.0
+   ],
+   "cornerRadii": [
+    30.0,
+    30.0,
+    30.0,
+    30.0
+   ]
+  },
+  {
+   "name": "iPad Pro 13-inch (M5) (16GB)",
+   "pixels": [
+    2064,
+    2752
+   ],
+   "scale": 2.0,
+   "points": [
+    1032.0,
+    1376.0
+   ],
+   "cornerRadii": [
+    30.0,
+    30.0,
+    30.0,
+    30.0
+   ]
+  },
+  {
+   "name": "iPad Pro 13-inch (M5)",
+   "pixels": [
+    2064,
+    2752
+   ],
+   "scale": 2.0,
+   "points": [
+    1032.0,
+    1376.0
+   ],
+   "cornerRadii": [
+    30.0,
+    30.0,
+    30.0,
+    30.0
+   ]
+  },
+  {
+   "name": "iPad mini (5th generation)",
+   "pixels": [
+    1536,
+    2048
+   ],
+   "scale": 2.0,
+   "points": [
+    768.0,
+    1024.0
+   ],
+   "cornerRadii": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "iPad mini (6th generation)",
+   "pixels": [
+    1488,
+    2266
+   ],
+   "scale": 2.0,
+   "points": [
+    744.0,
+    1133.0
+   ],
+   "cornerRadii": [
+    21.5,
+    21.5,
+    21.5,
+    21.5
+   ]
+  },
+  {
+   "name": "iPad mini (A17 Pro)",
+   "pixels": [
+    1488,
+    2266
+   ],
+   "scale": 2.0,
+   "points": [
+    744.0,
+    1133.0
+   ],
+   "cornerRadii": [
+    21.5,
+    21.5,
+    21.5,
+    21.5
+   ]
+  },
+  {
+   "name": "iPad mini (A20 Pro)",
+   "pixels": [
+    1512,
+    2316
+   ],
+   "scale": 2.0,
+   "points": [
+    756.0,
+    1158.0
+   ],
+   "cornerRadii": [
+    47.0,
+    47.0,
+    47.0,
+    47.0
+   ]
+  },
+  {
+   "name": "iPad mini 4",
+   "pixels": [
+    1536,
+    2048
+   ],
+   "scale": 2.0,
+   "points": [
+    768.0,
+    1024.0
+   ],
+   "cornerRadii": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "iPhone 16 Plus",
+   "pixels": [
+    1290,
+    2796
+   ],
+   "scale": 3.0,
+   "points": [
+    430.0,
+    932.0
+   ],
+   "cornerRadii": [
+    55.0,
+    55.0,
+    55.0,
+    55.0
+   ]
+  },
+  {
+   "name": "iPhone 16 Pro Max",
+   "pixels": [
+    1320,
+    2868
+   ],
+   "scale": 3.0,
+   "points": [
+    440.0,
+    956.0
+   ],
+   "cornerRadii": [
+    62.0,
+    62.0,
+    62.0,
+    62.0
+   ]
+  },
+  {
+   "name": "iPhone 16 Pro",
+   "pixels": [
+    1206,
+    2622
+   ],
+   "scale": 3.0,
+   "points": [
+    402.0,
+    874.0
+   ],
+   "cornerRadii": [
+    62.0,
+    62.0,
+    62.0,
+    62.0
+   ]
+  },
+  {
+   "name": "iPhone 16",
+   "pixels": [
+    1179,
+    2556
+   ],
+   "scale": 3.0,
+   "points": [
+    393.0,
+    852.0
+   ],
+   "cornerRadii": [
+    55.0,
+    55.0,
+    55.0,
+    55.0
+   ]
+  },
+  {
+   "name": "iPhone 16e",
+   "pixels": [
+    1170,
+    2532
+   ],
+   "scale": 3.0,
+   "points": [
+    390.0,
+    844.0
+   ],
+   "cornerRadii": [
+    47.33333206176758,
+    47.33333206176758,
+    47.33333206176758,
+    47.33333206176758
+   ]
+  },
+  {
+   "name": "iPhone 17 Pro Max",
+   "pixels": [
+    1320,
+    2868
+   ],
+   "scale": 3.0,
+   "points": [
+    440.0,
+    956.0
+   ],
+   "cornerRadii": [
+    62.0,
+    62.0,
+    62.0,
+    62.0
+   ]
+  },
+  {
+   "name": "iPhone 17 Pro",
+   "pixels": [
+    1206,
+    2622
+   ],
+   "scale": 3.0,
+   "points": [
+    402.0,
+    874.0
+   ],
+   "cornerRadii": [
+    62.0,
+    62.0,
+    62.0,
+    62.0
+   ]
+  },
+  {
+   "name": "iPhone 17",
+   "pixels": [
+    1206,
+    2622
+   ],
+   "scale": 3.0,
+   "points": [
+    402.0,
+    874.0
+   ],
+   "cornerRadii": [
+    62.0,
+    62.0,
+    62.0,
+    62.0
+   ]
+  },
+  {
+   "name": "iPhone 17e",
+   "pixels": [
+    1170,
+    2532
+   ],
+   "scale": 3.0,
+   "points": [
+    390.0,
+    844.0
+   ],
+   "cornerRadii": [
+    47.33333206176758,
+    47.33333206176758,
+    47.33333206176758,
+    47.33333206176758
+   ]
+  },
+  {
+   "name": "iPhone 18 Pro Max",
+   "pixels": [
+    1320,
+    2868
+   ],
+   "scale": 3.0,
+   "points": [
+    440.0,
+    956.0
+   ],
+   "cornerRadii": [
+    62.0,
+    62.0,
+    62.0,
+    62.0
+   ]
+  },
+  {
+   "name": "iPhone 18 Pro",
+   "pixels": [
+    1206,
+    2622
+   ],
+   "scale": 3.0,
+   "points": [
+    402.0,
+    874.0
+   ],
+   "cornerRadii": [
+    62.0,
+    62.0,
+    62.0,
+    62.0
+   ]
+  },
+  {
+   "name": "iPhone Air",
+   "pixels": [
+    1260,
+    2736
+   ],
+   "scale": 3.0,
+   "points": [
+    420.0,
+    912.0
+   ],
+   "cornerRadii": [
+    62.0,
+    62.0,
+    62.0,
+    62.0
+   ]
+  },
+  {
+   "name": "iPhone Duo",
+   "pixels": [
+    1398,
+    2034
+   ],
+   "scale": 3.0,
+   "points": [
+    466.0,
+    678.0
+   ],
+   "cornerRadii": [
+    8.0,
+    59.0,
+    59.0,
+    8.0
+   ],
+   "otherScreens": [
+    {
+     "pixels": [
+      2007,
+      2853
+     ],
+     "scale": 3.0,
+     "points": [
+      669.0,
+      951.0
+     ],
+     "nativeRotation": 270,
+     "cornerRadii": [
+      55.0,
+      55.0,
+      55.0,
+      55.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "iPhone SE (3rd generation)",
+   "pixels": [
+    750,
+    1334
+   ],
+   "scale": 2.0,
+   "points": [
+    375.0,
+    667.0
+   ],
+   "cornerRadii": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

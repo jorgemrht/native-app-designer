@@ -1,0 +1,37 @@
+{
+  "name": "native-app-designer",
+  "owner": {
+    "name": "Jorgemrht",
+    "url": "https://github.com/jorgemrht"
+  },
+  "metadata": {
+    "description": "Agent skill for designing native iPhone, iPad, Mac (27+) and Android (13+) apps with requirements, native structure, design system, and an auditable HTML visual guide."
+  },
+  "plugins": [
+    {
+      "name": "native-app-designer",
+      "source": "./",
+      "description": "Senior product designer for native apps on iPhone, iPad, Mac (iOS/iPadOS/macOS 27+, SwiftUI Liquid Glass) and Android (13+, Material 3 Expressive).",
+      "author": {
+        "name": "Jorgemrht",
+        "url": "https://github.com/jorgemrht"
+      },
+      "homepage": "https://github.com/jorgemrht/native-app-designer",
+      "repository": "https://github.com/jorgemrht/native-app-designer",
+      "license": "MIT",
+      "category": "design",
+      "keywords": [
+        "native-app-design",
+        "product-design",
+        "apple-hig",
+        "swiftui",
+        "liquid-glass",
+        "material-3-expressive",
+        "jetpack-compose",
+        "ios",
+        "macos",
+        "android"
+      ]
+    }
+  ]
+}
