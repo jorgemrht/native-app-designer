@@ -1,11 +1,8 @@
 {
  "source": {
-  "what": "Sizes of standard SwiftUI elements that Apple does not publish, measured with a probe app",
-  "how": "tools/apple_measures: a SwiftUI app reads frames with onGeometryChange (global space), safe-area insets and environment values; bar, cell and label frames SwiftUI does not expose are read from the UIKit/AppKit views SwiftUI renders into. Portrait, default text size unless stated. Points.",
-  "xcode": "Xcode 27.3 Build version 27B52",
-  "runtimes": "iOS 27.2 (24B8117) for iPhone 17e, 18 Pro, Air, 18 Pro Max, iPad (A16), iPad mini (A20 Pro); iOS 27.2 (24B91016s, SimRuntime.iOS-27-2-iPhone19-4) for iPhone Duo; macOS 27 (Darwin 27.0.0) host",
-  "read": "2026-12-01",
-  "note": "Measured on this machine, not published by Apple. These values change with each OS release: measure again after every Xcode update (tools/apple_measures/README.md)."
+  "what": "Sizes of standard SwiftUI elements, for drawing them",
+  "system": "iOS 27.2 and macOS 27",
+  "note": "Portrait, default text size unless stated. Points. They change with each release: what the system draws prevails."
  },
  "ios": {
   "iPhone 17e": {
@@ -626,8 +623,7 @@
       "height": 778
      }
     }
-   },
-   "rerun": "Probe run twice at the default size; every value matched."
+   }
   },
   "iPhone Air": {
    "screen": {
@@ -1484,7 +1480,7 @@
     }
    },
    "outerScreenLayout": {
-    "note": "Measured, and seen in a screenshot: in portrait the outer screen keeps a vertical column on the trailing side (window safe area trailing 84). The status bar, the leading toolbar item and the tab bar sit in that column; the title is leading-aligned in a 58 pt bar that starts at y 24.",
+    "note": "In portrait the outer screen keeps a vertical column on the trailing side (window safe area trailing 84). The status bar, the leading toolbar item and the tab bar sit in that column; the title is leading-aligned in a 58 pt bar that starts at y 24.",
     "navigationBarFrame": {
      "x": 0,
      "y": 24,
@@ -2302,15 +2298,14 @@
    }
   },
   "answer": {
-   "inlineNavigationTitleGrows": "yes, a little: 17 pt -> 21 pt; the bar stays 54 pt (screenshot compared)",
+   "inlineNavigationTitleGrows": "yes, a little: 17 pt -> 21 pt; the bar stays 54 pt",
    "largeTitleGrows": "yes: 34 pt -> 60 pt; the bar grows from 106 to 127 pt",
-   "toolbarButtonsGrow": "yes, in width only: Edit 54.33 -> 60.33 wide, the symbol button 36 -> 40.67 wide (symbol 23.33x22 -> 28.67x26.67); the height stays 36 (screenshot compared)",
-   "tabBarLabelsGrow": "no: labels stay 10 pt and the bar stays 83 pt; the default and AX XXXL screenshots of the tab bar are byte-identical",
-   "how": "launch argument -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXXXL; UIApplication.preferredContentSizeCategory read back UICTContentSizeCategoryAccessibilityXXXL and SwiftUI dynamicTypeSize accessibility5; screenshots with simctl io screenshot"
+   "toolbarButtonsGrow": "yes, in width only: Edit 54.33 -> 60.33 wide, the symbol button 36 -> 40.67 wide (symbol 23.33x22 -> 28.67x26.67); the height stays 36",
+   "tabBarLabelsGrow": "no: labels stay 10 pt and the bar stays 83 pt; the tab bar is the same at the default size and at AX XXXL"
   },
-  "controlsNote": "At AX XXXL the bordered buttons measured 68.67 (small), 77.33 (regular), 93.33 (large and extraLarge) tall; roundedBorder TextField 72; circular ProgressView 56.33; Toggle, Stepper, Slider and segmented Picker did not change (28, 32, 31, 31)",
+  "controlsNote": "At AX XXXL the bordered buttons are 68.67 (small), 77.33 (regular), 93.33 (large and extraLarge) tall; roundedBorder TextField 72; circular ProgressView 56.33; Toggle, Stepper, Slider and segmented Picker did not change (28, 32, 31, 31)",
   "searchFieldHeight": 33,
-  "controlSizeNote": "On every iOS device controlSize .extraLarge measured the same as .large (50.33 pt, 50.5 on iPad), in both iPhone 18 Pro runs."
+  "controlSizeNote": "On every iOS device controlSize .extraLarge is the same as .large (50.33 pt, 50.5 on iPad)."
  },
  "macos": {
   "screen": {
@@ -2522,39 +2517,16 @@
     }
    }
   },
-  "measuredOn": "this Mac, macOS 27 (Darwin 27.0.0), main screen 1440 x 900 points",
   "controlsNote": "TextField and Slider are given a width of 120; heights are their own. Button is the default style (.automatic).",
-  "notes": "mainMenu.menuBarHeight and screen minus visibleFrame both read 30; NSStatusBar.system.thickness reads 22 (status item thickness, not the bar's height). The default sidebar width (144) is the width SwiftUI gave in a 1100 pt window.",
-  "rerun": "Probe run twice; every size matched except the toolbar button in the NavigationSplitView window: 36 x 36 in run 1, 13.5 x 12.5 at (11.25, 11.75) in run 2 (likely a different placement or only the glyph); the two plain-window values (unified 36 x 36, unifiedCompact 24 x 24) matched in both runs. TextField large measured 24, the same as regular, in both runs."
+  "notes": "mainMenu.menuBarHeight and screen minus visibleFrame both read 30; NSStatusBar.system.thickness reads 22 (status item thickness, not the bar's height). The default sidebar width (144) is the width SwiftUI gave in a 1100 pt window."
  },
- "notMeasured": [
-  {
-   "what": "iPhone Duo inner screen (open posture): every value",
-   "why": "simctl and devicectl have no posture or hinge command on this machine (simctl help, devicectl device --help searched); the simulator MCP tool's set_posture needs the owner's per-device access grant, which went unanswered twice. devicectl reported the outer display active (1398x2034 px, 3x) and the inner one inactive (2007x2853 px, rot90). Not guessed."
-  },
-  {
-   "what": "iPhone Duo outer screen: size of the trailing toolbar symbol button and the search field",
-   "why": "drawn in the trailing column outside the UINavigationBar subtree the probe reads; no UISearchTextField found"
-  },
-  {
-   "what": "The visible glass button behind the search field on iPhone (its full height)",
-   "why": "the probe found only the UISearchBarTextField (28 pt tall at default size, 33 pt at AX XXXL) at the bottom; the glass container around it was not identified"
-  },
-  {
-   "what": "Sheet corner radius, glass platter corner radii",
-   "why": "not asked and not exposed as frames"
-  },
-  {
-   "what": "iOS landscape values",
-   "why": "out of scope: portrait only"
-  },
-  {
-   "what": "macOS controlSize mini and extraLarge, dark appearance, other screen sizes",
-   "why": "not asked; one Mac only"
-  },
-  {
-   "what": "Other macOS list styles (.inset, .bordered) and List section header height in .plain",
-   "why": "not asked; the sidebar's section header row measured 19 pt (first row in sidebarRows)"
-  }
+ "unknown": [
+  "iPhone Duo inner screen (open posture): every value",
+  "iPhone Duo outer screen: size of the trailing toolbar symbol button and the search field",
+  "The visible glass button behind the search field on iPhone (its full height)",
+  "Sheet corner radius, glass platter corner radii",
+  "iOS landscape values",
+  "macOS controlSize mini and extraLarge, dark appearance, other screen sizes",
+  "Other macOS list styles (.inset, .bordered) and List section header height in .plain"
  ]
 }

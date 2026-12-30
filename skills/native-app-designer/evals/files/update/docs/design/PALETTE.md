@@ -59,7 +59,7 @@ components:
     backgroundColor: "{colors.light.surface}"
 ---
 
-<!-- native-app-designer 1.0.0 · layout 1 -->
+<!-- native-app-designer 1.1.0 · layout 1 -->
 
 # Product name
 
@@ -69,44 +69,16 @@ generate again (`tokens.py`).
 
 ## Overview
 
-[Why it looks the way it does, decision by decision, each tied to the product or its people. One line per principle:
-what it means, what it does not mean, where you see it.]
+Una app tranquila que se mira con la regadera en la mano: fondo del sistema, un solo verde y texto grande.
 
 ## Colors
 
-[Each colour's role and where it must not be used. The contrast policy with its numbers. «A colour always comes with
-its word.»]
+El verde es para lo que se toca y para lo ya regado. El color de error dice que una planta va con retraso, siempre con su palabra.
 
 ## Typography
 
-[The platform's text styles, and which style each kind of element uses. A custom typeface only with its reason.]
+Los estilos de texto del sistema: título grande en Hoy, cuerpo en el nombre de la planta y secundario en su frecuencia.
 
 ## Layout
 
-[Margins from the system; the spacing scale; how the layout changes with the size class.]
-
-## Elevation & Depth
-
-[The system's layers: bars and floating controls are the system's material; content sits on surfaces.]
-
-## Shapes
-
-[The system's shapes for controls and bars; the corners of the product's own content.]
-
-## Motion & Micro-interaction
-
-[Each motion with its purpose and its reduced form. What is deliberately still.]
-
-## Voice & Content Strategy
-
-[Tone, capitalisation, the product's terms, button grammar, empty, loading and error messages, numbers and dates.]
-
-## Components
-
-[One line per component: what it is for, the native component on each platform, its variants and states. Custom
-components only as recorded exceptions.]
-
-## Do's and Don'ts
-
-- Do [a rule a reviewer can test].
-- Don't [a rule a reviewer can test].
+Los márgenes y las listas agrupadas del sistema; nada propio.

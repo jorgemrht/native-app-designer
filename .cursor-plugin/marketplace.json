@@ -1,0 +1,16 @@
+{
+  "name": "native-app-designer",
+  "owner": {
+    "name": "Jorgemrht"
+  },
+  "metadata": {
+    "description": "Agent skill by Jorgemrht for designing native apps on Apple platforms and Android."
+  },
+  "plugins": [
+    {
+      "name": "native-app-designer",
+      "source": "./",
+      "description": "Senior product designer for native apps on iPhone, iPad, Mac, Apple TV and Apple Watch (27+, SwiftUI Liquid Glass) and Android (13+, Material 3 Expressive)."
+    }
+  ]
+}

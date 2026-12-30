@@ -1,10 +1,7 @@
 {
  "source": {
-  "what": "ScreenDimensionsCapability in the simulator device types installed with Xcode",
-  "path": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/<device>.simdevicetype/Contents/Resources/capabilities.plist",
-  "xcode": "Xcode 27.3 Build version 27B52",
-  "read": "2026-11-30",
-  "note": "Measured on this Mac, not published by Apple: the HIG Layout page no longer lists device sizes. Points = pixels / scale. Safe-area insets and bar heights are not in these files."
+  "what": "Screens of Apple devices",
+  "note": "Points = pixels / scale. Safe areas and bar heights are in apple-measures.json."
  },
  "devices": [
   {

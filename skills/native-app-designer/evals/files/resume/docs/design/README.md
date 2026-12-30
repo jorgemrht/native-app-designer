@@ -1,6 +1,6 @@
 # Riego: the design
 
-<!-- native-app-designer 1.0.0 · layout 1 -->
+<!-- native-app-designer 1.1.0 · layout 1 -->
 
 **As of:** 2026-11-29
 **Next:** the system: palette and type

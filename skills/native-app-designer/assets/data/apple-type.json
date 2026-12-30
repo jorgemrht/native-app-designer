@@ -1,15 +1,4 @@
 {
-  "source": {
-    "url": "https://developer.apple.com/design/human-interface-guidelines/typography",
-    "changeLog": "December 16, 2025 — Added emphasized weights to the Dynamic Type style specifications for each platform.",
-    "fetched": "2026-11-30",
-    "notes": [
-      "Values in points, [size, leading]. Keys are the SwiftUI Font.TextStyle names; 'hig' is the name the HIG table uses.",
-      "The HIG names the default size 'Large (default)'; 'defaultSize' records it.",
-      "macOS has no Dynamic Type; its table column is 'Line height (points)', stored here as leading.",
-      "Parsed from the page's Markdown (.md) by script; every style present at every size."
-    ]
-  },
   "ios": {
     "defaultSize": "Large",
     "sizes": [
@@ -28,7 +17,6 @@
     ],
     "styles": {
       "largeTitle": {
-        "hig": "Large Title",
         "weight": "Regular",
         "emphasizedWeight": "Bold",
         "values": {
@@ -80,10 +68,10 @@
             60,
             70
           ]
-        }
+        },
+        "name": "Large Title"
       },
       "title": {
-        "hig": "Title 1",
         "weight": "Regular",
         "emphasizedWeight": "Bold",
         "values": {
@@ -135,10 +123,10 @@
             58,
             68
           ]
-        }
+        },
+        "name": "Title 1"
       },
       "title2": {
-        "hig": "Title 2",
         "weight": "Regular",
         "emphasizedWeight": "Bold",
         "values": {
@@ -190,10 +178,10 @@
             56,
             66
           ]
-        }
+        },
+        "name": "Title 2"
       },
       "title3": {
-        "hig": "Title 3",
         "weight": "Regular",
         "emphasizedWeight": "Semibold",
         "values": {
@@ -245,10 +233,10 @@
             55,
             65
           ]
-        }
+        },
+        "name": "Title 3"
       },
       "headline": {
-        "hig": "Headline",
         "weight": "Semibold",
         "emphasizedWeight": "Semibold",
         "values": {
@@ -300,10 +288,10 @@
             53,
             62
           ]
-        }
+        },
+        "name": "Headline"
       },
       "body": {
-        "hig": "Body",
         "weight": "Regular",
         "emphasizedWeight": "Semibold",
         "values": {
@@ -355,10 +343,10 @@
             53,
             62
           ]
-        }
+        },
+        "name": "Body"
       },
       "callout": {
-        "hig": "Callout",
         "weight": "Regular",
         "emphasizedWeight": "Semibold",
         "values": {
@@ -410,10 +398,10 @@
             51,
             60
           ]
-        }
+        },
+        "name": "Callout"
       },
       "subheadline": {
-        "hig": "Subhead",
         "weight": "Regular",
         "emphasizedWeight": "Semibold",
         "values": {
@@ -465,10 +453,10 @@
             49,
             58
           ]
-        }
+        },
+        "name": "Subhead"
       },
       "footnote": {
-        "hig": "Footnote",
         "weight": "Regular",
         "emphasizedWeight": "Semibold",
         "values": {
@@ -520,10 +508,10 @@
             44,
             52
           ]
-        }
+        },
+        "name": "Footnote"
       },
       "caption": {
-        "hig": "Caption 1",
         "weight": "Regular",
         "emphasizedWeight": "Semibold",
         "values": {
@@ -575,10 +563,10 @@
             43,
             51
           ]
-        }
+        },
+        "name": "Caption 1"
       },
       "caption2": {
-        "hig": "Caption 2",
         "weight": "Regular",
         "emphasizedWeight": "Semibold",
         "values": {
@@ -630,89 +618,95 @@
             40,
             48
           ]
-        }
+        },
+        "name": "Caption 2"
       }
     }
   },
   "macos": {
     "styles": {
       "largeTitle": {
-        "hig": "Large Title",
         "size": 26,
         "leading": 32,
         "weight": "Regular",
-        "emphasizedWeight": "Bold"
+        "emphasizedWeight": "Bold",
+        "name": "Large Title"
       },
       "title": {
-        "hig": "Title 1",
         "size": 22,
         "leading": 26,
         "weight": "Regular",
-        "emphasizedWeight": "Bold"
+        "emphasizedWeight": "Bold",
+        "name": "Title 1"
       },
       "title2": {
-        "hig": "Title 2",
         "size": 17,
         "leading": 22,
         "weight": "Regular",
-        "emphasizedWeight": "Bold"
+        "emphasizedWeight": "Bold",
+        "name": "Title 2"
       },
       "title3": {
-        "hig": "Title 3",
         "size": 15,
         "leading": 20,
         "weight": "Regular",
-        "emphasizedWeight": "Semibold"
+        "emphasizedWeight": "Semibold",
+        "name": "Title 3"
       },
       "headline": {
-        "hig": "Headline",
         "size": 13,
         "leading": 16,
         "weight": "Bold",
-        "emphasizedWeight": "Heavy"
+        "emphasizedWeight": "Heavy",
+        "name": "Headline"
       },
       "body": {
-        "hig": "Body",
         "size": 13,
         "leading": 16,
         "weight": "Regular",
-        "emphasizedWeight": "Semibold"
+        "emphasizedWeight": "Semibold",
+        "name": "Body"
       },
       "callout": {
-        "hig": "Callout",
         "size": 12,
         "leading": 15,
         "weight": "Regular",
-        "emphasizedWeight": "Semibold"
+        "emphasizedWeight": "Semibold",
+        "name": "Callout"
       },
       "subheadline": {
-        "hig": "Subheadline",
         "size": 11,
         "leading": 14,
         "weight": "Regular",
-        "emphasizedWeight": "Semibold"
+        "emphasizedWeight": "Semibold",
+        "name": "Subheadline"
       },
       "footnote": {
-        "hig": "Footnote",
         "size": 10,
         "leading": 13,
         "weight": "Regular",
-        "emphasizedWeight": "Semibold"
+        "emphasizedWeight": "Semibold",
+        "name": "Footnote"
       },
       "caption": {
-        "hig": "Caption 1",
         "size": 10,
         "leading": 13,
         "weight": "Regular",
-        "emphasizedWeight": "Medium"
+        "emphasizedWeight": "Medium",
+        "name": "Caption 1"
       },
       "caption2": {
-        "hig": "Caption 2",
         "size": 10,
         "leading": 13,
         "weight": "Medium",
-        "emphasizedWeight": "Semibold"
+        "emphasizedWeight": "Semibold",
+        "name": "Caption 2"
       }
     }
-  }
+  },
+  "notes": [
+    "Values in points, [size, leading]. Keys are the SwiftUI Font.TextStyle names; 'name' is the style's name in words.",
+    "'defaultSize' is the size called Large.",
+    "macOS has no Dynamic Type."
+  ]
 }

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: centred-cards-concentric-corners
+expected_outcome: |
+  En cada tarjeta el dibujo, el nombre y los kilómetros van centrados sobre el botón, y las esquinas del botón y de la tarjeta son concéntricas.

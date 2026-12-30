@@ -1,20 +1,9 @@
 {
-  "source": {
-    "url": "https://developer.apple.com/design/human-interface-guidelines/color",
-    "section": "Specifications",
-    "changeLog": "December 16, 2025 \u2014 Updated guidance for Liquid Glass. (Values last changed June 9, 2025 \u2014 Updated system color values, and added guidance for Liquid Glass.)",
-    "fetched": "2026-11-30"
-  },
   "caveat": {
-    "rule": "Avoid hard-coding system color values in your app.",
-    "explanation": "Apple says the documented values are for reference while designing; the actual values may change from release to release and with environmental variables. Apply system colours through the Color API (SwiftUI), UIColor (UIKit) or NSColor (AppKit).",
-    "alsoNotes": [
-      "The page publishes one System colors table (its image files are named colors-unified-*, so inferred: one set for all platforms) and says visionOS system colors use the default dark values.",
-      "The page says the SwiftUI equivalent of systemGray is Color.gray; it lists systemGray2-6 with UIKit API only.",
-      "hex is derived from the published RGB by script, not published by Apple."
-    ]
+    "rule": "Avoid hard-coding system colour values in an app.",
+    "explanation": "The values are for drawing the design; the real ones change with each release and with the environment. Apply system colours through the Color API (SwiftUI), UIColor (UIKit) or NSColor (AppKit)."
   },
-  "format": "0-255 integers [R, G, B] exactly as the page prints them; the page does not name the colour space.",
+  "format": "0-255 integers [R, G, B]",
   "systemColors": {
     "red": {
       "api": "SwiftUI Color.red",

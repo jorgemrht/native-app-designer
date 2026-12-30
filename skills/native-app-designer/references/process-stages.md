@@ -18,7 +18,7 @@ with the work, and a yes covers only what was shown.
 | When | One screen, one flow, a small app, or the person is in a hurry | A product with several flows, accounts, purchases, several platforms |
 | Discovery and definition | One round of questions; the rest assumed and said aloud | Up to three rounds |
 | Structure | The screen list and one flow, in the reply and in `SCREENS.md` | The whole map, shown before any screen |
-| System | Defaults from the platform plus one accent, reasoned in two lines | Two or three directions on a real screen, then the choice |
+| System | Three designs by three palettes on the two main screens, measured, with their icons | The same on two or three main screens, then the choice, and a second round on what still jars |
 | Screens | The flow asked for, every state | Flow by flow, each with its yes |
 | Never dropped | The requirements, the native structure, every state, each screen's notes, the review |
 
@@ -53,9 +53,12 @@ any screen is named.
 Done when:
 - [ ] The problem fits one sentence with no solution in it, and what the person asked for is written in their words.
 - [ ] One to three kinds of people are described with their situation and their first need.
+- [ ] The seven answers of [design-judgement.md](design-judgement.md) › Understand it are in `PRODUCT.md` › Direction, and none of them
+      would serve another app.
 - [ ] The technical requirements are settled for every platform of the first version (minimum OS, never below the
       floors; built with; devices and window sizes; kind of app; input; distribution), each the person's word, inferred
       from a named file, or assumed and said aloud.
+- [ ] Every platform the person named is in the first version, or they themselves put it off: the skill never drops one.
 - [ ] The conventions are written: whether a project exists, the palette shared or per platform, the names to keep.
 - [ ] No document holds a template placeholder; every assumption is marked; nothing was invented.
 
@@ -93,8 +96,10 @@ every screen with its `flow`, how it is `presentation`ed (root, tab, push, sheet
 `states`, `what` it is, business `rules` (acceptance criteria), what each `touch` does and which screen it leads to, and per platform the native `structure`
 it is. Then `python3 <skill>/scripts/check_design.py <project> --write-notes` writes `SCREENS.md`, `COMPONENTS.md`, and `design.spec.json` from it.
 
-Read every screen of the list against the others and name **what repeats**: a kind of row, a card, a summary, an
-empty state, a field with its help. Those are the product's components; the next stage defines each once.
+Read every screen of the list against the others and name **what repeats with other data**: a kind of row, a card, a
+summary. Those are the product's components; the next stage defines each once. A stretch of a screen is not one, nor is
+what the platform already has whole ([design-system.md](design-system.md) › What is a component). Say too where each
+screen and each state exists: `platforms` and `statesOn` in the configuration (a Mac has no camera to scan with).
 
 Apply **information architecture & UX laws** before moving to pixels:
 - **4-system IA check**: organization (clear grouping), labeling (domain nouns from `PRODUCT.md`), navigation (3–5
@@ -116,7 +121,7 @@ Done when:
 - [ ] Every requirement of the first version has a screen and a path; every obligation has a screen.
 - [ ] Every screen lists its states and says what each touch does; every sheet, popover and dialog says how it
       closes.
-- [ ] What repeats across the screens is listed and named.
+- [ ] What repeats across the screens is listed and named, in `PRODUCT.md` › Decisions until the page defines it.
 - [ ] The check passes on the graph.
 
 **Closes with** the structure in a few lines per platform, the screen count by flow, and: «¿Te encaja esta
@@ -125,19 +130,20 @@ estructura? Lo siguiente es el sistema: paleta, tipografía y componentes.»
 ## 4. System
 
 **For:** deciding what everything is drawn with, once, so every screen agrees.
-**Reads:** [design-system.md](design-system.md); the foundations and components files of each platform;
-[motion.md](motion.md).
+**Reads:** [options.md](options.md) and [design-judgement.md](design-judgement.md) to offer the choice; once chosen, [design-system.md](design-system.md), and with `guide.py` the sections
+of the foundations and [motion.md](motion.md) in doubt.
 **Writes:** `PALETTE.md` (`kit.py docs docs/design PALETTE.md`), then `python3 <skill>/scripts/kit.py palette
 docs/design` for `kit/tokens.css` and the Palette view's tables; and in `design.html` the modular generic **components** (Atoms → Molecules → Organisms), each
 defined once per platform and inspectable in the `Components` view.
 
 Two things here are the person's to decide, each asked with your recommendation and recorded as a decision: whether
-the platforms share **one palette** or each has its own, and the **names of the colours** when they bring a palette
+the platforms share **one accent** (Android's roles are derived from it) or each has its own, and the **names of the colours** when they bring a palette
 or the project has one: their names are the tokens, and the roles the platforms draw with are mapped onto them.
 
 The direction is reasoned from the product and its people («esta paleta porque estas personas necesitan eso»), never
-picked by taste, and offered as options the person can see on a real screen of their product. Ask about looks here,
-not before.
+picked by taste, and offered as **at least three designs with different structures by at least three palettes, each design with its app icon**,
+on the two or three screens that decide the product, analysed first ([options.md](options.md)).
+No other screen, state or platform is drawn until one is chosen: it would be thrown away. Ask about looks here, not before.
 
 Checks: `python3 <skill>/scripts/tokens.py check docs/design/PALETTE.md --platforms <the platforms in play>`; verify
 contrast and component previews in `Palette` and `Components` views.
@@ -147,7 +153,12 @@ Done when:
 - [ ] Text uses the platforms' text styles; a custom typeface has a reason and scales with text size.
 - [ ] Every piece the structure named as repeating is a component defined once, in its states, saying when to use it;
       each is native or a composition of native components, or a recorded exception with the person's yes.
-- [ ] Motion tokens name a purpose; each has its reduced form. The icon, if designed, follows the platform's rules.
+- [ ] Motion tokens name a purpose; each has its reduced form.
+- [ ] Three different structures were offered before the structure was settled: the choice may reopen stage 3, and that is right.
+- [ ] The person chose from `options.html`, three designs by three palettes or more, or left the choice to you and knows it.
+- [ ] Every combination shown was measured in light and dark, and looked at critically, before showing it.
+- [ ] The product has its icon, chosen with the design: `icon/app-icon.svg` passes `icon.py check`, its layers are built, and it
+      was looked at from 1024 down to 29.
 
 **Closes with** the palette, the type and the component list, the review's status line and: «¿Seguimos con este
 sistema? Empiezo por el flujo principal.»
@@ -155,15 +166,22 @@ sistema? Empiezo por el flujo principal.»
 ## 5. Screens, one flow at a time
 
 **For:** drawing each screen on each platform, in that platform's own components.
-**Reads:** [html-kit.md](html-kit.md); the components and patterns files; [anti-patterns.md](anti-patterns.md) before
-drawing.
+**Reads:** [before-drawing.md](before-drawing.md); [html-kit.md](html-kit.md) by section (`guide.py html-kit always`); with `guide.py`, the kit's classes, the patterns and the components these
+screens use.
 **Writes:** in `design.html`, one template per screen and platform, every state, strings in every language, and each
 screen's notes for whoever builds it (the native structure it is and the tips); then `SCREENS.md` and
 `COMPONENTS.md`, regenerated with `check_design.py <project> --write-notes`.
 
 Screens are composed, not drawn: each is made of the product's components (`data-use`) and the platform's standard
 ones. A piece that turns out to repeat goes back to the system as a component before it is drawn a second time.
-Start with the flow the product exists for. Then run the whole review ([quality-review.md](quality-review.md)).
+**The main screen first, finished, on every platform in play.** Draw it with its states, review it, show it, and wait for
+the yes before the rest: a wrong hierarchy costs one screen there and thirty later. When the person hands you the whole
+run, the same stop is made with yourself: look at that screen's sheets critically and correct it before going on.
+
+When the person says only that they want changes, or that it is not there yet, never answer with an open question. Look at
+the sheets again, name the two or three weakest things yourself, and propose how each would change.
+
+Then go on with the flow the product exists for. Then run the whole review ([quality-review.md](quality-review.md)).
 
 Done when:
 - [ ] Every screen of the flow exists on every platform in scope, and every state in its configuration is drawn.
@@ -171,6 +189,7 @@ Done when:
 - [ ] Every screen has its notes on every platform in play; `SCREENS.md` and `COMPONENTS.md` are not stale.
 - [ ] The review's status line is `REVIEW: PASS`, or every open finding is listed with why it stays, or it is
       `REVIEW: NOT RUN` with what could not run, and the flow then closes as assumed, never as agreed.
+- [ ] The critique was done on the pictures: the eight points, the most generic element improved, every screen side by side.
 - [ ] The conditions were looked at: light and dark, the largest text size, the long language, right to left,
       increased contrast, the smallest device.
 
@@ -197,7 +216,7 @@ Done when:
 ## 7. Check against native
 
 **For:** correcting the design to what the system really draws, once screens are built.
-**Reads:** [quality-review.md](quality-review.md) › Checking a built app.
+**Reads:** [review-existing.md](review-existing.md) › Checking a built app.
 **Writes:** the differences found, in `REVIEW.md`; a row in `PRODUCT.md` › Learnings for each that would change a
 future design.
 

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: app-icon-ready-for-both-stores
+expected_outcome: |
+  Un original SVG cuadrado con capas y los ficheros por plataforma, comprobado a tamaños reales.

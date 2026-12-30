@@ -1,6 +1,6 @@
 # [Product name]: requirements
 
-<!-- native-app-designer 1.0.0 · layout 1 -->
+<!-- native-app-designer 1.1.0 · layout 1 -->
 
 **Last updated:** YYYY-MM-DD
 
@@ -12,17 +12,17 @@ the marker `<!-- open -->`.
 <!-- open -->
 Where the product runs. Each cell is the person's word, *inferred from <file>* or *assumed*; «no» in the first row for
 a platform that is not in the first version. Keep these row labels: the checks read them. The design is made for iOS,
-iPadOS and macOS 27 or later and for Android 13 (API 33) or later, never for an older system.
+iPadOS, macOS, tvOS and watchOS 27 or later and for Android 13 (API 33) or later, never for an older system.
 
-| | iPhone | iPad | Mac | Android |
-|---|---|---|---|---|
-| In the first version | | | | |
-| Minimum OS | | | | |
-| Built with | | | | |
-| Devices and window sizes | | | | |
-| Kind of app | | | | |
-| Input | | | | |
-| Distribution | | | | |
+| | iPhone | iPad | Mac | Apple TV | Apple Watch | Android |
+|---|---|---|---|---|---|---|
+| In the first version | | | | | | |
+| Minimum OS | | | | | | |
+| Built with | | | | | | |
+| Devices and window sizes | | | | | | |
+| Kind of app | | | | | | |
+| Input | | | | | | |
+| Distribution | | | | | | |
 
 - **Capabilities and permissions:** [each with what it is for and what works without it]
 - **System integrations:** [notifications, widgets, share, files, shortcuts, the menu bar, the Dock]

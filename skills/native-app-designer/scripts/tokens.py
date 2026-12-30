@@ -15,11 +15,12 @@
 Conventions this skill adds inside the format (references/design-system.md explains them):
   colors.light / colors.dark         every colour that changes with the appearance, the same names in both
   colors.light-hc / colors.dark-hc   optional: the values under Increase Contrast; a missing name falls back
-  colors.ios / .macos / .android     optional, the person's decision: what one platform adds or changes, each with
+  colors.ios / .macos / .tvos / .watchos / .android
+                                     optional, the person's decision: what one platform adds or changes, each with
                                      light, dark (and -hc); Android's holds Material's roles
   colors.roles (.android, .ios…)     optional: the names the platforms draw with, mapped onto the person's own colour
                                      names, e.g. primary: "{colors.light.brand}"
-  typography.ios / .macos / .android optional groups per platform; flat styles apply to all
+  typography.ios / .macos / .tvos / .watchos / .android optional groups per platform; flat styles apply to all
   A length in px is a point on Apple platforms and a dp on Android. Text sizes are pt and sp.
   components.<name> with textColor and backgroundColor is a contrast pair. Optional keys on it:
       minContrast: 3 | 4.5 | 7   (default 4.5)      over: "{colors.light.<surface>}"  what a translucent background sits on
@@ -30,29 +31,26 @@ import os
 import re
 import sys
 
-sys.dont_write_bytecode = True      # never leave bytecode in the skill\'s own folder
+sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from contrast import ColorError, flatten, luminance, parse_color, ratio, suggest, to_hex  # noqa: E402
 
 MODES = ('light', 'dark', 'light-hc', 'dark-hc')
 MAX_BYTES = 5_000_000
-# What a token's value may not hold: it is copied into a style sheet and into Swift and Kotlin source.
 UNSAFE = re.compile(r'[;{}<>\\`$"\']|/\*|\*/|url\s*\(|@|expression\s*\(|[\r\n]', re.I)
 EASINGS = ('linear', 'ease', 'ease-in', 'ease-out', 'ease-in-out')
-PLATFORM_SECTIONS = ('ios', 'macos', 'android')
-PLATFORM_SELECTOR = {'ios': ['ios', 'ipados'], 'macos': ['macos'], 'android': ['android']}
-# Material 3's baseline scheme (androidx ColorLightTokens / ColorDarkTokens, as references/android-foundations.md lists
-# it): role -> (tonal palette, light value, dark value). `roles` reads each role's tone (its CIE L*) from these values.
+PLATFORM_SECTIONS = ('ios', 'macos', 'tvos', 'watchos', 'android')
+PLATFORM_SELECTOR = {'ios': ['ios', 'ipados'], 'macos': ['macos'], 'tvos': ['tvos'], 'watchos': ['watchos'], 'android': ['android']}
 MD_BASELINE = {
     'primary': ('P', '#6750A4', '#D0BCFF'), 'on-primary': ('P', '#FFFFFF', '#381E72'),
-    'primary-container': ('P', '#EADDFF', '#4F378B'), 'on-primary-container': ('P', '#21005D', '#EADDFF'),
+    'primary-container': ('P', '#EADDFF', '#4F378B'), 'on-primary-container': ('P', '#4F378B', '#EADDFF'),
     'inverse-primary': ('P', '#D0BCFF', '#6750A4'), 'surface-tint': ('P', '#6750A4', '#D0BCFF'),
     'secondary': ('S', '#625B71', '#CCC2DC'), 'on-secondary': ('S', '#FFFFFF', '#332D41'),
-    'secondary-container': ('S', '#E8DEF8', '#4A4458'), 'on-secondary-container': ('S', '#1D192B', '#E8DEF8'),
+    'secondary-container': ('S', '#E8DEF8', '#4A4458'), 'on-secondary-container': ('S', '#4A4458', '#E8DEF8'),
     'tertiary': ('T', '#7D5260', '#EFB8C8'), 'on-tertiary': ('T', '#FFFFFF', '#492532'),
-    'tertiary-container': ('T', '#FFD8E4', '#633B48'), 'on-tertiary-container': ('T', '#31111D', '#FFD8E4'),
+    'tertiary-container': ('T', '#FFD8E4', '#633B48'), 'on-tertiary-container': ('T', '#633B48', '#FFD8E4'),
     'error': ('E', '#B3261E', '#F2B8B5'), 'on-error': ('E', '#FFFFFF', '#601410'),
-    'error-container': ('E', '#F9DEDC', '#8C1D18'), 'on-error-container': ('E', '#410E0B', '#F9DEDC'),
+    'error-container': ('E', '#F9DEDC', '#8C1D18'), 'on-error-container': ('E', '#8C1D18', '#F9DEDC'),
     'background': ('N', '#FEF7FF', '#141218'), 'on-background': ('N', '#1D1B20', '#E6E0E9'),
     'surface': ('N', '#FEF7FF', '#141218'), 'on-surface': ('N', '#1D1B20', '#E6E0E9'),
     'surface-variant': ('NV', '#E7E0EC', '#49454F'), 'on-surface-variant': ('NV', '#49454F', '#CAC4D0'),
@@ -64,7 +62,6 @@ MD_BASELINE = {
     'outline': ('NV', '#79747E', '#938F99'), 'outline-variant': ('NV', '#CAC4D0', '#49454F'),
     'scrim': ('-', '#000000', '#000000'),
 }
-# How much of the seed's chroma each tonal palette keeps, in the proportions of Material's own palettes (48 : 16 : 24 : 4 : 8).
 PALETTE_CHROMA = {'P': 1.0, 'S': 1 / 3, 'T': 1 / 2, 'N': 1 / 12, 'NV': 1 / 6}
 SECTIONS = ['Overview', 'Colors', 'Typography', 'Layout', 'Elevation & Depth', 'Shapes', 'Motion & Micro-interaction',
             'Voice & Content Strategy', 'Components', "Do's and Don'ts"]
@@ -83,7 +80,6 @@ M3_TYPE = ['display-large', 'display-medium', 'display-small', 'headline-large',
 M3_SHAPES = ['extra-small', 'small', 'medium', 'large', 'extra-large']
 
 
-# ---------------------------------------------------------------- a YAML subset: maps, lists, scalars, block scalars
 def _strip_comment(line):
     out, quote = [], None
     for i, ch in enumerate(line):
@@ -234,8 +230,8 @@ def safety_errors(tokens):
         for path_, value in flat(tokens.get(group) or {}, group + '.').items():
             text = str(value)
             if re.fullmatch(r'\{[\w.-]+\}', text.strip()):
-                continue                                     # a reference to another token
-            quotes_allowed = group == 'typography'            # "SF Pro Rounded", "tnum" 1: a font name or feature is quoted
+                continue
+            quotes_allowed = group == 'typography'
             if (re.search(r'[;{}<>\\`$]|/\*|\*/|url\s*\(|@|expression\s*\(|[\r\n]', text, re.I) if quotes_allowed else UNSAFE.search(text)):
                 errors.append('%s: %r holds characters that cannot be written into a style sheet or source code' % (path_, text[:60]))
             elif path_.endswith('.fontWeight') and weight(value) is None:
@@ -297,7 +293,7 @@ def resolve(tokens, value, mode=None, depth=0):
     from that mode instead; a platform's reference falls back to the shared colour of the same name."""
     while isinstance(value, str) and re.fullmatch(r'\{[^{}]+\}', value.strip()) and depth < 20:
         path = value.strip()[1:-1]
-        m = re.fullmatch(r'colors\.(?:(ios|macos|android)\.)?light\.(.+)', path) if mode else None
+        m = re.fullmatch(r'colors\.(?:(ios|macos|tvos|watchos|android)\.)?light\.(.+)', path) if mode else None
         if m:
             platform, name = m.group(1), m.group(2)
             for prefix in (['colors.%s.' % platform] if platform else []) + ['colors.']:
@@ -362,7 +358,65 @@ def kit_material_roles():
     return [r for r in MD_BASELINE if r in set(found)]
 
 
-# ------------------------------------------------------------------------------------------------- Material's roles
+def apple_palette():
+    """The default values of the roles: {'ios' | 'iosSheet' | 'macos': {mode: {role: colour}}}."""
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'data', 'apple-palette.json')
+    return json.load(open(path, encoding='utf-8'))
+
+
+def same_colour(a, b):
+    try:
+        return all(abs(x - y) < 0.006 for x, y in zip(parse_color(a), parse_color(b)))
+    except (ColorError, TypeError, AttributeError):
+        return False
+
+
+def changed_apple_roles(tokens, platform='ios'):
+    """The roles whose value differs from the default in any appearance: {role: [appearances]}. A role
+    PALETTE.md does not name is not listed. None when the palette does not use these names (an older or a
+    handed-over palette)."""
+    if not {'label', 'label-secondary', 'grouped-background'} <= set(mode_colors(tokens, 'light')):
+        return None
+    palette, out = apple_palette(), {}
+    for mode in MODES:
+        mine = mode_colors(tokens, mode, platform)
+        for role, value in dict(palette['ios'][mode], **(palette['macos'][mode] if platform == 'macos' else {})).items():
+            if role in mine and not same_colour(mine[role], value):
+                out.setdefault(role, []).append(mode)
+    return out
+
+
+def android_names(tokens, mode):
+    """What Android can draw with. Apple's roles are not Material's, though `error` and `background` share the name: with
+    these roles only Android's own colours and mappings count."""
+    if changed_apple_roles(tokens) is None:
+        return drawn_with(tokens, mode, 'android')
+    own = ((tokens.get('colors') or {}).get('roles') or {}).get('android') or {}
+    return dict({k: resolve(tokens, v, mode) for k, v in own.items()}, **platform_colors(tokens, 'android', mode))
+
+
+def check_apple(tokens, platforms):
+    """Warnings: roles that left their default value, and an accent changed only in part."""
+    out = []
+    for platform in [p for p in ('ios', 'macos') if p in platforms or (p == 'ios' and 'ipados' in platforms)]:
+        changed = changed_apple_roles(tokens, platform)
+        if changed is None:
+            continue
+        absent = [r for r in apple_palette()['ios']['light'] if r not in mode_colors(tokens, 'light', platform)]
+        if absent:
+            out.append('%s: %d of the Apple roles are missing, so they are drawn with their default value: %s' % (platform, len(absent), ', '.join(absent)))
+        others = [r for r in changed if not r.startswith('accent')]
+        if others:
+            out.append('%s: these roles left their default value; record the person\'s decision, or put them back: %s' % (platform, ', '.join(others)))
+        if 'accent' in changed:
+            part = [m for m in MODES if m not in changed['accent']]
+            if part:
+                out.append('%s: `accent` still has the system\'s blue in %s: bring the product\'s accent there too' % (platform, ', '.join(part)))
+            if len(changed.get('accent-background', [])) < len(changed['accent']):
+                out.append('%s: `accent` changed and `accent-background` did not follow: it is the accent at 12 %% in light and 24 %% in dark' % platform)
+    return out
+
+
 def _lstar(c):
     """CIE L* of a colour: what Material calls its tone."""
     y = luminance(c)
@@ -399,7 +453,7 @@ def tone(hue, chroma, target):
     for _ in range(26):
         L = (lo + hi) / 2
         c_lo, c_hi = 0.0, chroma
-        for _ in range(18):                      # the most chroma that stays inside sRGB at this lightness
+        for _ in range(18):
             c = (c_lo + c_hi) / 2
             if all(-0.5 <= v <= 255.5 for v in _from_oklch(L, c, hue)):
                 c_lo = c
@@ -421,9 +475,9 @@ def roles(path, seed=None, everything=False):
     except (ValueError, OSError) as e:
         print('ERROR  %s' % e)
         return 1
-    have = {mode: drawn_with(tokens, mode, 'android') for mode in ('light', 'dark')}
+    have = {mode: android_names(tokens, mode) for mode in ('light', 'dark')}
     try:
-        source = parse_color(seed or have['light'].get('primary'))
+        source = parse_color(seed or have['light'].get('primary') or drawn_with(tokens, 'light').get('primary'))
     except (ColorError, TypeError, AttributeError):
         print('ERROR  no seed: give --seed "#RRGGBB" or define colors.light.primary')
         return 1
@@ -434,10 +488,11 @@ def roles(path, seed=None, everything=False):
         for mode, baseline in (('light', light), ('dark', dark)):
             if role in have[mode] and not everything:
                 continue
-            if palette in ('E', '-'):            # Material's error palette and the scrim are the same in every scheme
+            if palette == 'E' and chroma > .08 and abs((hue - _to_oklch(parse_color('#B3261E'))[2] + 180) % 360 - 180) < 25:
+                value = to_hex(tone(350, _to_oklch(parse_color(baseline))[1], round(_lstar(parse_color(baseline)))))
+            elif palette in ('E', '-'):
                 value = baseline
             elif role == 'surface-tint':
-                # the tint of tonal elevation is the primary itself (prefer the newly derived primary when --seed/--all is used)
                 value = derived[mode].get('primary') or (have[mode].get('primary') if not seed else None) or to_hex(tone(hue, chroma * PALETTE_CHROMA[palette], round(_lstar(parse_color(baseline)))))
             else:
                 value = to_hex(tone((hue + 60) % 360 if palette == 'T' else hue, chroma * PALETTE_CHROMA[palette], round(_lstar(parse_color(baseline)))))
@@ -462,7 +517,6 @@ def modes_present(tokens):
     return [m for m in MODES if isinstance(colors.get(m), dict)] or ['light']
 
 
-# ------------------------------------------------------------------------------------------------------------ check
 def measure(tokens):
     """Every component with textColor and backgroundColor, in every mode: its pairs, then (name, mode, ratio, needed,
     text as drawn, background as drawn) with translucent layers composited; the ratio is None when a colour cannot be read."""
@@ -518,7 +572,7 @@ def check(path, platforms=None):
     for role in sorted(set(aliases(tokens, 'light')) & set(mode_colors(tokens, 'light'))):
         errors.append('`%s` is both a colour and a mapping in colors.roles: keep one' % role)
     if 'android' in (platforms or []):
-        missing = [r for r in kit_material_roles() if r not in drawn_with(tokens, 'light', 'android')]
+        missing = [r for r in kit_material_roles() if r not in android_names(tokens, 'light')]
         if missing:
             errors.append('Android is in play and %d Material roles the kit draws with are neither defined nor mapped, so they would be drawn in '
                           'Material\'s baseline purple: %s. The person decides how: map them onto the shared colours in colors.roles (one palette), '
@@ -533,6 +587,8 @@ def check(path, platforms=None):
         if isinstance(value, str) and '{' in value and resolve(tokens, value) is None:
             errors.append('%s: the reference %s points at nothing' % (path_, value))
     errors += safety_errors(tokens)
+    if not errors:
+        warnings += check_apple(tokens, platforms or [])
     for group in ('rounded', 'spacing'):
         for path_, value in flat(tokens.get(group) or {}, group + '.').items():
             if isinstance(value, str) and not re.fullmatch(r'-?\d+(\.\d+)?(px|em|rem)', value):
@@ -551,6 +607,11 @@ def check(path, platforms=None):
         if known.count(h) > 1:
             errors.append('the section "%s" appears twice' % h)
 
+    for mode in ('light', 'dark'):
+        for where in (tokens.get('colors') or {}, (tokens.get('colors') or {}).get('android') or {}, tokens.get('android') or {}):
+            group = where.get(mode) if isinstance(where, dict) else None
+            if isinstance(group, dict) and group.get('error') and str(group.get('error')).lower() in (str(group.get('primary')).lower(), str(group.get('accent')).lower()):
+                warnings.append('%s: `error` is the same colour as the brand (%s): nobody can tell an error from the product; choose another red' % (mode, group['error']))
     pairs, measured = measure(tokens)
     if not pairs:
         warnings.append('no component has both textColor and backgroundColor: no contrast was measured')
@@ -573,9 +634,16 @@ def check(path, platforms=None):
     return 1 if errors else 0
 
 
-# -------------------------------------------------------------------------------------------------------------- css
 def kebab(path):
     return re.sub(r'[^a-zA-Z0-9]+', '-', path).strip('-').lower()
+
+
+def sheet_colors(tokens, mode):
+    """iOS draws a grouped background lighter inside a sheet in Dark Mode; a role the product changed keeps its value."""
+    changed = changed_apple_roles(tokens)
+    if changed is None:
+        return []
+    return [('color-%s-sheet' % role, value) for role, value in apple_palette()['iosSheet'].get(mode, {}).items() if role not in changed]
 
 
 def css(tokens):
@@ -614,16 +682,18 @@ def css(tokens):
         mapped = aliases(tokens, mode, platform) if not platform else {k: v for k, v in aliases(tokens, mode, platform).items() if k in (section.get(platform) or {})}
         return [('color-' + kebab(k), v) for k, v in own.items()] + [('color-' + kebab(k), v) for k, v in mapped.items() if k not in own]
     out.append(block(':root', named(first) + shared))
-    for platform in ('ios', 'macos', 'android'):
+    for platform in PLATFORM_SECTIONS:
         if isinstance(typo.get(platform), dict):
             out.append(block('[data-platform="%s"]' % platform, type_pairs(typo[platform])))
     for mode in modes[1:]:
         base, hc = (mode[:-3], True) if mode.endswith('-hc') else (mode, False)
         selector = '[data-appearance="%s"]' % base + ('[data-contrast="increased"]' if hc else '')
         out.append(block(selector, named(mode)))
-    for platform in PLATFORM_SECTIONS:                        # what one platform adds or changes, after the shared blocks
+    for platform in PLATFORM_SECTIONS:
         for mode in modes:
             pairs = named(mode, platform)
+            if platform == 'ios':
+                pairs += sheet_colors(tokens, mode)
             if not pairs:
                 continue
             base, hc = (mode[:-3], True) if mode.endswith('-hc') else (mode, False)
@@ -632,7 +702,6 @@ def css(tokens):
     return '\n'.join(out)
 
 
-# ------------------------------------------------------------------------------------------------------------ swift
 def camel(name, upper=False):
     parts = [p for p in re.split(r'[^a-zA-Z0-9]+', name) if p]
     s = ''.join(p[:1].upper() + p[1:] for p in parts)
@@ -684,17 +753,28 @@ def colorset(values):
 
 def swift(tokens, out, prefix, platform='ios'):
     refuse_unsafe(tokens)
-    if platform not in ('ios', 'macos'):
-        raise ValueError('--platform %r: Swift output supports ios or macos' % platform)
+    if platform not in ('ios', 'macos', 'tvos', 'watchos'):
+        raise ValueError('--platform %r: Swift output supports ios, macos, tvos or watchos' % platform)
     if not re.fullmatch(r'[A-Z][A-Za-z0-9]{0,40}', prefix):
         raise ValueError('--prefix %r: a Swift type prefix is letters and digits, capital first' % prefix)
     modes = modes_present(tokens)
     by_mode = {m: drawn_with(tokens, m, platform) for m in modes}
+    if platform == 'watchos':
+        modes = [m for m in ('light', 'light-hc') if m.replace('light', 'dark') in by_mode]
+        by_mode = {m: by_mode[m.replace('light', 'dark')] for m in modes}
     names = sorted(set().union(*[set(by_mode[m]) for m in modes]))
+    changed = changed_apple_roles(tokens, platform)
+    system = []
+    if changed is not None:
+        system = [n for n in names if n in apple_palette()['ios']['light'] and n not in changed]
+        targets = {k: re.sub(r'^\{colors\.light\.(.+)\}$', r'\1', str(v)) for k, v in ((tokens.get('colors') or {}).get('roles') or {}).items() if not isinstance(v, dict)}
+        names = [n for n in names if n not in system and targets.get(n) not in system]
     catalog = os.path.join(out, 'DesignTokens.xcassets')
     write_inside(out, os.path.join(catalog, 'Contents.json'), json.dumps({'info': {'author': 'xcode', 'version': 1}}, indent=2))
     lines = ['// Generated by native-app-designer tokens.py from PALETTE.md. Do not edit: change PALETTE.md and generate again.',
              'import SwiftUI', '', 'enum %sTokens {' % prefix, '    enum Colors {']
+    if system:
+        lines += ['        // %d roles keep the system\'s value and are not copied here: use the system\'s semantic colors.' % len(system)]
     for name in names:
         values = {m: by_mode[m][name] for m in modes if name in by_mode[m]}
         asset = prefix + camel(name, True)
@@ -716,7 +796,7 @@ def swift(tokens, out, prefix, platform='ios'):
         lines += ['    }', '']
     typo = tokens.get('typography') or {}
     styles = dict({k: v for k, v in typo.items() if isinstance(v, dict) and 'fontSize' in v})
-    for platform in ('ios', 'macos'):
+    for platform in ('ios', 'macos', 'tvos', 'watchos'):
         if isinstance(typo.get(platform), dict):
             styles.update({'%s-%s' % (platform, k): v for k, v in typo[platform].items() if isinstance(v, dict)})
     if styles:
@@ -730,7 +810,6 @@ def swift(tokens, out, prefix, platform='ios'):
     print('wrote %s and %d colour sets in %s' % (prefix + 'Tokens.swift', len(names), catalog))
 
 
-# ---------------------------------------------------------------------------------------------------------- compose
 def kotlin_color(value):
     r, g, b, a = parse_color(value)
     return 'Color(0x%02X%02X%02X%02X)' % tuple(int(round(v)) for v in (a * 255, r, g, b))
@@ -746,7 +825,7 @@ def compose(tokens, out, package, motion_scheme='expressive'):
     modes = [m for m in modes_present(tokens) if not m.endswith('-hc')]
     color_lines, schemes = [head + 'import androidx.compose.ui.graphics.Color\n'], {}
     for mode in modes:
-        cols = drawn_with(tokens, mode, 'android')            # the person's colours under their names, and the mapped roles
+        cols = drawn_with(tokens, mode, 'android')
         for name, value in cols.items():
             color_lines.append('val %s%s = %s' % (camel(mode, True), camel(name, True), kotlin_color(value)))
         schemes[mode] = [r for r in M3_ROLES if r in cols]
@@ -806,7 +885,6 @@ def compose(tokens, out, package, motion_scheme='expressive'):
         print('NOTE  %d Material roles are not in PALETTE.md and keep Material\'s baseline (purple) values: %s. `tokens.py roles PALETTE.md` derives them.' % (len(left), ', '.join(left)))
 
 
-# ------------------------------------------------------------------------------------------------------------- main
 def option(argv, flag, default=None):
     return argv[argv.index(flag) + 1] if flag in argv and argv.index(flag) + 1 < len(argv) else default
 
@@ -849,5 +927,5 @@ if __name__ == '__main__':
     try:
         sys.exit(main(sys.argv[1:]))
     except (ValueError, ColorError, OSError, RecursionError, OverflowError) as e:
-        print('ERROR  %s' % e)                               # a report, never a traceback
+        print('ERROR  %s' % e)
         sys.exit(1)

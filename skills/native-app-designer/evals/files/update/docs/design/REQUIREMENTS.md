@@ -1,6 +1,6 @@
 # Riego: requirements
 
-<!-- native-app-designer 1.0.0 · layout 1 -->
+<!-- native-app-designer 1.1.0 · layout 1 -->
 
 **Last updated:** 2026-11-28
 

@@ -1,6 +1,6 @@
 # [Product name]: the design
 
-<!-- native-app-designer 1.0.0 · layout 1 -->
+<!-- native-app-designer 1.1.0 · layout 1 -->
 
 **As of:** YYYY-MM-DD
 **Next:** [the one thing that comes next, and what it waits for]
@@ -20,6 +20,7 @@ settles.
 | `PALETTE.md` | The colours, under the product's own names, and the few other tokens, with their rules | not started | |
 | `COMPONENTS.md` | The reusable pieces: each of the product's components, what it is made of natively, where it is used. Generated from `design.html` | not started | |
 | `design.spec.json` | Machine-readable contract for coding agents: screens, states, transitions, components and tokens. Generated from `design.html` | not started | |
+| `options.html` | What the person chose from: the designs by the palettes on the main screens | not started | |
 | `design.html` | The design itself: Screens (Focus & Gallery), Flow, Components and Palette | not started | |
 | `REVIEW.md` | What the reviews found, what was waived and why, what could not be checked | not started | |
 

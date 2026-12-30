@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ipad-and-mac-split-view
+expected_outcome: |
+  La lista se puede ocultar y ensanchar, la nota puede ocupar toda la pantalla, y se ha dibujado así en las dos orientaciones del iPad, en ventana estrecha y en el Mac.

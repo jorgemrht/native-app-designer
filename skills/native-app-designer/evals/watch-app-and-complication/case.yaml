@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: watch-app-and-complication
+expected_outcome: |
+  Una pantalla de Watch que se lee de un vistazo, con un solo dato grande y Pausar, su estado con la muñeca bajada, y una complicación que funciona también sin color.

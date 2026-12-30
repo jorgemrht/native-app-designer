@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: widget-small-and-medium
+expected_outcome: |
+  Dos widgets con el aspecto de los de Apple, en claro, oscuro, transparente y teñido, y con sus estados sin datos.

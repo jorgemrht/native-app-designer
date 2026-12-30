@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product · Options</title>
+<link rel="stylesheet" href="kit/pd.css">
+<link rel="stylesheet" href="kit/ios.css">
+<link rel="stylesheet" href="kit/macos.css">
+<link rel="stylesheet" href="kit/tvos.css">
+<link rel="stylesheet" href="kit/watchos.css">
+<link rel="stylesheet" href="kit/android.css">
+<link rel="stylesheet" href="kit/options.css">
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+
+<!-- What the person chooses from, before the rest is drawn: three designs or more (rows) by three palettes or more
+     (columns), on the two or three screens that decide the product. Each design is drawn once, only with colour variables;
+     the palettes are values, so every combination comes for free. The designs' own styles go in options.css.
+     The chosen design's templates go on to design.html and the chosen palette to PALETTE.md. This page stays as the record. -->
+<script type="application/json" id="pd-config">
+{
+  "product": "Product name",
+  "platforms": ["ios"],
+  "languages": ["en"],
+  "screens": [
+    { "id": "home", "title": "Home", "states": ["default"] },
+    { "id": "detail", "title": "Detail", "states": ["default"] }
+  ],
+  "options": {
+    "recommended": { "design": "b", "palette": "1" },
+    "designs": [
+      { "id": "a", "name": "[name]", "idea": "[what leads and how the rest is reached]", "wins": "[what it wins]", "costs": "[what it costs]", "for": "[for whom]" },
+      { "id": "b", "name": "[name]", "idea": "[what leads and how the rest is reached]", "wins": "[what it wins]", "costs": "[what it costs]", "for": "[for whom]" },
+      { "id": "c", "name": "[name]", "idea": "[what leads and how the rest is reached]", "wins": "[what it wins]", "costs": "[what it costs]", "for": "[for whom]" }
+    ],
+    "palettes": [
+      { "id": "1", "name": "[name]", "why": "[where in the product's world it comes from]", "show": ["background", "hero", "accent", "signal"],
+        "colors": { "light": {}, "dark": {} } },
+      { "id": "2", "name": "[name]", "why": "[where in the product's world it comes from]", "show": ["background", "hero", "accent", "signal"],
+        "colors": { "light": {}, "dark": {} } },
+      { "id": "3", "name": "[name]", "why": "[where in the product's world it comes from]", "show": ["background", "hero", "accent", "signal"],
+        "colors": { "light": {}, "dark": {} } }
+    ]
+  }
+}
+</script>
+
+<!-- The product's real words, in its base language. -->
+<script type="application/json" id="pd-strings">
+{ "en": {} }
+</script>
+
+<!-- One template per design and screen, with the kit's pieces and the platform's structure. -->
+<template data-design="a" data-screen="home" data-platform="ios"></template>
+<template data-design="a" data-screen="detail" data-platform="ios"></template>
+<template data-design="b" data-screen="home" data-platform="ios"></template>
+<template data-design="b" data-screen="detail" data-platform="ios"></template>
+<template data-design="c" data-screen="home" data-platform="ios"></template>
+<template data-design="c" data-screen="detail" data-platform="ios"></template>
+
+<!-- The app icon of each design, a square SVG that fills its viewBox, with the palette's variables as fills. -->
+<template data-icon-for="a"></template>
+<template data-icon-for="b"></template>
+<template data-icon-for="c"></template>
+
+<script src="kit/data.js"></script>
+<script src="kit/icons.js"></script>
+<script src="kit/pd.js"></script>
+<script src="kit/options.js"></script>
+</body>
+</html>

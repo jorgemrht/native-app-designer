@@ -48,6 +48,10 @@
       ],
       "platforms": {
         "ios": {
+          "states": [
+            "full",
+            "empty"
+          ],
           "structure": "La raíz de una NavigationStack, con título grande y una List(.insetGrouped).",
           "tips": [
             "Marcar como regada es swipeActions(edge: .leading) con un Button «Regada» y allowsFullSwipe: la página no puede imitar el gesto.",
@@ -101,6 +105,10 @@
       ],
       "platforms": {
         "ios": {
+          "states": [
+            "default",
+            "overdue"
+          ],
           "structure": "Una pantalla apilada en la NavigationStack de Hoy, con título en línea y un Form.",
           "tips": [
             "El botón atrás es el del sistema: no se declara ni se dibuja.",

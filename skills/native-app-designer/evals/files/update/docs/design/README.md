@@ -1,6 +1,6 @@
 # Riego: the design
 
-<!-- native-app-designer 1.0.0 · layout 1 -->
+<!-- native-app-designer 1.1.0 · layout 1 -->
 
 **As of:** 2026-11-30
 **Next:** the flow Añadir (requirement 3): its sheet is not designed yet; nothing is waiting for the person

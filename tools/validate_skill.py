@@ -24,23 +24,27 @@ ALLOWED_KEYS = {'name', 'description', 'license', 'compatibility', 'metadata', '
 ALLOWED_FOLDERS = ('references', 'scripts', 'assets', 'evals', 'agents')
 STDLIB = {'argparse', 'colorsys', 'contextlib', 'datetime', 'html', 'io', 'json', 'math', 'os', 'pathlib', 'plistlib', 're',
           'shutil', 'subprocess', 'sys', 'textwrap', 'unicodedata', 'collections', 'itertools', 'functools', 'copy', 'ast'}
-TEXT = ('.md', '.py', '.js', '.css', '.html', '.json', '.txt', '.yaml', '.yml', '.swift', '.xcstrings', '.entitlements', '.pbxproj')
+TEXT = ('.md', '.py', '.js', '.mjs', '.css', '.html', '.json', '.txt', '.yaml', '.yml', '.swift', '.xcstrings', '.entitlements', '.pbxproj')
 PATTERNS = [
     ('FAIL', 'network-python', ('.py',), r'\b(?:urllib|http\.client|socket|requests|ftplib|smtplib|httpx|aiohttp)\b'),
     ('FAIL', 'network-javascript', ('.js', '.html'), r'\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|EventSource|\bimport\s*\('),
+    ('FAIL', 'remote-host', ('.mjs',), r'(?:https?|wss?)://(?!127\.0\.0\.1|localhost|x\b)|\bimport\s*\(|from\s+["\'](?!node:)'),
+    ('WARN', 'local-connection', ('.mjs',), r'\bfetch\s*\(|WebSocket'),
     ('FAIL', 'remote-resource', ('.js', '.html', '.css'), r'(?:src|href)\s*=\s*["\'](?:https?:)?//|url\(\s*["\']?(?:https?:)?//|@import\s+["\']?(?:https?:)?//'),
     ('FAIL', 'unguarded-write', ('.py',), r'\bopen\([^)\n]*,\s*["\'][wax]b?\+?["\']|shutil\.(?:copy\w*|move)\('),
     ('FAIL', 'prompts-the-person', ('.py',), r'\binput\s*\(|getpass'),
     ('FAIL', 'home-path', TEXT, r'/Users/[A-Za-z]|/home/[a-z]'),
+    ('FAIL', 'mentions-a-simulator', TEXT, r'(?i)simulador|\bsimulator|simctl|emulador|\bemulator'),
+    ('FAIL', 'tells-a-source', TEXT, r'(?i)developer\.apple\.com/(?:design|documentation|videos|news)|m3\.material\.io|developer\.android\.com|\bHIG\b|human interface guidelines|\bWWDC|"fetched"|\bdistilled\b|\b[CA]AQ\d?:|\basrg\b|guidelines digest|screenshot compared|seen in a screenshot|\bas measured\b|\.ds[A-Z][a-z]+|in (?:apple|google)\'s tests'),
     ('WARN', 'runs-other-programs', ('.py',), r'\beval\s*\(|\bexec\s*\(|os\.system|subprocess\.|\bpickle\b|__import__'),
     ('WARN', 'deletes-files', ('.py',), r'os\.remove|os\.unlink|shutil\.rmtree|os\.rmdir'),
-    ('WARN', 'dynamic-javascript', ('.js', '.html'), r'\beval\s*\(|new Function\b|document\.write\b|document\.cookie|localStorage|sessionStorage'),
+    ('WARN', 'dynamic-javascript', ('.js', '.mjs', '.html'), r'\beval\s*\(|new Function\b|document\.write\b|document\.cookie|localStorage|sessionStorage'),
     ('WARN', 'encoded-blob', TEXT, r'[A-Za-z0-9+/=]{200,}'),
     ('WARN', 'e-mail-address', TEXT, r'[\w.+-]+@[\w-]+\.[a-z]{2,}'),
 ]
 HOSTS = {'developer.apple.com', 'developer.android.com', 'support.google.com', 'developers.google.com', 'source.android.com',
          'm3.material.io', 'github.com', 'www.w3.org', 'www.apple.com', 'example.com', 'attacker.example'}
-EXPECTED_COMMENTS = {'open', 'native-app-designer 1.0.0 · layout 1'}
+EXPECTED_COMMENTS = {'open', 'native-app-designer 1.1.0 · layout 1'}
 
 
 class Report:
@@ -106,6 +110,8 @@ def check_format(skill, r):
         r.add('FAIL', 'compatibility-length', '%d characters (500 at most)' % len(fields['compatibility']))
     n = body.count('\n') + 1
     r.add('FAIL' if n >= 500 else 'INFO', 'body-length', 'SKILL.md body: %d lines, about %d words (under 500 lines); description %d characters' % (n, len(body.split()), len(d)))
+    whole = len(read(path))
+    r.add('FAIL' if whole > 14300 else 'INFO', 'skill-tokens', 'SKILL.md: %d characters, about %d tokens (under 5,000: 14,300 characters at 2.87 each)' % (whole, whole / 2.87))
     if '\\' in re.sub(r'`[^`]*`', '', body):
         r.add('WARN', 'backslash', 'a backslash outside code in SKILL.md: paths use forward slashes')
     linked = set()
@@ -119,8 +125,8 @@ def check_format(skill, r):
         if os.path.isdir(full):
             r.add('FAIL', 'reference-depth', 'references/%s is a folder: references stay one level deep' % f)
             continue
-        if os.path.join('references', f) not in linked:
-            r.add('FAIL', 'reference-not-indexed', 'references/%s is not linked from SKILL.md' % f)
+        if os.path.join('references', f) not in linked and '`%s`' % f[:-3] not in body:
+            r.add('FAIL', 'reference-not-indexed', 'references/%s is neither linked nor named in SKILL.md' % f)
         text = read(full)
         for l in links(text):
             if not os.path.exists(os.path.join(refs, l)):

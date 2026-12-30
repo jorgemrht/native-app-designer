@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: three-designs-by-three-palettes
+expected_outcome: |
+  Una página con al menos tres diseños de estructura distinta por al menos tres paletas, en las dos o tres pantallas principales, claro y oscuro, con icono, recomendación y una sola pregunta; el resto de la app sin dibujar.

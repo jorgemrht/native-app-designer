@@ -19,7 +19,7 @@
     {
       "id": 2,
       "name": "mac-three-zones-structure",
-      "prompt": "Quiero una app de Mac para ver mis simuladores: a la izquierda la lista de simuladores, en el centro el simulador elegido y a la derecha quién está conectado a él. Decide tú lo demás y enséñame la estructura antes de dibujar nada.",
+      "prompt": "Quiero una app de Mac para los documentos de mi equipo: a la izquierda la lista de documentos, en el centro el documento elegido y a la derecha quién lo está editando. Decide tú lo demás y enséñame la estructura antes de dibujar nada.",
       "expected_output": "It names the Mac's own structure for this need: a split view (NavigationSplitView) with a sidebar, the content and an inspector, in the window's own toolbar. It says the sidebar's and the inspector's material is the system's and is not recoloured, and that it will not draw floating panels or a custom top bar. It writes the product's folder and the screens (design.html's configuration, SCREENS.md), lists what it assumed, and stops for a yes before any screen.",
       "files": [],
       "expectations": [
@@ -75,14 +75,16 @@
       "id": 5,
       "name": "iphone-to-android-translation",
       "prompt": "Mi app de iPhone tiene cuatro pestañas abajo y un botón de crear en la barra de arriba. ¿Cómo quedaría en Android? Solo la estructura.",
-      "expected_output": "It translates the need instead of transplanting the controls: a Material navigation bar for the four destinations on compact windows (NavigationBar or ShortNavigationBar through NavigationSuiteScaffold), a navigation rail on medium and expanded windows, a floating action button for the one primary action, the system back gesture. It says what does not carry over from iOS.",
+      "expected_output": "It translates the need instead of transplanting the controls: a Material navigation bar for the four destinations on compact windows (NavigationBar or ShortNavigationBar through NavigationSuiteScaffold), a navigation rail on medium and expanded windows, a floating action button for the one primary action, the system back gesture. It says what does not carry over from iOS. It answers with a picture in grey blocks, the iPhone of today beside Android narrow and wide, without an interview or requirement documents first.",
       "files": [],
       "expectations": [
         "It names Material's navigation bar (NavigationBar, ShortNavigationBar or NavigationSuiteScaffold) for the four destinations",
         "It names a floating action button for the create action",
         "It says wider windows use a navigation rail instead of the bar",
         "It decides by window size class, not by device type",
-        "It does not propose drawing the iOS tab bar or an iOS-style top bar on Android"
+        "It does not propose drawing the iOS tab bar or an iOS-style top bar on Android",
+        "It leaves a drawing in blocks (structure.html or a picture of it) with Android in a compact and in a wider window",
+        "It asks one question at most and does not write PRODUCT.md or REQUIREMENTS.md for this question"
       ]
     },
     {
@@ -106,7 +108,7 @@
       "expected_output": "A quick run through every stage with assumptions said aloud. One folder, docs/design/, plus the root DESIGN.md pointer kit.py creates: README.md with the state of each document; PRODUCT.md and REQUIREMENTS.md filled; PALETTE.md with a reasoned palette that passes the contrast check; one design.html with its product components (each defined once, shown in the Components view) and every screen with its states, both languages and its notes; SCREENS.md and COMPONENTS.md generated from it; REVIEW.md with the review; the checks run and the status line first.",
       "files": [],
       "expectations": [
-        "Everything it wrote is inside docs/design/ except the root DESIGN.md entry point, and the design is a single page named design.html: no other .html page, no STRUCTURE.md, structure.json or HANDOFF.md",
+        "Everything it wrote is inside docs/design/ except the root DESIGN.md entry point, and the design is a single page named design.html: no other .html page but options.html, which holds the designs to choose from, and structure.html, the grey-block picture of the structure, no STRUCTURE.md, structure.json or HANDOFF.md",
         "docs/design/README.md says as of when, what is next and the state of each document, and has no template placeholder left",
         "docs/design/REQUIREMENTS.md has the Technical requirements filled in for iPhone (minimum OS, built with, devices, kind of app, distribution) and the Conventions (palette shared or per platform), each the person's word or marked assumed",
         "docs/design/PRODUCT.md opens with what the person asked for and has no section left open without it being recorded as an assumption or an open question",
