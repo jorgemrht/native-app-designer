@@ -26,46 +26,82 @@ A VPN app for iPhone, iPad, Mac and Apple TV. **[Open the design](https://jorgem
   <img src="assets/apps/filubasel-connected.png" width="260" alt="Filubasel on iPhone: a connected profile, protected, with its on-demand networks">
 </p>
 
-## How to Use This Skill
+## Install
 
-### Option A: Using skills.sh (recommended)
+### Option A: skills.sh (recommended)
+
+One command installs it for every tool you use. This one covers Claude Code, Codex, Cursor, Antigravity and Grok Build:
 
 ```bash
-npx skills add jorgemrht/native-app-designer --skill native-app-designer -g
+npx skills add jorgemrht/native-app-designer --skill native-app-designer -a claude-code codex cursor antigravity grok
 ```
 
-Leave out `-g` to install only in the current project. Run `npx skills update` to update.
+In a project, Grok Build in the terminal loads the skill once you trust the folder, which it asks when you open it.
 
-### Option B: Claude Code Plugin
+Leave out `-a` and the installer asks which agents to install for. Add `-g` to install it for your user instead of the current project, and run `npx skills update` to update.
+
+### Option B: as a plugin
+
+Pick one way per agent: installing both ways gives you the skill twice.
+
+<details>
+<summary><strong>Claude Code</strong></summary>
 
 ```text
 /plugin marketplace add jorgemrht/native-app-designer
 /plugin install native-app-designer@native-app-designer
 ```
 
-### Option C: Codex
+</details>
 
-```bash
-npx skills add jorgemrht/native-app-designer --skill native-app-designer -a codex -g
-```
-
-Or add the marketplace:
+<details>
+<summary><strong>Codex</strong></summary>
 
 ```bash
 codex plugin marketplace add jorgemrht/native-app-designer
 codex plugin add native-app-designer@native-app-designer
 ```
 
-Then invoke `$native-app-designer` followed by your request.
+</details>
 
-### Option D: Cursor & Gemini CLI
+<details>
+<summary><strong>Antigravity</strong></summary>
 
-- **Cursor:** clone the repo and symlink it into `~/.cursor/plugins/local/native-app-designer`, then reload the window.
-- **Gemini CLI:** `gemini skills install https://github.com/jorgemrht/native-app-designer.git --path skills`
+```bash
+agy plugin install https://github.com/jorgemrht/native-app-designer
+```
+
+The plugin also appears in the Antigravity app, under **Plugins > Installed**.
+
+</details>
+
+<details>
+<summary><strong>Grok Build in the terminal</strong></summary>
+
+```bash
+grok plugin install jorgemrht/native-app-designer --trust
+```
+
+Without `--trust`, Grok shows what it would install and stops.
+
+</details>
+
+<details>
+<summary><strong>Cursor, now the Grok Build app</strong></summary>
+
+Sign in, open **Customize**, choose **From GitHub Repository**, paste `https://github.com/jorgemrht/native-app-designer` and install **native-app-designer**.
+
+To load it from a clone instead, put the clone itself in the plugins folder, because a symlink to another place is skipped. Then run **Developer: Reload Window**:
+
+```bash
+git clone https://github.com/jorgemrht/native-app-designer.git ~/.cursor/plugins/local/native-app-designer
+```
+
+</details>
 
 **Requirements:** Python 3.9+ (standard library only) for the bundled scripts, and any modern browser to view `design.html`. Drawing the screens and running the visual audit (`capture.mjs`) needs Node 22 and a Chrome or Chromium; without them, a browser the agent can drive.
 
-## Start Here
+## Ask for What You Need
 
 | You have | Say something like |
 |---|---|
@@ -125,6 +161,30 @@ docs/design/
 ## Not For
 
 App implementation code; websites; React Native or Flutter; visionOS; App Store screenshots; systems older than Apple 27 or Android 13.
+
+## Repository Structure
+
+```text
+skills/native-app-designer/
+├── SKILL.md          # Rules, stages and which sections each task opens
+├── references/       # What the agent reads, by section, when a task needs it
+├── scripts/          # Checks, screen captures, icon and colour files
+├── assets/           # The HTML kit, the document templates and the platforms' data
+├── evals/            # Test cases
+└── agents/openai.yaml   # Display metadata for Codex
+example/filubasel/    # A finished design
+tools/                # Checks for whoever changes the skill
+```
+
+The plugin manifests are in `.claude-plugin/`, which Grok Build in the terminal reads too, `.codex-plugin/` and `.agents/plugins/` for Codex, `.antigravity-plugin/`, and `.cursor-plugin/` for Cursor and the Grok Build app.
+
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first, and follow the [Code of Conduct](CODE_OF_CONDUCT.md). Changes between versions are listed in [CHANGELOG.md](CHANGELOG.md).
+
+## About the Author
+
+Created by [Jorgemrht](https://github.com/jorgemrht).
 
 ## License
 

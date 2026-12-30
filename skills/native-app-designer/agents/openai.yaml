@@ -3,8 +3,8 @@ interface:
   short_description: "Native product design for Apple 27+ & Android 13+"
   icon_small: "./assets/icon-small.png"
   icon_large: "./assets/icon.png"
-  brand_color: "#3B4CCA"
-  default_prompt: "Use $native-app-designer to define requirements, native structure, design system, and auditable screens for this iOS, iPadOS, macOS, or Android app."
+  brand_color: "#F05138"
+  default_prompt: "Use $native-app-designer to define requirements, native structure, design system, and auditable screens for this iPhone, iPad, Mac, Apple TV, Apple Watch or Android app."
 
 policy:
   allow_implicit_invocation: true

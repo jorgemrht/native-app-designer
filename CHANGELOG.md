@@ -35,6 +35,7 @@ All notable changes to **Native App Designer** will be documented in this file.
 - What destroys is no longer confirmed by holding a button down: it shuts out people with little dexterity. Android text lines are 40–60 characters.
 - `tools/validate_skill.py` also fails on a remote host, a mention of a simulator and wording that tells where a rule comes from.
 - `tokens.py swift` no longer copies the roles that keep the system's value.
+- New icon and README header, in the style of the author's other skills.
 - The example is now `example/filubasel/`: a VPN app for iPhone, iPad, Mac and Apple TV.
 - Edit, Select and a value that informs may be words in an iPhone bar (`data-bar-text`).
 - Corrected: the system font's tracking is left alone, large Mac buttons are capsules, the zoom is a standard
@@ -42,6 +43,7 @@ All notable changes to **Native App Designer** will be documented in this file.
 - The checker accepts a translated `alt`, does not count the states of one piece as repetition, and respects a `data-avoid-when` that names the other component.
 
 ### Added
+- Installs in Antigravity and Grok Build, besides Claude Code, Codex and Cursor. Every plugin says that Apple TV and Apple Watch are covered.
 - **Split views on iPad and Mac behave as the system's**: the sidebar hides, comes back and changes width in the page, opens hidden in
   portrait and shown in landscape, and `capture.mjs` draws each of those and the narrow window.
 - Audit: `corner-not-concentric`, `tile-not-centred`, `sidebar-frozen`, `detail-squeezed`, `selection-missing`, `scroll-in-scroll`,
