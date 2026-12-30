@@ -1,0 +1,22 @@
+/* native-app-designer kit · the page to choose from: three designs by three palettes on the main screens. */
+body.po { margin: 0; background: #eceef1; color: #17181c; font: 15px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
+body.po[data-look="dark"] { background: #1d1f24; color: #f2f3f5; }
+.po-bar { position: sticky; top: 0; z-index: 9; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 12px 28px; background: inherit; border-bottom: 1px solid rgba(128, 128, 140, .28); }
+.po-bar h1 { margin: 0 auto 0 0; font-size: 19px; }
+.po-pick { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.po button { font: inherit; color: inherit; cursor: pointer; }
+.po-pick button { min-width: 34px; min-height: 32px; padding: 4px 11px; border: 1px solid rgba(128, 128, 140, .45); border-radius: 9px; background: transparent; }
+.po-pick button[aria-pressed="true"] { background: #17181c; color: #fff; border-color: #17181c; } body.po[data-look="dark"] .po-pick button[aria-pressed="true"] { background: #fff; color: #17181c; }
+#po > main { padding: 24px 28px 64px; width: max-content; }
+.po-board { display: grid; gap: 26px 22px; align-items: start; }
+.po-head h2, .po-side h2 { margin: 0 0 4px; font-size: 18px; } .po-head p, .po-side p { margin: 0 0 6px; font-size: 13px; }
+.po-side { position: sticky; left: 28px; width: 220px; } .po-side dt { font-size: 12px; font-weight: 600; margin-top: 8px; } .po-side dd { margin: 0; font-size: 13px; }
+.po-tag { display: inline-block; padding: 1px 8px; border-radius: 99px; background: #17181c; color: #fff; font-size: 11.5px; font-weight: 600; } body.po[data-look="dark"] .po-tag { background: #fff; color: #17181c; }
+.po-chips { display: flex; gap: 5px; margin: 6px 0; } .po-chips i { width: 28px; height: 28px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(128, 128, 140, .4); }
+.po-cell { display: block; padding: 10px; border: 2px solid transparent; border-radius: 22px; background: none; text-align: start; } .po-cell[aria-pressed="true"] { border-color: currentColor; } .po-cell:focus-visible { outline: 3px solid #0a84ff; outline-offset: 2px; }
+.po-cell small { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; } .po-cell small b { font-weight: 600; }
+.po-fit { position: relative; } .po-fit > * { position: absolute; transform-origin: 0 0; margin: 0; pointer-events: none; } .po-fit figcaption { display: none; }
+.po-icon { flex: none; width: 44px; height: 44px; border-radius: 23%; overflow: hidden; display: block; } .po-icon > svg, .po-icon > img { display: block; width: 100%; height: 100%; }
+.po-detail { margin-top: 44px; padding-top: 24px; border-top: 1px solid rgba(128, 128, 140, .28); } .po-row { display: flex; gap: 22px; margin-top: 14px; align-items: flex-start; } .po-icons { display: grid; gap: 14px; } .po-icons .po-icon { width: var(--n); height: var(--n); }
+.po-bad { color: #b3261e; font-weight: 600; } body.po[data-look="dark"] .po-bad { color: #ff9d94; }
+.po-off { position: absolute; left: -20000px; top: 0; }

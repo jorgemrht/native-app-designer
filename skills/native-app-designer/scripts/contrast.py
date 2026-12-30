@@ -149,7 +149,7 @@ def suggest(foreground, background, minimum):
         for step in range(0, 1001):
             t = step / 1000.0
             mixed = tuple(fg[i] + (target[i] - fg[i]) * t for i in range(3)) + (1.0,)
-            if ratio(parse_color(to_hex(mixed)), bg) >= minimum:    # measured as it will be written
+            if ratio(parse_color(to_hex(mixed)), bg) >= minimum:
                 found = to_hex(mixed)
                 break
         out[name] = found

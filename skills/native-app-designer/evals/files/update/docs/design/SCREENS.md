@@ -9,7 +9,7 @@ Generated from the design pages by `check_design.py <project> --write-notes`. Do
 
 | Screen | Flow | Presented as | Reached from | States |
 |---|---|---|---|---|
-| Hoy (`home`) | regar | root | Hoy, Planta | full, empty |
+| Hoy (`home`) | regar | root | Planta | full, empty |
 | Planta (`plant`) | regar | push | Hoy | default, overdue |
 
 ## Hoy (`home`) · design.html

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: android-screens-from-scratch
+expected_outcome: |
+  Dos pantallas Material 3 de verdad, con roles de color de Material, botón flotante para reservar, atrás del sistema y sin nada de iOS.

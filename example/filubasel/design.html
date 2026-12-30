@@ -1,0 +1,2308 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filubasel · Design</title>
+<link rel="stylesheet" href="kit/pd.css">
+<link rel="stylesheet" href="kit/ios.css">
+<link rel="stylesheet" href="kit/macos.css">
+<link rel="stylesheet" href="kit/tvos.css">
+<link rel="stylesheet" href="kit/android.css">
+<link rel="stylesheet" href="kit/tokens.css">
+<link rel="stylesheet" href="filubasel.css">
+</head>
+<body>
+
+<!-- The whole design is this one page. Each screen is written here first (its flow, how it is presented, what each
+     touch does, its notes for whoever builds it) and drawn after, in a template further down. -->
+<script type="application/json" id="pd-config">
+{
+ "product": "Filubasel",
+ "page": "Diseño",
+ "intro": "La app para iPhone, iPad, Mac y Apple TV. Los nombres y datos son ejemplos.",
+ "platforms": [
+  "ios",
+  "ipados",
+  "macos",
+  "tvos"
+ ],
+ "languages": [
+  "es",
+  "en"
+ ],
+ "devices": {
+  "ios": [
+   "iphone-18-pro",
+   "iphone-17e",
+   "iphone-18-pro-max",
+   "iphone-duo-closed",
+   "iphone-duo-open"
+  ],
+  "ipados": [
+   "ipad-11",
+   "ipad-mini",
+   "ipad-13-landscape"
+  ],
+  "macos": [
+   "mac-medium",
+   "mac-small",
+   "mac-large"
+  ],
+  "tvos": [
+   "tv-1080"
+  ]
+ },
+ "menuBar": [
+  {
+   "role": "app",
+   "title": "menu.app",
+   "items": [
+    [
+     "menu.app.extra",
+     ""
+    ]
+   ]
+  },
+  {
+   "role": "file",
+   "title": "menu.file",
+   "items": [
+    [
+     "menu.file.add",
+     "⌘N"
+    ],
+    "-",
+    [
+     "menu.file.close",
+     "⌘W"
+    ]
+   ]
+  },
+  {
+   "role": "edit",
+   "title": "menu.edit"
+  },
+  {
+   "role": "view",
+   "title": "menu.view"
+  },
+  {
+   "title": "menu.profile",
+   "items": [
+    [
+     "menu.profile.connect",
+     "⇧⌘C"
+    ],
+    [
+     "menu.profile.config",
+     "⌘I"
+    ],
+    "-",
+    [
+     "menu.profile.delete",
+     "⌘⌫"
+    ]
+   ]
+  },
+  {
+   "role": "window",
+   "title": "menu.window"
+  },
+  {
+   "role": "help",
+   "title": "menu.help"
+  }
+ ],
+ "start": "profiles",
+ "screens": [
+  {
+   "id": "profiles",
+   "title": "Perfiles",
+   "flow": "conectar",
+   "presentation": "root",
+   "states": [
+    "several",
+    "one",
+    "empty",
+    "connected",
+    "down",
+    "blocked",
+    "adding",
+    "drop"
+   ],
+   "what": "Los Perfiles guardados y cuál está conectado; la app se abre aquí.",
+   "rules": [
+    "La parte de arriba, de borde a borde, enseña el Perfil conectado o, si no hay ninguno, el último usado; debajo, los demás.",
+    "El estado se ve en los arcos y en el fondo: apagados sobre claro, desconectado; encendidos sobre verde, protegido; rotos sobre ámbar, sin protección; cerrados sobre rojo, sin internet.",
+    "Como mucho un Perfil está conectado; conectar otro desconecta antes el actual.",
+    "El estado se dice siempre con palabras o símbolo, nunca solo con el color.",
+    "«down»: el Perfil falló sin Bajo demanda: se desconecta y sigue habiendo internet sin VPN.",
+    "«blocked»: el Perfil falla con Bajo demanda: no hay internet hasta que vuelva.",
+    "«drop»: solo en Mac, mientras se arrastra un fichero sobre la ventana.",
+    "«adding»: el menú de Añadir, abierto (iPhone y iPad); en el Mac, Añadir abre directamente el selector de ficheros.",
+    "Apple TV: solo hay Perfiles de WireGuard. El foco empieza en el botón de la tarjeta; a la derecha, la lista; a la izquierda, se vuelve a la tarjeta. El botón Atrás sale a la pantalla de inicio."
+   ],
+   "touch": [
+    {
+     "do": "Tocar un Perfil",
+     "then": "abre su detalle",
+     "to": "profile"
+    },
+    {
+     "do": "Tocar Conectar en un Perfil",
+     "then": "lo conecta y desconecta el que estuviera conectado",
+     "to": "profiles",
+     "toState": "connected"
+    },
+    {
+     "do": "Tocar Desconectar",
+     "then": "lo desconecta; si tiene Bajo demanda, queda en pausa",
+     "to": "profiles",
+     "toState": "several"
+    },
+    {
+     "do": "Tocar Añadir (iPhone y iPad)",
+     "then": "abre un menú: Elegir fichero o Escanear QR",
+     "to": "profiles",
+     "toState": "adding"
+    },
+    {
+     "do": "Añadir › Elegir fichero",
+     "then": "abre el selector de ficheros del sistema y después pide el nombre",
+     "to": "import"
+    },
+    {
+     "do": "Añadir › Elegir un fichero que no sirve",
+     "then": "explica qué falla",
+     "to": "import-error",
+     "outcome": "error"
+    },
+    {
+     "do": "Añadir › Escanear QR (iPhone y iPad)",
+     "then": "abre la cámara",
+     "to": "scan-qr"
+    },
+    {
+     "do": "Soltar un fichero en la ventana (Mac)",
+     "then": "pide el nombre",
+     "to": "import"
+    },
+    {
+     "do": "Mantener pulsado o deslizar un Perfil › Eliminar",
+     "then": "pide confirmación",
+     "to": "delete"
+    },
+    {
+     "do": "Pulsar Añadir Perfil (Apple TV)",
+     "then": "enseña el código QR y la dirección para enviar el fichero",
+     "to": "receive",
+     "toState": "waiting"
+    }
+   ],
+   "notes": {
+    "ios": {
+     "structure": "Un NavigationSplitView que en ancho compacto se convierte en una pila: esta lista es su raíz, con título grande.",
+     "tips": [
+      "La tarjeta es un app-card con el tono del estado; VoiceOver la lee entera: estado, Perfil y botón.",
+      "Es una List; cada fila lleva al detalle y el sistema dibuja la flecha y el gesto de volver.",
+      "Añadir es un Menu en .primaryAction con dos opciones; el selector de ficheros es el del sistema (fileImporter).",
+      "Sin Perfiles, ContentUnavailableView centra su símbolo, su título y su botón.",
+      "Eliminar está en swipeActions, en el menú contextual y en el detalle: nunca solo en un gesto.",
+      "El botón redondo de cada fila usa el símbolo power y se anuncia como «Conectar» y el nombre del Perfil."
+     ]
+    },
+    "ipados": {
+     "structure": "Un NavigationSplitView de dos columnas: Perfiles en la barra lateral y el elegido en el detalle.",
+     "tips": [
+      "El material de la barra lateral es del sistema: no lleva color de fondo.",
+      "En una ventana estrecha se convierte en una pila por sí solo: decide el ancho, no el dispositivo.",
+      "En vertical se abre con la barra lateral oculta y en horizontal con ella; su botón la oculta y la muestra, y su borde se arrastra. Todo eso lo hace el sistema.",
+      "Añadir es el mismo Menu que en iPhone y va en la barra del detalle, para que siga a mano con la barra lateral oculta."
+     ]
+    },
+    "macos": {
+     "structure": "Una sola ventana (Window) con un NavigationSplitView: Perfiles en la barra lateral y el elegido en el detalle.",
+     "tips": [
+      "La ventana entera acepta ficheros (dropDestination) y muestra el destino solo mientras se arrastra encima.",
+      "Todo lo de la barra de herramientas está también en la barra de menús.",
+      "Cerrar la ventana no corta la VPN: el túnel lo mantiene el sistema."
+     ]
+    },
+    "tvos": {
+     "structure": "Un NavigationStack con dos zonas: la tarjeta del Perfil y la lista. Sin barra de pestañas: hay una sola zona principal.",
+     "tips": [
+      "defaultFocus en el botón de la tarjeta: con una pulsación se conecta.",
+      "Cada mitad es un focusSection(): un gesto a la derecha llega a la lista aunque no esté en línea.",
+      "Cada fila es un NavigationLink con el estado del Perfil; el sistema la agranda al recibir el foco.",
+      "Añadir Perfil es la última fila de la lista. No hay menú: solo existe un camino.",
+      "Sin Perfiles, ContentUnavailableView, con el foco en su botón."
+     ]
+    }
+   },
+   "statesOn": {
+    "adding": [
+     "ios",
+     "ipados"
+    ],
+    "drop": [
+     "macos"
+    ],
+    "blocked": [
+     "ios",
+     "ipados",
+     "macos"
+    ]
+   }
+  },
+  {
+   "id": "profile",
+   "title": "Perfil",
+   "flow": "conectar",
+   "presentation": "push",
+   "states": [
+    "disconnected",
+    "connecting",
+    "connected",
+    "disconnecting",
+    "down",
+    "blocked",
+    "paused",
+    "failed"
+   ],
+   "what": "Un Perfil: su estado, conectar o desconectar, Bajo demanda, ver la configuración y eliminarlo.",
+   "rules": [
+    "Los interruptores de Bajo demanda empiezan apagados: wifi y datos móviles en iPhone y iPad; wifi y Ethernet en Mac. Apple TV no lo tiene.",
+    "«paused»: la persona desconectó a mano; Bajo demanda sigue en pausa hasta que vuelva a conectar.",
+    "«failed»: no se pudo conectar; se dice la causa y qué probar.",
+    "El nombre no se puede cambiar.",
+    "Con un interruptor encendido solo para una red, el Perfil se desconecta en la otra.",
+    "Apple TV: el foco empieza en el botón de la tarjeta; debajo, Eliminar Perfil. El botón Atrás vuelve a Perfiles. No se ve ni se edita la configuración: se elimina el Perfil y se envía otro fichero.",
+    "Apple TV: solo se conecta o se desconecta. Si la VPN falla, se dice «Sin protección» y sigue habiendo internet; nunca corta la red."
+   ],
+   "touch": [
+    {
+     "do": "Tocar Conectar",
+     "then": "conecta el Perfil; la primera vez el sistema pide permiso para añadir la VPN",
+     "to": "profile",
+     "toState": "connected"
+    },
+    {
+     "do": "Tocar Desconectar",
+     "then": "desconecta el Perfil",
+     "to": "profile",
+     "toState": "disconnected"
+    },
+    {
+     "do": "Encender una red en Bajo demanda",
+     "then": "el Perfil se conecta solo en esa red",
+     "to": "profile"
+    },
+    {
+     "do": "Tocar Configuración",
+     "then": "pide Face ID, Touch ID, código o contraseña y la muestra",
+     "to": "configuration"
+    },
+    {
+     "do": "Tocar Eliminar Perfil",
+     "then": "pide confirmación",
+     "to": "delete"
+    },
+    {
+     "do": "Volver",
+     "then": "vuelve a la lista",
+     "to": "back"
+    }
+   ],
+   "notes": {
+    "ios": {
+     "structure": "El detalle del NavigationSplitView, que en ancho compacto entra en la pila con el botón de volver.",
+     "tips": [
+      "El botón de volver y el gesto desde el borde son del sistema.",
+      "El botón de la tarjeta es la única acción principal: app-primary, con los colores de la tarjeta.",
+      "Bajo demanda son dos fichas en un Grid: cada una es un Toggle con su ToggleStyle, y se toca entera. El botón redondo solo lo indica.",
+      "El tiempo conectado usa cifras de ancho fijo (monospacedDigit) para que no baile.",
+      "Símbolos que el kit no dibuja: power en los botones redondos; cellularbars en Datos móviles."
+     ]
+    },
+    "ipados": {
+     "structure": "La columna de detalle del NavigationSplitView.",
+     "tips": [
+      "El mismo NavigationSplitView que el resto de tamaños: la lista es la barra lateral y el Perfil elegido ocupa el detalle.",
+      "El contenido tiene un ancho máximo de lectura y no se estira.",
+      "El botón de la tarjeta es la única acción principal: app-primary, con los colores de la tarjeta.",
+      "Datos móviles solo aparece en un iPad con datos móviles. Su símbolo es cellularbars."
+     ]
+    },
+    "macos": {
+     "structure": "La columna de detalle del NavigationSplitView.",
+     "tips": [
+      "El mismo NavigationSplitView que el resto de tamaños: la lista es la barra lateral y el Perfil elegido ocupa el detalle.",
+      "Bajo demanda son las mismas fichas que en iPhone: un Toggle con su ToggleStyle, que se pulsa entero.",
+      "Conectar está también en el menú Perfil con su atajo.",
+      "Ethernet usa el símbolo cable.connector: el globo es solo para internet en el dibujo de la ruta."
+     ]
+    },
+    "tvos": {
+     "structure": "Una pantalla que entra en el NavigationStack: el estado a pantalla completa, con su botón, y Eliminar Perfil debajo.",
+     "tips": [
+      "El foco se queda en el botón de la tarjeta al cambiar de estado. Mientras desconecta no se marca disabled, que lo movería: ignora la pulsación.",
+      "No hay Bajo demanda: la VPN se conecta o se desconecta, y si falla sigue habiendo internet.",
+      "Eliminar Perfil lleva el papel .destructive y abre una alerta.",
+      "No hay fila de configuración en Apple TV."
+     ]
+    }
+   },
+   "statesOn": {
+    "blocked": [
+     "ios",
+     "ipados",
+     "macos"
+    ],
+    "paused": [
+     "ios",
+     "ipados",
+     "macos"
+    ]
+   }
+  },
+  {
+   "id": "receive",
+   "title": "Enviar el fichero",
+   "flow": "importar",
+   "presentation": "full-screen",
+   "platforms": [
+    "tvos"
+   ],
+   "states": [
+    "waiting",
+    "receiving",
+    "failed",
+    "offline"
+   ],
+   "what": "Mandar el fichero al Apple TV desde otro dispositivo de la misma red.",
+   "rules": [
+    "La página para subir el fichero solo existe mientras esta pantalla está abierta; cerrarla la apaga.",
+    "El QR lleva la dirección y una clave de un solo uso. Quien escribe la dirección a mano escribe también el código.",
+    "El fichero llega cifrado con esa clave y no pasa por internet. La página lleva su propio cifrado: en una dirección http el navegador no da el suyo (Web Crypto).",
+    "La página la sirve la propia app desde el Apple TV; su diseño está en web/enviar.html.",
+    "«failed»: el envío se ha cortado; al intentarlo de nuevo salen un QR y un código nuevos.",
+    "«offline»: el Apple TV no está en ninguna red.",
+    "El foco está siempre en el único botón. El botón Atrás hace lo mismo que Cancelar: cierra y vuelve a Perfiles."
+   ],
+   "touch": [
+    {
+     "do": "Subir el fichero desde el otro dispositivo",
+     "then": "lo recibe",
+     "to": "receive",
+     "toState": "receiving"
+    },
+    {
+     "do": "Termina de recibir un fichero que sirve",
+     "then": "pide el nombre",
+     "to": "import"
+    },
+    {
+     "do": "Termina de recibir un fichero que no sirve",
+     "then": "explica qué falla",
+     "to": "import-error",
+     "outcome": "error"
+    },
+    {
+     "do": "Se corta el envío",
+     "then": "lo dice y ofrece intentarlo de nuevo",
+     "to": "receive",
+     "toState": "failed",
+     "outcome": "error"
+    },
+    {
+     "do": "Pulsar Cancelar o el botón Atrás",
+     "then": "apaga la página y vuelve a Perfiles",
+     "to": "dismiss"
+    }
+   ],
+   "notes": {
+    "tvos": {
+     "structure": "Un fullScreenCover sobre Perfiles.",
+     "tips": [
+      "El QR va sobre blanco, también en oscuro, y mide 560 puntos: se lee desde el sofá.",
+      "La dirección y el código usan cifras de ancho fijo (monospacedDigit) y no llevan letras que se confundan.",
+      "VoiceOver lee la dirección y el código, carácter a carácter (speechSpellsOutCharacters).",
+      "La pantalla no se apaga mientras espera (isIdleTimerDisabled).",
+      "La página web que se abre en el otro dispositivo es de la app, pero no es nativa: no está dibujada aquí."
+     ]
+    }
+   }
+  },
+  {
+   "id": "import",
+   "title": "Añadir Perfil",
+   "flow": "importar",
+   "presentation": "sheet",
+   "states": [
+    "suggested",
+    "qr",
+    "duplicate",
+    "saving"
+   ],
+   "what": "Elegir el nombre del Perfil; al guardarlo, se conecta solo.",
+   "rules": [
+    "El nombre propuesto es el del fichero, sin la extensión; con QR el campo empieza vacío.",
+    "No se puede guardar sin nombre ni con uno repetido; el motivo aparece bajo el campo.",
+    "Se avisa de que el nombre no se podrá cambiar.",
+    "Al guardar, el Perfil se conecta solo; la primera vez, el sistema pide permiso para añadir la VPN.",
+    "Apple TV: con el nombre propuesto, el foco empieza en Guardar y conectar, y basta una pulsación; si está repetido, en el campo. El botón Atrás cancela y no guarda nada."
+   ],
+   "touch": [
+    {
+     "do": "Escribir el nombre",
+     "then": "comprueba al momento que no esté vacío ni repetido",
+     "to": "import",
+     "toState": "duplicate",
+     "outcome": "validation"
+    },
+    {
+     "do": "Tocar Guardar y conectar",
+     "then": "guarda el Perfil, vuelve a la lista y lo conecta",
+     "to": "profiles",
+     "toState": "connected"
+    },
+    {
+     "do": "Tocar Cancelar",
+     "then": "cierra sin guardar nada",
+     "to": "dismiss"
+    },
+    {
+     "do": "Pulsar el campo (Apple TV)",
+     "then": "abre el teclado del sistema, a pantalla completa; dictar o escribir desde el iPhone también vale",
+     "to": "import"
+    }
+   ],
+   "notes": {
+    "ios": {
+     "structure": "Una hoja (sheet) con un Form dentro de un NavigationStack.",
+     "tips": [
+      "Cancelar es la ✕ del principio de la barra; Guardar y conectar va abajo, al alcance del pulgar (safeAreaInset), y sube con el teclado.",
+      "El error va en el footer de la sección, no en una alerta.",
+      "El campo recibe el foco al abrir la hoja y el nombre propuesto aparece seleccionado."
+     ]
+    },
+    "ipados": {
+     "structure": "Una hoja con el tamaño de formulario (presentationSizing(.form)).",
+     "tips": [
+      "El mismo Form que en iPhone.",
+      "En una ventana estrecha se presenta como en iPhone.",
+      "Los errores van en el footer de la sección."
+     ]
+    },
+    "macos": {
+     "structure": "Una hoja sobre la ventana, con sus botones dentro.",
+     "tips": [
+      "Return activa Guardar y Esc activa Cancelar.",
+      "El Form usa el estilo .grouped.",
+      "Los errores van debajo del campo."
+     ]
+    },
+    "tvos": {
+     "structure": "El siguiente paso del mismo fullScreenCover: un TextField y dos botones.",
+     "tips": [
+      "El nombre propuesto evita escribir: el teclado solo sale si se pulsa el campo.",
+      "El teclado lo dibuja el sistema; la app no hace uno.",
+      "El error va debajo del campo, y el foco pasa a él al volver del teclado."
+     ]
+    }
+   },
+   "statesOn": {
+    "qr": [
+     "ios",
+     "ipados"
+    ]
+   }
+  },
+  {
+   "id": "import-error",
+   "title": "Fichero no válido",
+   "flow": "importar",
+   "presentation": "alert",
+   "states": [
+    "unknown",
+    "incomplete",
+    "needs-login",
+    "openvpn"
+   ],
+   "what": "El fichero no se puede usar: dice qué falla y qué probar.",
+   "rules": [
+    "«unknown»: no es de WireGuard ni de OpenVPN.",
+    "«incomplete»: es uno de los dos, pero le faltan datos o están mal; se nombra el dato, nunca su valor.",
+    "«needs-login»: el OpenVPN pide usuario y contraseña, que la app no admite por ahora.",
+    "No se guarda nada.",
+    "«openvpn»: solo en Apple TV, que no admite OpenVPN.",
+    "Apple TV: el foco empieza en Enviar otro. El botón Atrás equivale a Cancelar."
+   ],
+   "touch": [
+    {
+     "do": "Tocar Elegir otro",
+     "then": "vuelve a abrir el selector de ficheros",
+     "to": "dismiss"
+    },
+    {
+     "do": "Tocar Cancelar",
+     "then": "cierra el aviso",
+     "to": "dismiss"
+    },
+    {
+     "do": "Pulsar Enviar otro (Apple TV)",
+     "then": "vuelve al código QR, con una clave nueva",
+     "to": "receive",
+     "toState": "waiting"
+    }
+   ],
+   "notes": {
+    "ios": {
+     "structure": "Una alerta (alert) del sistema.",
+     "tips": [
+      "Dos botones, con verbos; Cancelar lleva el papel .cancel.",
+      "El título dice qué ha pasado, sin códigos.",
+      "El sistema la coloca y la dibuja, con sus botones grises: ninguno lleva el color de la app ni .defaultAction."
+     ]
+    },
+    "ipados": {
+     "structure": "Una alerta (alert) del sistema.",
+     "tips": [
+      "Dos botones, con verbos; Cancelar lleva el papel .cancel.",
+      "El título dice qué ha pasado, sin códigos.",
+      "El sistema la coloca y la dibuja, con sus botones grises: ninguno lleva el color de la app ni .defaultAction."
+     ]
+    },
+    "macos": {
+     "structure": "Una alerta (alert) del sistema.",
+     "tips": [
+      "Dos botones, con verbos; Cancelar lleva el papel .cancel.",
+      "El título dice qué ha pasado, sin códigos.",
+      "El sistema pone el icono de la app, la coloca y la dibuja; Return activa Elegir otro."
+     ]
+    },
+    "tvos": {
+     "structure": "Una alerta (alert) del sistema.",
+     "tips": [
+      "Dos botones con verbos; Cancelar lleva el papel .cancel.",
+      "El título dice qué ha pasado, sin códigos.",
+      "La página del otro dispositivo dice lo mismo: la persona puede estar mirando ahí."
+     ]
+    }
+   },
+   "statesOn": {
+    "needs-login": [
+     "ios",
+     "ipados",
+     "macos"
+    ],
+    "openvpn": [
+     "tvos"
+    ]
+   }
+  },
+  {
+   "id": "scan-qr",
+   "title": "Escanear QR",
+   "flow": "importar",
+   "presentation": "full-screen",
+   "states": [
+    "scanning",
+    "wrong",
+    "no-camera"
+   ],
+   "what": "Leer un QR de WireGuard con la cámara (iPhone y iPad).",
+   "rules": [
+    "Solo acepta QR de WireGuard; con otro, lo dice y sigue escaneando.",
+    "La cámara se pide al entrar aquí, nunca al abrir la app.",
+    "«no-camera»: sin permiso, ofrece abrir Ajustes o elegir un fichero."
+   ],
+   "touch": [
+    {
+     "do": "Enfocar un QR de WireGuard",
+     "then": "lo lee y pide el nombre",
+     "to": "import",
+     "toState": "qr"
+    },
+    {
+     "do": "Enfocar otro QR",
+     "then": "avisa y sigue buscando",
+     "to": "scan-qr",
+     "toState": "wrong",
+     "outcome": "error"
+    },
+    {
+     "do": "Tocar Abrir Ajustes (sin permiso)",
+     "then": "abre los ajustes de la app",
+     "to": "system"
+    },
+    {
+     "do": "Tocar Cerrar",
+     "then": "vuelve a la lista",
+     "to": "dismiss"
+    }
+   ],
+   "notes": {
+    "ios": {
+     "structure": "Una pantalla completa (fullScreenCover) con DataScannerViewController.",
+     "tips": [
+      "El visor, el permiso y el resaltado del QR son del sistema.",
+      "El texto de uso de la cámara va en NSCameraUsageDescription.",
+      "Sin permiso se usa ContentUnavailableView."
+     ]
+    },
+    "ipados": {
+     "structure": "Una pantalla completa (fullScreenCover) con DataScannerViewController.",
+     "tips": [
+      "El visor, el permiso y el resaltado del QR son del sistema.",
+      "El texto de uso de la cámara va en NSCameraUsageDescription.",
+      "Sin permiso se usa ContentUnavailableView."
+     ]
+    }
+   },
+   "platforms": [
+    "ios",
+    "ipados"
+   ]
+  },
+  {
+   "id": "configuration",
+   "title": "Configuración",
+   "flow": "configuración",
+   "presentation": "sheet",
+   "states": [
+    "locked",
+    "reading",
+    "editing",
+    "invalid",
+    "discard"
+   ],
+   "what": "Ver y editar el texto del fichero, después de autenticarse.",
+   "rules": [
+    "Sin autenticarse no aparece ningún dato.",
+    "Al salir de la app se vuelve a bloquear.",
+    "«invalid»: no deja guardar y dice qué línea falla.",
+    "Si el Perfil está conectado, guardar lo vuelve a conectar con los cambios.",
+    "«discard»: al cancelar con cambios se pregunta antes de perderlos; sin cambios se cierra sin preguntar."
+   ],
+   "touch": [
+    {
+     "do": "Autenticarse",
+     "then": "muestra la configuración",
+     "to": "configuration",
+     "toState": "reading"
+    },
+    {
+     "do": "Tocar Editar",
+     "then": "permite cambiar el texto",
+     "to": "configuration",
+     "toState": "editing"
+    },
+    {
+     "do": "Tocar Guardar",
+     "then": "comprueba el texto y lo guarda",
+     "to": "dismiss"
+    },
+    {
+     "do": "Tocar Guardar con un error",
+     "then": "señala la línea que falla",
+     "to": "configuration",
+     "toState": "invalid",
+     "outcome": "validation"
+    },
+    {
+     "do": "Tocar Cerrar",
+     "then": "cierra",
+     "to": "dismiss"
+    },
+    {
+     "do": "Tocar Cancelar con cambios",
+     "then": "pregunta antes de perderlos; sin cambios, cierra",
+     "to": "configuration",
+     "toState": "discard"
+    },
+    {
+     "do": "Tocar Descartar",
+     "then": "cierra sin guardar",
+     "to": "dismiss"
+    }
+   ],
+   "notes": {
+    "ios": {
+     "structure": "Una hoja a altura completa con un TextEditor.",
+     "tips": [
+      "Face ID, Touch ID y el código los pide el sistema (LocalAuthentication).",
+      "El texto usa una letra de ancho fijo, que es lo normal en un fichero; se apagan la corrección y las mayúsculas automáticas.",
+      "interactiveDismissDisabled evita perder cambios al deslizar; descartarlos se pregunta con una alerta (alert).",
+      "El contenido lleva privacySensitive para no salir en el selector de apps."
+     ]
+    },
+    "ipados": {
+     "structure": "Una hoja con el tamaño de página.",
+     "tips": [
+      "El mismo contenido que en iPhone.",
+      "La autenticación es la del sistema.",
+      "interactiveDismissDisabled evita perder cambios; descartarlos se pregunta con una alerta (alert)."
+     ]
+    },
+    "macos": {
+     "structure": "Una hoja redimensionable sobre la ventana.",
+     "tips": [
+      "Touch ID o la contraseña los pide el sistema.",
+      "Esc cancela, y si hay cambios pregunta con una alerta; ⌘S guarda.",
+      "El texto se busca con ⌘F, como en cualquier editor."
+     ]
+    }
+   },
+   "platforms": [
+    "ios",
+    "ipados",
+    "macos"
+   ]
+  },
+  {
+   "id": "delete",
+   "title": "Eliminar Perfil",
+   "flow": "eliminar",
+   "presentation": "alert",
+   "states": [
+    "ask"
+   ],
+   "what": "Confirmar que se borra el Perfil con sus secretos.",
+   "rules": [
+    "No se puede deshacer: los secretos se borran del dispositivo.",
+    "Si está conectado, primero se desconecta.",
+    "Apple TV: el foco empieza en Cancelar, para que dos pulsaciones seguidas no borren nada. El botón Atrás cancela."
+   ],
+   "touch": [
+    {
+     "do": "Tocar Eliminar",
+     "then": "borra el Perfil y sus secretos y vuelve a la lista",
+     "to": "dismiss"
+    },
+    {
+     "do": "Tocar Cancelar",
+     "then": "no cambia nada",
+     "to": "dismiss"
+    }
+   ],
+   "notes": {
+    "ios": {
+     "structure": "Una alerta (alert) del sistema.",
+     "tips": [
+      "Es una alerta y no un confirmationDialog: hay una sola acción y no se puede deshacer.",
+      "Eliminar lleva el papel .destructive y Cancelar, .cancel; ninguno es la acción por defecto.",
+      "El título nombra el Perfil. El sistema la coloca, oscurece el fondo y la dibuja."
+     ]
+    },
+    "ipados": {
+     "structure": "Una alerta (alert) del sistema.",
+     "tips": [
+      "Es una alerta y no un confirmationDialog: hay una sola acción y no se puede deshacer.",
+      "Eliminar lleva el papel .destructive y Cancelar, .cancel; ninguno es la acción por defecto.",
+      "El título nombra el Perfil. El sistema la coloca, oscurece el fondo y la dibuja."
+     ]
+    },
+    "macos": {
+     "structure": "Una alerta sobre la ventana.",
+     "tips": [
+      "Eliminar lleva el papel .destructive y nunca es el botón por defecto.",
+      "Esc cancela.",
+      "El título nombra el Perfil."
+     ]
+    },
+    "tvos": {
+     "structure": "Una alerta (alert) del sistema.",
+     "tips": [
+      "Eliminar lleva el papel .destructive; Cancelar, .cancel.",
+      "Comprobar en la app dónde pone el foco el sistema: el diseño lo pide en Cancelar.",
+      "El título nombra el Perfil."
+     ]
+    }
+   }
+  },
+  {
+   "id": "notification",
+   "title": "Aviso de VPN caída",
+   "flow": "avisos",
+   "presentation": "window",
+   "states": [
+    "down",
+    "blocked",
+    "badge"
+   ],
+   "what": "Cómo se entera la persona de que el Perfil falla cuando la app no está delante.",
+   "rules": [
+    "El permiso se pide después de la primera conexión, cuando se entiende para qué sirve.",
+    "Dice siempre si hay internet: «sin VPN» o «sin internet hasta que vuelva».",
+    "Un solo aviso por caída.",
+    "Sin permiso, el estado se ve al abrir la app y en el widget.",
+    "«badge»: Apple TV no enseña notificaciones con texto. Sale un número en el icono y, al abrir la app, la tarjeta naranja o roja dice qué pasa."
+   ],
+   "touch": [
+    {
+     "do": "Tocar la notificación",
+     "then": "abre la app en el Perfil",
+     "to": "profile"
+    },
+    {
+     "do": "Pulsar el icono (Apple TV)",
+     "then": "abre Perfiles con la tarjeta en su estado y quita el número",
+     "to": "profiles",
+     "toState": "down"
+    }
+   ],
+   "notes": {
+    "ios": {
+     "structure": "Una notificación local del sistema (UserNotifications).",
+     "tips": [
+      "El sistema la dibuja con sus colores y el icono de la app: el diseño solo decide el título y el texto.",
+      "No lleva el nombre de la app en el texto.",
+      "Se envía desde la extensión del túnel, aunque la app esté cerrada."
+     ]
+    },
+    "ipados": {
+     "structure": "Una notificación local del sistema (UserNotifications).",
+     "tips": [
+      "El sistema la dibuja con sus colores y el icono de la app: el diseño solo decide el título y el texto.",
+      "No lleva el nombre de la app en el texto.",
+      "Se envía desde la extensión del túnel, aunque la app esté cerrada."
+     ]
+    },
+    "macos": {
+     "structure": "Una notificación local del sistema (UserNotifications).",
+     "tips": [
+      "El sistema la dibuja con sus colores y el icono de la app: el diseño solo decide el título y el texto.",
+      "No lleva el nombre de la app en el texto.",
+      "Se envía desde la extensión del túnel, aunque la app esté cerrada."
+     ]
+    },
+    "tvos": {
+     "structure": "El número (badge) del icono, con UNUserNotificationCenter.",
+     "tips": [
+      "En tvOS, title y body no existen en UNMutableNotificationContent: solo se puede poner el número (visto en las cabeceras del SDK).",
+      "El permiso se pide igual, con la opción .badge, después de la primera conexión.",
+      "Con la app abierta no hace falta: la tarjeta cambia sola y el foco no se mueve."
+     ]
+    }
+   },
+   "statesOn": {
+    "down": [
+     "ios",
+     "ipados",
+     "macos"
+    ],
+    "blocked": [
+     "ios",
+     "ipados",
+     "macos"
+    ],
+    "badge": [
+     "tvos"
+    ]
+   }
+  },
+  {
+   "id": "widget",
+   "title": "Widget pequeño",
+   "flow": "accesos rápidos",
+   "presentation": "window",
+   "states": [
+    "disconnected",
+    "connecting",
+    "connected",
+    "down",
+    "blocked",
+    "no-profile"
+   ],
+   "what": "Ver el estado de un Perfil y conectarlo desde la pantalla de inicio (iPhone y iPad).",
+   "rules": [
+    "El tamaño pequeño, para un solo Perfil.",
+    "El Perfil se elige al editar el widget; sin elegir, usa el último conectado.",
+    "Conectar y desconectar no abre la app."
+   ],
+   "touch": [
+    {
+     "do": "Tocar Conectar o Desconectar",
+     "then": "cambia el estado sin abrir la app",
+     "to": "widget",
+     "toState": "connected"
+    },
+    {
+     "do": "Tocar el resto del widget",
+     "then": "abre la app en ese Perfil",
+     "to": "profile"
+    },
+    {
+     "do": "Tocar el widget sin Perfiles",
+     "then": "abre la app para añadir uno",
+     "to": "profiles"
+    }
+   ],
+   "notes": {
+    "ios": {
+     "structure": "Un widget de WidgetKit, familia .systemSmall.",
+     "tips": [
+      "El botón es un Button(intent:) con un App Intent: se ejecuta sin abrir la app.",
+      "AppIntentConfiguration deja elegir el Perfil al editar el widget.",
+      "El fondo va en containerBackground para que el sistema lo quite cuando haga falta.",
+      "El tiempo conectado lo cuenta el propio texto del sistema, sin recargar el widget.",
+      "El tamaño de un widget es fijo: el texto deja de crecer en .large y usa minimumScaleFactor; la app sí crece hasta AX5."
+     ]
+    },
+    "ipados": {
+     "structure": "Un widget de WidgetKit, familia .systemSmall.",
+     "tips": [
+      "El botón es un Button(intent:) con un App Intent: se ejecuta sin abrir la app.",
+      "AppIntentConfiguration deja elegir el Perfil al editar el widget.",
+      "El fondo va en containerBackground para que el sistema lo quite cuando haga falta.",
+      "El tiempo conectado lo cuenta el propio texto del sistema, sin recargar el widget.",
+      "El tamaño de un widget es fijo: el texto deja de crecer en .large y usa minimumScaleFactor; la app sí crece hasta AX5."
+     ]
+    }
+   },
+   "platforms": [
+    "ios",
+    "ipados"
+   ]
+  },
+  {
+   "id": "widget-list",
+   "title": "Widget mediano",
+   "flow": "accesos rápidos",
+   "presentation": "window",
+   "states": [
+    "disconnected",
+    "connecting",
+    "connected",
+    "down",
+    "blocked",
+    "no-profile"
+   ],
+   "what": "La lista de Perfiles con su botón de conectar o desconectar (iPhone y iPad).",
+   "rules": [
+    "El tamaño mediano, horizontal.",
+    "Muestra tres Perfiles: primero el conectado y después los últimos usados. Si hay más, lo dice y abre la app.",
+    "Conectar uno desconecta el que estuviera activo, sin preguntar."
+   ],
+   "touch": [
+    {
+     "do": "Tocar Conectar o Desconectar en un Perfil",
+     "then": "cambia el estado sin abrir la app",
+     "to": "widget-list",
+     "toState": "connected"
+    },
+    {
+     "do": "Tocar el nombre de un Perfil",
+     "then": "abre la app en ese Perfil",
+     "to": "profile"
+    },
+    {
+     "do": "Tocar «y 2 más»",
+     "then": "abre la app en la lista",
+     "to": "profiles"
+    }
+   ],
+   "notes": {
+    "ios": {
+     "structure": "Un widget de WidgetKit, familia .systemMedium.",
+     "tips": [
+      "Es la familia .systemMedium del mismo widget de WidgetKit.",
+      "Cada botón es un Button(intent:) con un App Intent: se ejecuta sin abrir la app.",
+      "Cada nombre es un Link a su Perfil.",
+      "El fondo va en containerBackground.",
+      "El tamaño de un widget es fijo: el texto deja de crecer en .large y usa minimumScaleFactor; la app sí crece hasta AX5."
+     ]
+    },
+    "ipados": {
+     "structure": "Un widget de WidgetKit, familia .systemMedium.",
+     "tips": [
+      "Es la familia .systemMedium del mismo widget de WidgetKit.",
+      "Cada botón es un Button(intent:) con un App Intent: se ejecuta sin abrir la app.",
+      "Cada nombre es un Link a su Perfil.",
+      "El fondo va en containerBackground.",
+      "El tamaño de un widget es fijo: el texto deja de crecer en .large y usa minimumScaleFactor; la app sí crece hasta AX5."
+     ]
+    }
+   },
+   "platforms": [
+    "ios",
+    "ipados"
+   ]
+  },
+  {
+   "id": "menu-bar",
+   "title": "Icono de la barra de menús",
+   "flow": "accesos rápidos",
+   "presentation": "window",
+   "states": [
+    "disconnected",
+    "connected",
+    "down",
+    "blocked"
+   ],
+   "what": "Ver el estado y conectar sin abrir la ventana (Mac).",
+   "rules": [
+    "El icono son los arcos en un solo color (SF Symbol propio, hecho con la plantilla de Apple): apagados, llenos, rotos o con un aspa.",
+    "Se puede quitar desde el menú Filubasel.",
+    "La app no depende de él: el sistema puede ocultarlo."
+   ],
+   "touch": [
+    {
+     "do": "Elegir un Perfil",
+     "then": "lo conecta; si ya lo está, lo desconecta",
+     "to": "menu-bar",
+     "toState": "connected"
+    },
+    {
+     "do": "Abrir Filubasel",
+     "then": "trae la ventana delante",
+     "to": "profiles"
+    },
+    {
+     "do": "Salir",
+     "then": "cierra la app; la VPN sigue como estaba",
+     "to": "system"
+    }
+   ],
+   "notes": {
+    "macos": {
+     "structure": "Un MenuBarExtra con el estilo de menú.",
+     "tips": [
+      "El menú lo dibuja el sistema: cada Perfil es un Toggle, que aparece con su marca.",
+      "El icono es un símbolo de plantilla: el sistema elige su color.",
+      "isInserted permite a la persona quitarlo."
+     ]
+    }
+   },
+   "platforms": [
+    "macos"
+   ]
+  }
+ ],
+ "limits": [
+  "La cámara, el teclado, la pantalla de inicio, los menús, las alertas, los diálogos y las notificaciones son del sistema: aquí solo se ilustran.",
+  "iPhone Duo abierto: medidas sin confirmar."
+ ]
+}
+</script>
+
+<!-- Every visible string, in every language of the product. -->
+<script type="application/json" id="pd-strings">
+{
+ "es": {
+  "menu.app": "Filubasel",
+  "menu.app.extra": "Mostrar en la barra de menús",
+  "menu.file": "Archivo",
+  "menu.file.add": "Añadir Perfil…",
+  "menu.file.close": "Cerrar",
+  "menu.edit": "Edición",
+  "menu.view": "Visualización",
+  "menu.profile": "Perfil",
+  "menu.profile.connect": "Conectar",
+  "menu.profile.config": "Configuración…",
+  "menu.profile.delete": "Eliminar…",
+  "menu.window": "Ventana",
+  "menu.help": "Ayuda",
+  "profiles.title": "Perfiles",
+  "add": "Añadir Perfil",
+  "add.file": "Elegir fichero",
+  "add.qr": "Escanear QR",
+  "p.casa": "Casa",
+  "p.ofi": "Oficina",
+  "p.viaje": "Viaje",
+  "proto.wg": "WireGuard",
+  "proto.ov": "OpenVPN",
+  "st.off": "Desconectado",
+  "st.connecting": "Conectando…",
+  "st.on": "Protegido",
+  "st.stopping": "Desconectando…",
+  "st.down": "Sin protección",
+  "st.blocked": "Sin internet",
+  "st.failed": "No se ha podido conectar",
+  "ln.off": "Casa · WireGuard",
+  "ln.connecting": "Buscando el servidor de Casa",
+  "ln.on": "Casa · 2 h 14 min",
+  "ln.stopping": "Casa · WireGuard",
+  "ln.down": "Casa no responde. Sigues con internet.",
+  "ln.blocked": "Casa no responde. Lo sigue intentando.",
+  "ln.paused": "Bajo demanda está en pausa hasta que vuelvas a conectar.",
+  "ln.failed": "El servidor no responde. Comprueba que está encendido.",
+  "a.connect": "Conectar",
+  "a.disconnect": "Desconectar",
+  "a.cancel": "Cancelar",
+  "a.again": "Reconectar",
+  "a.retry": "Intentar de nuevo",
+  "a.close": "Cerrar",
+  "a.back": "Volver",
+  "a.info": "Detalles de Casa",
+  "c.ofi": "Conectar Oficina",
+  "c.viaje": "Conectar Viaje",
+  "c.casa": "Conectar Casa",
+  "d.casa": "Desconectar Casa",
+  "p.others": "Otros Perfiles",
+  "od.title": "Bajo demanda",
+  "od.wifi": "Wifi",
+  "od.cell": "Datos móviles",
+  "od.eth": "Ethernet",
+  "od.on": "Activado",
+  "od.off": "Desactivado",
+  "od.foot": "Si la VPN falla en una red activada, te quedas sin internet hasta que vuelva.",
+  "cfg.open": "Ver configuración",
+  "del.open": "Eliminar Perfil",
+  "empty.t": "Añade tu primer Perfil",
+  "empty.ios": "Elige el fichero de tu VPN o escanea su código QR.",
+  "empty.mac": "Elige el fichero de tu VPN o arrástralo a esta ventana.",
+  "drop.t": "Suelta el fichero aquí",
+  "drop.p": "WireGuard (.conf) u OpenVPN (.ovpn)",
+  "im.file": "trabajo.conf",
+  "im.qr": "Código QR",
+  "im.name": "Nombre",
+  "im.v": "trabajo",
+  "im.vdup": "Casa",
+  "im.empty": "Por ejemplo, Casa",
+  "im.foot": "Elígelo bien: no se puede cambiar después.",
+  "im.dup": "Ya tienes un Perfil llamado Casa. Elige otro nombre.",
+  "im.save": "Guardar y conectar",
+  "im.saving": "Guardando…",
+  "er.u.t": "Este fichero no sirve",
+  "er.u.p": "«notas.txt» no es de WireGuard ni de OpenVPN. Elige un fichero .conf u .ovpn.",
+  "er.i.t": "Faltan datos en el fichero",
+  "er.i.p": "En «trabajo.conf» falta la clave del servidor (PublicKey). Vuelve a descargarlo de tu servidor.",
+  "er.l.t": "Este OpenVPN pide contraseña",
+  "er.l.p": "Filubasel aún no admite ficheros con usuario y contraseña. Prueba con otro que no los pida.",
+  "er.other": "Elegir otro",
+  "qr.help": "Apunta al código QR de tu VPN",
+  "qr.wrong": "Ese QR no es de WireGuard. Prueba con otro.",
+  "qr.no.t": "Sin acceso a la cámara",
+  "qr.no.p": "Permite la cámara en Ajustes para escanear el código, o elige el fichero.",
+  "qr.settings": "Abrir Ajustes",
+  "cf.title": "Configuración",
+  "cf.locked.t": "Configuración bloqueada",
+  "cf.locked.p": "Contiene las claves de tu VPN.",
+  "cf.unlock": "Desbloquear",
+  "cf.edit": "Editar",
+  "cf.save": "Guardar",
+  "cf.bad": "Línea 9: falta el puerto en Endpoint.",
+  "cf.text": "Texto de la configuración",
+  "cf.a": "[Interface]\nPrivateKey = EJEMPLO\nAddress = 10.0.0.2/32\nDNS = 10.0.0.1\n\n[Peer]\nPublicKey = EJEMPLO\nAllowedIPs = 0.0.0.0/0, ::/0\n",
+  "cf.l": "Endpoint = casa.example.com:51820",
+  "cf.lbad": "Endpoint = casa.example.com",
+  "del.t": "¿Eliminar «Casa»?",
+  "del.p": "El Perfil y sus claves se borran de este dispositivo. No se puede deshacer.",
+  "no.down.t": "Casa: sin VPN",
+  "no.down.p": "Ha dejado de responder. Sigues con internet, sin protección.",
+  "no.blocked.t": "Casa: sin internet",
+  "no.blocked.p": "Ha dejado de responder. No habrá internet hasta que vuelva.",
+  "no.now": "ahora",
+  "w.none.t": "Añade tu VPN",
+  "w.none.p": "Abre Filubasel para empezar",
+  "w.more": "y 2 más",
+  "w.app": "Filubasel",
+  "mb.casa.off": "Casa: desconectado",
+  "mb.casa.on": "Casa: protegido",
+  "mb.casa.down": "Casa: sin protección",
+  "mb.casa.blocked": "Casa: sin internet",
+  "mb.open": "Abrir Filubasel",
+  "mb.quit": "Salir de Filubasel",
+  "mb.label": "Filubasel, estado de la VPN",
+  "dis.t": "¿Descartar los cambios?",
+  "dis.yes": "Descartar",
+  "del.yes": "Eliminar",
+  "tv.on": "Activado",
+  "tv.off": "Desactivado",
+  "tv.empty": "Envía el fichero de WireGuard desde tu móvil o tu ordenador.",
+  "tv.qr.label": "Código QR para enviar el fichero",
+  "tv.send.t": "Añade tu Perfil desde el móvil",
+  "tv.s1": "Escanea el código con la cámara",
+  "tv.s2": "Elige el fichero de tu VPN (.conf)",
+  "tv.s3": "Ponle un nombre aquí, en la tele",
+  "tv.addr": "¿Sin cámara? En la misma red, entra en",
+  "tv.addr.v": "192.168.1.24:8080",
+  "tv.code": "y escribe",
+  "tv.code.v": "7K4M-9XRD",
+  "tv.receiving": "Recibiendo el fichero…",
+  "tv.fail.t": "El fichero no ha llegado",
+  "tv.fail.p": "El envío se ha cortado. Mantén abierta la página hasta que termine.",
+  "tv.offline.t": "Este Apple TV no tiene red",
+  "tv.offline.p": "Conéctalo a tu red en Ajustes y vuelve aquí.",
+  "tv.name": "Ponle nombre al Perfil",
+  "tv.er.u.p": "«notas.txt» no es de WireGuard. Envía un fichero .conf.",
+  "tv.er.o.t": "Apple TV solo admite WireGuard",
+  "tv.er.o.p": "«trabajo.ovpn» es de OpenVPN. Añádelo en tu iPhone, iPad o Mac, o envía aquí un fichero .conf.",
+  "tv.other": "Enviar otro",
+  "tv.del.p": "El Perfil y sus claves se borran de este Apple TV. No se puede deshacer.",
+  "tv.badge": "Filubasel, 1 aviso"
+ },
+ "en": {
+  "menu.app": "Filubasel",
+  "menu.app.extra": "Show in Menu Bar",
+  "menu.file": "File",
+  "menu.file.add": "Add Profile…",
+  "menu.file.close": "Close",
+  "menu.edit": "Edit",
+  "menu.view": "View",
+  "menu.profile": "Profile",
+  "menu.profile.connect": "Connect",
+  "menu.profile.config": "Configuration…",
+  "menu.profile.delete": "Delete…",
+  "menu.window": "Window",
+  "menu.help": "Help",
+  "profiles.title": "Profiles",
+  "add": "Add Profile",
+  "add.file": "Choose File",
+  "add.qr": "Scan QR Code",
+  "p.casa": "Home",
+  "p.ofi": "Office",
+  "p.viaje": "Travel",
+  "proto.wg": "WireGuard",
+  "proto.ov": "OpenVPN",
+  "st.off": "Disconnected",
+  "st.connecting": "Connecting…",
+  "st.on": "Protected",
+  "st.stopping": "Disconnecting…",
+  "st.down": "Not Protected",
+  "st.blocked": "No Internet",
+  "st.failed": "Couldn’t Connect",
+  "ln.off": "Home · WireGuard",
+  "ln.connecting": "Looking for the Home server",
+  "ln.on": "Home · 2 hr 14 min",
+  "ln.stopping": "Home · WireGuard",
+  "ln.down": "Home isn’t responding. You’re still online.",
+  "ln.blocked": "Home isn’t responding. Still trying.",
+  "ln.paused": "On Demand is paused until you connect again.",
+  "ln.failed": "The server isn’t responding. Check that it’s turned on.",
+  "a.connect": "Connect",
+  "a.disconnect": "Disconnect",
+  "a.cancel": "Cancel",
+  "a.again": "Reconnect",
+  "a.retry": "Try Again",
+  "a.close": "Close",
+  "a.back": "Back",
+  "a.info": "Home details",
+  "c.ofi": "Connect Office",
+  "c.viaje": "Connect Travel",
+  "c.casa": "Connect Home",
+  "d.casa": "Disconnect Home",
+  "p.others": "Other Profiles",
+  "od.title": "On Demand",
+  "od.wifi": "Wi-Fi",
+  "od.cell": "Cellular Data",
+  "od.eth": "Ethernet",
+  "od.on": "On",
+  "od.off": "Off",
+  "od.foot": "If the VPN fails on a network that’s on, there’s no internet until it’s back.",
+  "cfg.open": "View Configuration",
+  "del.open": "Delete Profile",
+  "empty.t": "Add Your First Profile",
+  "empty.ios": "Choose your VPN file or scan its QR code.",
+  "empty.mac": "Choose your VPN file or drag it to this window.",
+  "drop.t": "Drop the File Here",
+  "drop.p": "WireGuard (.conf) or OpenVPN (.ovpn)",
+  "im.file": "work.conf",
+  "im.qr": "QR code",
+  "im.name": "Name",
+  "im.v": "work",
+  "im.vdup": "Home",
+  "im.empty": "For example, Home",
+  "im.foot": "Choose carefully: it can’t be changed later.",
+  "im.dup": "You already have a Profile called Home. Choose another name.",
+  "im.save": "Save and Connect",
+  "im.saving": "Saving…",
+  "er.u.t": "This File Can’t Be Used",
+  "er.u.p": "“notes.txt” isn’t from WireGuard or OpenVPN. Choose a .conf or .ovpn file.",
+  "er.i.t": "The File Is Incomplete",
+  "er.i.p": "“work.conf” is missing the server’s key (PublicKey). Download it from your server again.",
+  "er.l.t": "This OpenVPN Needs a Password",
+  "er.l.p": "Filubasel doesn’t support files with a username and password yet. Try one that doesn’t need them.",
+  "er.other": "Try Another",
+  "qr.help": "Point at your VPN’s QR code",
+  "qr.wrong": "That QR code isn’t from WireGuard. Try another one.",
+  "qr.no.t": "No Camera Access",
+  "qr.no.p": "Allow the camera in Settings to scan the code, or choose the file.",
+  "qr.settings": "Open Settings",
+  "cf.title": "Configuration",
+  "cf.locked.t": "Configuration Locked",
+  "cf.locked.p": "It contains your VPN’s keys.",
+  "cf.unlock": "Unlock",
+  "cf.edit": "Edit",
+  "cf.save": "Save",
+  "cf.bad": "Line 9: Endpoint is missing the port.",
+  "cf.text": "Configuration text",
+  "cf.a": "[Interface]\nPrivateKey = EXAMPLE\nAddress = 10.0.0.2/32\nDNS = 10.0.0.1\n\n[Peer]\nPublicKey = EXAMPLE\nAllowedIPs = 0.0.0.0/0, ::/0\n",
+  "cf.l": "Endpoint = home.example.com:51820",
+  "cf.lbad": "Endpoint = home.example.com",
+  "del.t": "Delete “Home”?",
+  "del.p": "The Profile and its keys are erased from this device. This can’t be undone.",
+  "no.down.t": "Home: No VPN",
+  "no.down.p": "It stopped responding. You’re still online, without protection.",
+  "no.blocked.t": "Home: No Internet",
+  "no.blocked.p": "It stopped responding. There’s no internet until it’s back.",
+  "no.now": "now",
+  "w.none.t": "Add Your VPN",
+  "w.none.p": "Open Filubasel to start",
+  "w.more": "and 2 more",
+  "w.app": "Filubasel",
+  "mb.casa.off": "Home: Disconnected",
+  "mb.casa.on": "Home: Protected",
+  "mb.casa.down": "Home: Not Protected",
+  "mb.casa.blocked": "Home: No Internet",
+  "mb.open": "Open Filubasel",
+  "mb.quit": "Quit Filubasel",
+  "mb.label": "Filubasel, VPN status",
+  "dis.t": "Discard your changes?",
+  "dis.yes": "Discard",
+  "del.yes": "Delete",
+  "tv.on": "On",
+  "tv.off": "Off",
+  "tv.empty": "Send your WireGuard file from your phone or computer.",
+  "tv.qr.label": "QR code to send the file",
+  "tv.send.t": "Add Your Profile from Your Phone",
+  "tv.s1": "Scan the code with your camera",
+  "tv.s2": "Choose your VPN file (.conf)",
+  "tv.s3": "Name it here, on the TV",
+  "tv.addr": "No camera? On the same network, go to",
+  "tv.addr.v": "192.168.1.24:8080",
+  "tv.code": "and enter",
+  "tv.code.v": "7K4M-9XRD",
+  "tv.receiving": "Receiving the file…",
+  "tv.fail.t": "The File Didn’t Arrive",
+  "tv.fail.p": "The upload was interrupted. Keep the page open until it finishes.",
+  "tv.offline.t": "This Apple TV Isn’t Connected",
+  "tv.offline.p": "Connect it to your network in Settings, then come back.",
+  "tv.name": "Name the Profile",
+  "tv.er.u.p": "“notes.txt” isn’t from WireGuard. Send a .conf file.",
+  "tv.er.o.t": "Apple TV Only Supports WireGuard",
+  "tv.er.o.p": "“work.ovpn” is from OpenVPN. Add it on your iPhone, iPad or Mac, or send a .conf file here.",
+  "tv.other": "Send Another",
+  "tv.del.p": "The Profile and its keys are erased from this Apple TV. This can’t be undone.",
+  "tv.badge": "Filubasel, 1 alert"
+ }
+}
+</script>
+
+<main id="pd"></main>
+
+<!-- pd:generated -->
+<section class="pd-sys">
+<h2>Palette · light</h2>
+<div class="pd-swatches" data-appearance="light">
+<figure class="pd-sw"><i style="background: var(--color-app-label);"></i><figcaption><b>app-label</b><br>#062A20</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-label-secondary);"></i><figcaption><b>app-label-secondary</b><br>#48665B</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-label-tertiary);"></i><figcaption><b>app-label-tertiary</b><br>#6B877C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-placeholder);"></i><figcaption><b>app-placeholder</b><br>#5A766B</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-link);"></i><figcaption><b>app-link</b><br>#04705A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-background);"></i><figcaption><b>app-background</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-background-secondary);"></i><figcaption><b>app-background-secondary</b><br>#EEF6EF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-grouped-background);"></i><figcaption><b>app-grouped-background</b><br>#E3F0E4</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-grouped-background-secondary);"></i><figcaption><b>app-grouped-background-secondary</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-grouped-background-tertiary);"></i><figcaption><b>app-grouped-background-tertiary</b><br>#EEF6EF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-fill);"></i><figcaption><b>app-fill</b><br>rgba(6, 56, 44, 0.14)</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-fill-secondary);"></i><figcaption><b>app-fill-secondary</b><br>rgba(6, 56, 44, 0.10)</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-fill-tertiary);"></i><figcaption><b>app-fill-tertiary</b><br>rgba(6, 56, 44, 0.06)</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-separator);"></i><figcaption><b>app-separator</b><br>#CFE0D2</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-separator-opaque);"></i><figcaption><b>app-separator-opaque</b><br>#728F83</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-accent);"></i><figcaption><b>app-accent</b><br>#04705A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-accent-background);"></i><figcaption><b>app-accent-background</b><br>#D2F27A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-accent-label);"></i><figcaption><b>app-accent-label</b><br>#07382C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-prominent-label);"></i><figcaption><b>app-prominent-label</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-success);"></i><figcaption><b>app-success</b><br>#1B7A2F</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-warning);"></i><figcaption><b>app-warning</b><br>#9A4A00</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-error);"></i><figcaption><b>app-error</b><br>#B5172F</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-error-background);"></i><figcaption><b>app-error-background</b><br>rgba(181, 23, 47, 0.12)</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-dimming);"></i><figcaption><b>app-dimming</b><br>rgba(0, 0, 0, 0.24)</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidle);"></i><figcaption><b>cardIdle</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidleend);"></i><figcaption><b>cardIdleEnd</b><br>#F1F7F0</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlelabel);"></i><figcaption><b>cardIdleLabel</b><br>#0A2A21</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlelabelsecondary);"></i><figcaption><b>cardIdleLabelSecondary</b><br>#48665B</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlenode);"></i><figcaption><b>cardIdleNode</b><br>#E2EDE3</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlebutton);"></i><figcaption><b>cardIdleButton</b><br>#06382C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlebuttonlabel);"></i><figcaption><b>cardIdleButtonLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlearch1);"></i><figcaption><b>cardIdleArch1</b><br>#E4EEE4</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlearch2);"></i><figcaption><b>cardIdleArch2</b><br>#D3E3D5</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlearch3);"></i><figcaption><b>cardIdleArch3</b><br>#BFD6C5</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlearch4);"></i><figcaption><b>cardIdleArch4</b><br>#A9C8B4</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidleglyph);"></i><figcaption><b>cardIdleGlyph</b><br>#1F5644</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnected);"></i><figcaption><b>cardConnected</b><br>#0A6A4E</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedend);"></i><figcaption><b>cardConnectedEnd</b><br>#04352A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedlabel);"></i><figcaption><b>cardConnectedLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedlabelsecondary);"></i><figcaption><b>cardConnectedLabelSecondary</b><br>#D6F0E2</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectednode);"></i><figcaption><b>cardConnectedNode</b><br>#0B4A39</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedbutton);"></i><figcaption><b>cardConnectedButton</b><br>#04352A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedbuttonlabel);"></i><figcaption><b>cardConnectedButtonLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedarch1);"></i><figcaption><b>cardConnectedArch1</b><br>#13795B</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedarch2);"></i><figcaption><b>cardConnectedArch2</b><br>#2F9A62</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedarch3);"></i><figcaption><b>cardConnectedArch3</b><br>#7CC63F</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedarch4);"></i><figcaption><b>cardConnectedArch4</b><br>#DBFF78</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedglyph);"></i><figcaption><b>cardConnectedGlyph</b><br>#06382C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotected);"></i><figcaption><b>cardUnprotected</b><br>#FFD08A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedend);"></i><figcaption><b>cardUnprotectedEnd</b><br>#EE9427</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedlabel);"></i><figcaption><b>cardUnprotectedLabel</b><br>#2E1600</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedlabelsecondary);"></i><figcaption><b>cardUnprotectedLabelSecondary</b><br>#432200</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectednode);"></i><figcaption><b>cardUnprotectedNode</b><br>#FFDDA8</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedbutton);"></i><figcaption><b>cardUnprotectedButton</b><br>#2E1600</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedbuttonlabel);"></i><figcaption><b>cardUnprotectedButtonLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedarch1);"></i><figcaption><b>cardUnprotectedArch1</b><br>#FFC677</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedarch2);"></i><figcaption><b>cardUnprotectedArch2</b><br>#FFD798</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedarch3);"></i><figcaption><b>cardUnprotectedArch3</b><br>#FFE5BD</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedarch4);"></i><figcaption><b>cardUnprotectedArch4</b><br>#FFF3DF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedglyph);"></i><figcaption><b>cardUnprotectedGlyph</b><br>#2E1600</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardoffline);"></i><figcaption><b>cardOffline</b><br>#B9253B</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflineend);"></i><figcaption><b>cardOfflineEnd</b><br>#5E0A1A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinelabel);"></i><figcaption><b>cardOfflineLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinelabelsecondary);"></i><figcaption><b>cardOfflineLabelSecondary</b><br>#FFEDEF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinenode);"></i><figcaption><b>cardOfflineNode</b><br>#8E1529</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinebutton);"></i><figcaption><b>cardOfflineButton</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinebuttonlabel);"></i><figcaption><b>cardOfflineButtonLabel</b><br>#7A0F21</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinearch1);"></i><figcaption><b>cardOfflineArch1</b><br>#A81F35</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinearch2);"></i><figcaption><b>cardOfflineArch2</b><br>#C4405A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinearch3);"></i><figcaption><b>cardOfflineArch3</b><br>#E07F90</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinearch4);"></i><figcaption><b>cardOfflineArch4</b><br>#FFD3DA</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflineglyph);"></i><figcaption><b>cardOfflineGlyph</b><br>#7A0F21</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-scene);"></i><figcaption><b>scene</b><br>#0B4636</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-sceneend);"></i><figcaption><b>sceneEnd</b><br>#04130E</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-scenelabel);"></i><figcaption><b>sceneLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-scenelabelsecondary);"></i><figcaption><b>sceneLabelSecondary</b><br>#BFDCD0</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-scenenumber);"></i><figcaption><b>sceneNumber</b><br>#1D4A2C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-scenenumberlabel);"></i><figcaption><b>sceneNumberLabel</b><br>#D4FF63</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-switchon);"></i><figcaption><b>switchOn</b><br>#04705A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-iconground);"></i><figcaption><b>iconGround</b><br>#06382C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-iconarch1);"></i><figcaption><b>iconArch1</b><br>#0C5B47</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-iconarch2);"></i><figcaption><b>iconArch2</b><br>#2F8B5C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-iconarch3);"></i><figcaption><b>iconArch3</b><br>#7CC63F</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-iconarch4);"></i><figcaption><b>iconArch4</b><br>#D9FF73</figcaption></figure>
+</div>
+<h2>Palette · dark</h2>
+<div class="pd-swatches" data-appearance="dark">
+<figure class="pd-sw"><i style="background: var(--color-app-label);"></i><figcaption><b>app-label</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-label-secondary);"></i><figcaption><b>app-label-secondary</b><br>#9CC0B2</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-label-tertiary);"></i><figcaption><b>app-label-tertiary</b><br>#6F9485</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-placeholder);"></i><figcaption><b>app-placeholder</b><br>#8BB0A1</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-link);"></i><figcaption><b>app-link</b><br>#C8FF3D</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-background);"></i><figcaption><b>app-background</b><br>#04120E</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-background-secondary);"></i><figcaption><b>app-background-secondary</b><br>#0E251E</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-grouped-background);"></i><figcaption><b>app-grouped-background</b><br>#04120E</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-grouped-background-secondary);"></i><figcaption><b>app-grouped-background-secondary</b><br>#0E251E</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-grouped-background-tertiary);"></i><figcaption><b>app-grouped-background-tertiary</b><br>#173229</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-fill);"></i><figcaption><b>app-fill</b><br>rgba(156, 192, 178, 0.24)</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-fill-secondary);"></i><figcaption><b>app-fill-secondary</b><br>rgba(156, 192, 178, 0.18)</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-fill-tertiary);"></i><figcaption><b>app-fill-tertiary</b><br>rgba(156, 192, 178, 0.12)</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-separator);"></i><figcaption><b>app-separator</b><br>#24443A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-separator-opaque);"></i><figcaption><b>app-separator-opaque</b><br>#5F8576</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-accent);"></i><figcaption><b>app-accent</b><br>#C8FF3D</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-accent-background);"></i><figcaption><b>app-accent-background</b><br>#1E4A3C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-accent-label);"></i><figcaption><b>app-accent-label</b><br>#C8FF3D</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-prominent-label);"></i><figcaption><b>app-prominent-label</b><br>#06382C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-success);"></i><figcaption><b>app-success</b><br>#C8FF3D</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-warning);"></i><figcaption><b>app-warning</b><br>#FF9A3D</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-error);"></i><figcaption><b>app-error</b><br>#FF8A96</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-error-background);"></i><figcaption><b>app-error-background</b><br>rgba(255, 138, 150, 0.20)</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-dimming);"></i><figcaption><b>app-dimming</b><br>rgba(0, 0, 0, 0.52)</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidle);"></i><figcaption><b>cardIdle</b><br>#1A2E26</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidleend);"></i><figcaption><b>cardIdleEnd</b><br>#101E18</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlelabel);"></i><figcaption><b>cardIdleLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlelabelsecondary);"></i><figcaption><b>cardIdleLabelSecondary</b><br>#A3BFB3</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlenode);"></i><figcaption><b>cardIdleNode</b><br>#294539</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlebutton);"></i><figcaption><b>cardIdleButton</b><br>#E6F5EA</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlebuttonlabel);"></i><figcaption><b>cardIdleButtonLabel</b><br>#06382C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlearch1);"></i><figcaption><b>cardIdleArch1</b><br>#20372E</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlearch2);"></i><figcaption><b>cardIdleArch2</b><br>#294539</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlearch3);"></i><figcaption><b>cardIdleArch3</b><br>#335546</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlearch4);"></i><figcaption><b>cardIdleArch4</b><br>#406856</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidleglyph);"></i><figcaption><b>cardIdleGlyph</b><br>#DDF3E5</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnected);"></i><figcaption><b>cardConnected</b><br>#0A6A4E</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedend);"></i><figcaption><b>cardConnectedEnd</b><br>#04352A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedlabel);"></i><figcaption><b>cardConnectedLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedlabelsecondary);"></i><figcaption><b>cardConnectedLabelSecondary</b><br>#D6F0E2</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectednode);"></i><figcaption><b>cardConnectedNode</b><br>#0B4A39</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedbutton);"></i><figcaption><b>cardConnectedButton</b><br>#04352A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedbuttonlabel);"></i><figcaption><b>cardConnectedButtonLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedarch1);"></i><figcaption><b>cardConnectedArch1</b><br>#13795B</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedarch2);"></i><figcaption><b>cardConnectedArch2</b><br>#2F9A62</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedarch3);"></i><figcaption><b>cardConnectedArch3</b><br>#7CC63F</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedarch4);"></i><figcaption><b>cardConnectedArch4</b><br>#DBFF78</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedglyph);"></i><figcaption><b>cardConnectedGlyph</b><br>#06382C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotected);"></i><figcaption><b>cardUnprotected</b><br>#FFD08A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedend);"></i><figcaption><b>cardUnprotectedEnd</b><br>#EE9427</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedlabel);"></i><figcaption><b>cardUnprotectedLabel</b><br>#2E1600</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedlabelsecondary);"></i><figcaption><b>cardUnprotectedLabelSecondary</b><br>#432200</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectednode);"></i><figcaption><b>cardUnprotectedNode</b><br>#FFDDA8</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedbutton);"></i><figcaption><b>cardUnprotectedButton</b><br>#2E1600</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedbuttonlabel);"></i><figcaption><b>cardUnprotectedButtonLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedarch1);"></i><figcaption><b>cardUnprotectedArch1</b><br>#FFC677</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedarch2);"></i><figcaption><b>cardUnprotectedArch2</b><br>#FFD798</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedarch3);"></i><figcaption><b>cardUnprotectedArch3</b><br>#FFE5BD</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedarch4);"></i><figcaption><b>cardUnprotectedArch4</b><br>#FFF3DF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedglyph);"></i><figcaption><b>cardUnprotectedGlyph</b><br>#2E1600</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardoffline);"></i><figcaption><b>cardOffline</b><br>#B9253B</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflineend);"></i><figcaption><b>cardOfflineEnd</b><br>#5E0A1A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinelabel);"></i><figcaption><b>cardOfflineLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinelabelsecondary);"></i><figcaption><b>cardOfflineLabelSecondary</b><br>#FFEDEF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinenode);"></i><figcaption><b>cardOfflineNode</b><br>#8E1529</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinebutton);"></i><figcaption><b>cardOfflineButton</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinebuttonlabel);"></i><figcaption><b>cardOfflineButtonLabel</b><br>#7A0F21</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinearch1);"></i><figcaption><b>cardOfflineArch1</b><br>#A81F35</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinearch2);"></i><figcaption><b>cardOfflineArch2</b><br>#C4405A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinearch3);"></i><figcaption><b>cardOfflineArch3</b><br>#E07F90</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinearch4);"></i><figcaption><b>cardOfflineArch4</b><br>#FFD3DA</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflineglyph);"></i><figcaption><b>cardOfflineGlyph</b><br>#7A0F21</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-scene);"></i><figcaption><b>scene</b><br>#0B4636</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-sceneend);"></i><figcaption><b>sceneEnd</b><br>#04130E</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-scenelabel);"></i><figcaption><b>sceneLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-scenelabelsecondary);"></i><figcaption><b>sceneLabelSecondary</b><br>#BFDCD0</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-scenenumber);"></i><figcaption><b>sceneNumber</b><br>#1D4A2C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-scenenumberlabel);"></i><figcaption><b>sceneNumberLabel</b><br>#D4FF63</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-switchon);"></i><figcaption><b>switchOn</b><br>#3A9A5C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-iconground);"></i><figcaption><b>iconGround</b><br>#04120E</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-iconarch1);"></i><figcaption><b>iconArch1</b><br>#0A4838</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-iconarch2);"></i><figcaption><b>iconArch2</b><br>#1F6A57</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-iconarch3);"></i><figcaption><b>iconArch3</b><br>#6FB52F</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-iconarch4);"></i><figcaption><b>iconArch4</b><br>#C8FF3D</figcaption></figure>
+</div>
+<h2>Palette · light-hc</h2>
+<div class="pd-swatches" data-appearance="light" data-contrast="increased">
+<figure class="pd-sw"><i style="background: var(--color-app-label);"></i><figcaption><b>app-label</b><br>#00140E</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-label-secondary);"></i><figcaption><b>app-label-secondary</b><br>#2C463C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-label-tertiary);"></i><figcaption><b>app-label-tertiary</b><br>#48665B</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-placeholder);"></i><figcaption><b>app-placeholder</b><br>#3A574C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-link);"></i><figcaption><b>app-link</b><br>#034F40</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-background);"></i><figcaption><b>app-background</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-background-secondary);"></i><figcaption><b>app-background-secondary</b><br>#E3F0E4</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-grouped-background);"></i><figcaption><b>app-grouped-background</b><br>#DCEBDD</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-grouped-background-secondary);"></i><figcaption><b>app-grouped-background-secondary</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-grouped-background-tertiary);"></i><figcaption><b>app-grouped-background-tertiary</b><br>#E3F0E4</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-fill);"></i><figcaption><b>app-fill</b><br>rgba(6, 56, 44, 0.24)</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-fill-secondary);"></i><figcaption><b>app-fill-secondary</b><br>rgba(6, 56, 44, 0.18)</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-fill-tertiary);"></i><figcaption><b>app-fill-tertiary</b><br>rgba(6, 56, 44, 0.12)</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-separator);"></i><figcaption><b>app-separator</b><br>#7F9C90</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-separator-opaque);"></i><figcaption><b>app-separator-opaque</b><br>#48665B</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-accent);"></i><figcaption><b>app-accent</b><br>#034F40</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-accent-background);"></i><figcaption><b>app-accent-background</b><br>#D2F27A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-accent-label);"></i><figcaption><b>app-accent-label</b><br>#021F18</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-prominent-label);"></i><figcaption><b>app-prominent-label</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-success);"></i><figcaption><b>app-success</b><br>#0F5A1F</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-warning);"></i><figcaption><b>app-warning</b><br>#733600</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-error);"></i><figcaption><b>app-error</b><br>#8E0E22</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-error-background);"></i><figcaption><b>app-error-background</b><br>rgba(142, 14, 34, 0.12)</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-dimming);"></i><figcaption><b>app-dimming</b><br>rgba(0, 0, 0, 0.32)</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidle);"></i><figcaption><b>cardIdle</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidleend);"></i><figcaption><b>cardIdleEnd</b><br>#F1F7F0</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlelabel);"></i><figcaption><b>cardIdleLabel</b><br>#0A2A21</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlelabelsecondary);"></i><figcaption><b>cardIdleLabelSecondary</b><br>#0A2A21</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlenode);"></i><figcaption><b>cardIdleNode</b><br>#E2EDE3</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlebutton);"></i><figcaption><b>cardIdleButton</b><br>#06382C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlebuttonlabel);"></i><figcaption><b>cardIdleButtonLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlearch1);"></i><figcaption><b>cardIdleArch1</b><br>#E4EEE4</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlearch2);"></i><figcaption><b>cardIdleArch2</b><br>#D3E3D5</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlearch3);"></i><figcaption><b>cardIdleArch3</b><br>#BFD6C5</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlearch4);"></i><figcaption><b>cardIdleArch4</b><br>#A9C8B4</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidleglyph);"></i><figcaption><b>cardIdleGlyph</b><br>#1F5644</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnected);"></i><figcaption><b>cardConnected</b><br>#0A6A4E</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedend);"></i><figcaption><b>cardConnectedEnd</b><br>#04352A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedlabel);"></i><figcaption><b>cardConnectedLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedlabelsecondary);"></i><figcaption><b>cardConnectedLabelSecondary</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectednode);"></i><figcaption><b>cardConnectedNode</b><br>#0B4A39</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedbutton);"></i><figcaption><b>cardConnectedButton</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedbuttonlabel);"></i><figcaption><b>cardConnectedButtonLabel</b><br>#04352A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedarch1);"></i><figcaption><b>cardConnectedArch1</b><br>#13795B</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedarch2);"></i><figcaption><b>cardConnectedArch2</b><br>#2F9A62</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedarch3);"></i><figcaption><b>cardConnectedArch3</b><br>#7CC63F</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedarch4);"></i><figcaption><b>cardConnectedArch4</b><br>#DBFF78</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedglyph);"></i><figcaption><b>cardConnectedGlyph</b><br>#06382C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotected);"></i><figcaption><b>cardUnprotected</b><br>#FFD08A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedend);"></i><figcaption><b>cardUnprotectedEnd</b><br>#EE9427</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedlabel);"></i><figcaption><b>cardUnprotectedLabel</b><br>#2E1600</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedlabelsecondary);"></i><figcaption><b>cardUnprotectedLabelSecondary</b><br>#2E1600</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectednode);"></i><figcaption><b>cardUnprotectedNode</b><br>#FFDDA8</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedbutton);"></i><figcaption><b>cardUnprotectedButton</b><br>#2E1600</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedbuttonlabel);"></i><figcaption><b>cardUnprotectedButtonLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedarch1);"></i><figcaption><b>cardUnprotectedArch1</b><br>#FFC677</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedarch2);"></i><figcaption><b>cardUnprotectedArch2</b><br>#FFD798</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedarch3);"></i><figcaption><b>cardUnprotectedArch3</b><br>#FFE5BD</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedarch4);"></i><figcaption><b>cardUnprotectedArch4</b><br>#FFF3DF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedglyph);"></i><figcaption><b>cardUnprotectedGlyph</b><br>#2E1600</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardoffline);"></i><figcaption><b>cardOffline</b><br>#B9253B</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflineend);"></i><figcaption><b>cardOfflineEnd</b><br>#5E0A1A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinelabel);"></i><figcaption><b>cardOfflineLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinelabelsecondary);"></i><figcaption><b>cardOfflineLabelSecondary</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinenode);"></i><figcaption><b>cardOfflineNode</b><br>#8E1529</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinebutton);"></i><figcaption><b>cardOfflineButton</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinebuttonlabel);"></i><figcaption><b>cardOfflineButtonLabel</b><br>#7A0F21</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinearch1);"></i><figcaption><b>cardOfflineArch1</b><br>#A81F35</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinearch2);"></i><figcaption><b>cardOfflineArch2</b><br>#C4405A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinearch3);"></i><figcaption><b>cardOfflineArch3</b><br>#E07F90</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinearch4);"></i><figcaption><b>cardOfflineArch4</b><br>#FFD3DA</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflineglyph);"></i><figcaption><b>cardOfflineGlyph</b><br>#7A0F21</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-scene);"></i><figcaption><b>scene</b><br>#0B4636</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-sceneend);"></i><figcaption><b>sceneEnd</b><br>#04130E</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-scenelabel);"></i><figcaption><b>sceneLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-scenelabelsecondary);"></i><figcaption><b>sceneLabelSecondary</b><br>#BFDCD0</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-scenenumber);"></i><figcaption><b>sceneNumber</b><br>#1D4A2C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-scenenumberlabel);"></i><figcaption><b>sceneNumberLabel</b><br>#D4FF63</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-switchon);"></i><figcaption><b>switchOn</b><br>#034F40</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-iconground);"></i><figcaption><b>iconGround</b><br>#06382C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-iconarch1);"></i><figcaption><b>iconArch1</b><br>#0C5B47</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-iconarch2);"></i><figcaption><b>iconArch2</b><br>#2F8B5C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-iconarch3);"></i><figcaption><b>iconArch3</b><br>#7CC63F</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-iconarch4);"></i><figcaption><b>iconArch4</b><br>#D9FF73</figcaption></figure>
+</div>
+<h2>Palette · dark-hc</h2>
+<div class="pd-swatches" data-appearance="dark" data-contrast="increased">
+<figure class="pd-sw"><i style="background: var(--color-app-label);"></i><figcaption><b>app-label</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-label-secondary);"></i><figcaption><b>app-label-secondary</b><br>#CFE6DC</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-label-tertiary);"></i><figcaption><b>app-label-tertiary</b><br>#9CC0B2</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-placeholder);"></i><figcaption><b>app-placeholder</b><br>#BBD6CA</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-link);"></i><figcaption><b>app-link</b><br>#DCFF85</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-background);"></i><figcaption><b>app-background</b><br>#000000</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-background-secondary);"></i><figcaption><b>app-background-secondary</b><br>#143229</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-grouped-background);"></i><figcaption><b>app-grouped-background</b><br>#000000</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-grouped-background-secondary);"></i><figcaption><b>app-grouped-background-secondary</b><br>#143229</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-grouped-background-tertiary);"></i><figcaption><b>app-grouped-background-tertiary</b><br>#1E4437</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-fill);"></i><figcaption><b>app-fill</b><br>rgba(156, 192, 178, 0.36)</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-fill-secondary);"></i><figcaption><b>app-fill-secondary</b><br>rgba(156, 192, 178, 0.28)</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-fill-tertiary);"></i><figcaption><b>app-fill-tertiary</b><br>rgba(156, 192, 178, 0.20)</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-separator);"></i><figcaption><b>app-separator</b><br>#7FA596</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-separator-opaque);"></i><figcaption><b>app-separator-opaque</b><br>#9CC0B2</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-accent);"></i><figcaption><b>app-accent</b><br>#DCFF85</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-accent-background);"></i><figcaption><b>app-accent-background</b><br>#1E4A3C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-accent-label);"></i><figcaption><b>app-accent-label</b><br>#E6FFA8</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-prominent-label);"></i><figcaption><b>app-prominent-label</b><br>#021F18</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-success);"></i><figcaption><b>app-success</b><br>#DCFF85</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-warning);"></i><figcaption><b>app-warning</b><br>#FFB673</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-error);"></i><figcaption><b>app-error</b><br>#FFB0B8</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-error-background);"></i><figcaption><b>app-error-background</b><br>rgba(255, 176, 184, 0.20)</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-app-dimming);"></i><figcaption><b>app-dimming</b><br>rgba(0, 0, 0, 0.60)</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidle);"></i><figcaption><b>cardIdle</b><br>#1A2E26</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidleend);"></i><figcaption><b>cardIdleEnd</b><br>#101E18</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlelabel);"></i><figcaption><b>cardIdleLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlelabelsecondary);"></i><figcaption><b>cardIdleLabelSecondary</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlenode);"></i><figcaption><b>cardIdleNode</b><br>#294539</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlebutton);"></i><figcaption><b>cardIdleButton</b><br>#E6F5EA</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlebuttonlabel);"></i><figcaption><b>cardIdleButtonLabel</b><br>#06382C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlearch1);"></i><figcaption><b>cardIdleArch1</b><br>#20372E</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlearch2);"></i><figcaption><b>cardIdleArch2</b><br>#294539</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlearch3);"></i><figcaption><b>cardIdleArch3</b><br>#335546</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidlearch4);"></i><figcaption><b>cardIdleArch4</b><br>#406856</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardidleglyph);"></i><figcaption><b>cardIdleGlyph</b><br>#DDF3E5</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnected);"></i><figcaption><b>cardConnected</b><br>#0A6A4E</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedend);"></i><figcaption><b>cardConnectedEnd</b><br>#04352A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedlabel);"></i><figcaption><b>cardConnectedLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedlabelsecondary);"></i><figcaption><b>cardConnectedLabelSecondary</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectednode);"></i><figcaption><b>cardConnectedNode</b><br>#0B4A39</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedbutton);"></i><figcaption><b>cardConnectedButton</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedbuttonlabel);"></i><figcaption><b>cardConnectedButtonLabel</b><br>#04352A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedarch1);"></i><figcaption><b>cardConnectedArch1</b><br>#13795B</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedarch2);"></i><figcaption><b>cardConnectedArch2</b><br>#2F9A62</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedarch3);"></i><figcaption><b>cardConnectedArch3</b><br>#7CC63F</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedarch4);"></i><figcaption><b>cardConnectedArch4</b><br>#DBFF78</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardconnectedglyph);"></i><figcaption><b>cardConnectedGlyph</b><br>#06382C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotected);"></i><figcaption><b>cardUnprotected</b><br>#FFD08A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedend);"></i><figcaption><b>cardUnprotectedEnd</b><br>#EE9427</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedlabel);"></i><figcaption><b>cardUnprotectedLabel</b><br>#2E1600</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedlabelsecondary);"></i><figcaption><b>cardUnprotectedLabelSecondary</b><br>#2E1600</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectednode);"></i><figcaption><b>cardUnprotectedNode</b><br>#FFDDA8</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedbutton);"></i><figcaption><b>cardUnprotectedButton</b><br>#2E1600</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedbuttonlabel);"></i><figcaption><b>cardUnprotectedButtonLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedarch1);"></i><figcaption><b>cardUnprotectedArch1</b><br>#FFC677</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedarch2);"></i><figcaption><b>cardUnprotectedArch2</b><br>#FFD798</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedarch3);"></i><figcaption><b>cardUnprotectedArch3</b><br>#FFE5BD</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedarch4);"></i><figcaption><b>cardUnprotectedArch4</b><br>#FFF3DF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardunprotectedglyph);"></i><figcaption><b>cardUnprotectedGlyph</b><br>#2E1600</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardoffline);"></i><figcaption><b>cardOffline</b><br>#B9253B</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflineend);"></i><figcaption><b>cardOfflineEnd</b><br>#5E0A1A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinelabel);"></i><figcaption><b>cardOfflineLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinelabelsecondary);"></i><figcaption><b>cardOfflineLabelSecondary</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinenode);"></i><figcaption><b>cardOfflineNode</b><br>#8E1529</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinebutton);"></i><figcaption><b>cardOfflineButton</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinebuttonlabel);"></i><figcaption><b>cardOfflineButtonLabel</b><br>#7A0F21</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinearch1);"></i><figcaption><b>cardOfflineArch1</b><br>#A81F35</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinearch2);"></i><figcaption><b>cardOfflineArch2</b><br>#C4405A</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinearch3);"></i><figcaption><b>cardOfflineArch3</b><br>#E07F90</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflinearch4);"></i><figcaption><b>cardOfflineArch4</b><br>#FFD3DA</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-cardofflineglyph);"></i><figcaption><b>cardOfflineGlyph</b><br>#7A0F21</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-scene);"></i><figcaption><b>scene</b><br>#0B4636</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-sceneend);"></i><figcaption><b>sceneEnd</b><br>#04130E</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-scenelabel);"></i><figcaption><b>sceneLabel</b><br>#FFFFFF</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-scenelabelsecondary);"></i><figcaption><b>sceneLabelSecondary</b><br>#BFDCD0</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-scenenumber);"></i><figcaption><b>sceneNumber</b><br>#1D4A2C</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-scenenumberlabel);"></i><figcaption><b>sceneNumberLabel</b><br>#D4FF63</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-switchon);"></i><figcaption><b>switchOn</b><br>#2F8A4F</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-iconground);"></i><figcaption><b>iconGround</b><br>#04120E</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-iconarch1);"></i><figcaption><b>iconArch1</b><br>#0A4838</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-iconarch2);"></i><figcaption><b>iconArch2</b><br>#1F6A57</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-iconarch3);"></i><figcaption><b>iconArch3</b><br>#6FB52F</figcaption></figure>
+<figure class="pd-sw"><i style="background: var(--color-iconarch4);"></i><figcaption><b>iconArch4</b><br>#C8FF3D</figcaption></figure>
+</div>
+<h2>Contrast, measured by tokens.py (53 pairs)</h2>
+<table><tr><th>Component</th><th>Appearance</th><th>Text on background, as drawn</th><th>Ratio</th><th>Needs</th><th></th></tr>
+<tr><td>text-on-screen</td><td>light</td><td>#062A20 on #E3F0E4</td><td>13.13 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>secondary-on-screen</td><td>light</td><td>#48665B on #E3F0E4</td><td>5.37 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>accent-on-screen</td><td>light</td><td>#04705A on #E3F0E4</td><td>5.14 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>error-on-screen</td><td>light</td><td>#B5172F on #E3F0E4</td><td>5.71 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>warning-on-screen</td><td>light</td><td>#9A4A00 on #E3F0E4</td><td>5.32 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>success-on-screen</td><td>light</td><td>#1B7A2F on #E3F0E4</td><td>4.61 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>text-on-row</td><td>light</td><td>#062A20 on #FFFFFF</td><td>15.44 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>secondary-on-row</td><td>light</td><td>#48665B on #FFFFFF</td><td>6.31 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>accent-on-row</td><td>light</td><td>#04705A on #FFFFFF</td><td>6.05 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>error-on-row</td><td>light</td><td>#B5172F on #FFFFFF</td><td>6.71 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>warning-on-row</td><td>light</td><td>#9A4A00 on #FFFFFF</td><td>6.26 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>success-on-row</td><td>light</td><td>#1B7A2F on #FFFFFF</td><td>5.42 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>placeholder</td><td>light</td><td>#5A766B on #FFFFFF</td><td>4.95 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>primary-button</td><td>light</td><td>#FFFFFF on #04705A</td><td>6.05 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>initial-tile</td><td>light</td><td>#07382C on #D2F27A</td><td>10.38 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>error-soft</td><td>light</td><td>#062A20 on #F6E3E6</td><td>12.55 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>switch-knob</td><td>light</td><td>#FFFFFF on #04705A</td><td>6.05 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>switch-edge</td><td>light</td><td>#04705A on #FFFFFF</td><td>6.05 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>field-edge</td><td>light</td><td>#728F83 on #FFFFFF</td><td>3.52 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-idle-end</td><td>light</td><td>#0A2A21 on #F1F7F0</td><td>14.13 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle-end-secondary</td><td>light</td><td>#48665B on #F1F7F0</td><td>5.80 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle-glyph</td><td>light</td><td>#1F5644 on #A9C8B4</td><td>4.69 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-connected-end</td><td>light</td><td>#FFFFFF on #04352A</td><td>13.57 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-connected-end-secondary</td><td>light</td><td>#D6F0E2 on #04352A</td><td>11.26 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-connected-glyph</td><td>light</td><td>#06382C on #DBFF78</td><td>11.55 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-unprotected-end</td><td>light</td><td>#2E1600 on #EE9427</td><td>7.23 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected-end-secondary</td><td>light</td><td>#432200 on #EE9427</td><td>6.07 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected-glyph</td><td>light</td><td>#2E1600 on #FFF3DF</td><td>15.55 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-offline-end</td><td>light</td><td>#FFFFFF on #5E0A1A</td><td>13.69 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-offline-end-secondary</td><td>light</td><td>#FFEDEF on #5E0A1A</td><td>12.13 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-offline-glyph</td><td>light</td><td>#7A0F21 on #FFD3DA</td><td>8.12 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>scene-text</td><td>light</td><td>#FFFFFF on #0B4636</td><td>10.80 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>scene-secondary</td><td>light</td><td>#BFDCD0 on #0B4636</td><td>7.39 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>scene-number</td><td>light</td><td>#D4FF63 on #1D4A2C</td><td>8.84 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle</td><td>light</td><td>#0A2A21 on #FFFFFF</td><td>15.37 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle-secondary</td><td>light</td><td>#48665B on #FFFFFF</td><td>6.31 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle-node</td><td>light</td><td>#0A2A21 on #E2EDE3</td><td>12.78 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-idle-button</td><td>light</td><td>#FFFFFF on #06382C</td><td>13.05 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle-button-edge</td><td>light</td><td>#06382C on #FFFFFF</td><td>13.05 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-connected</td><td>light</td><td>#FFFFFF on #0A6A4E</td><td>6.59 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-connected-secondary</td><td>light</td><td>#D6F0E2 on #0A6A4E</td><td>5.47 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-connected-node</td><td>light</td><td>#FFFFFF on #0B4A39</td><td>10.23 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-connected-button</td><td>light</td><td>#FFFFFF on #04352A</td><td>13.57 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected</td><td>light</td><td>#2E1600 on #FFD08A</td><td>11.89 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected-secondary</td><td>light</td><td>#432200 on #FFD08A</td><td>9.98 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected-node</td><td>light</td><td>#2E1600 on #FFDDA8</td><td>13.13 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-unprotected-button</td><td>light</td><td>#FFFFFF on #2E1600</td><td>17.06 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected-button-edge</td><td>light</td><td>#2E1600 on #FFD08A</td><td>11.89 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-offline</td><td>light</td><td>#FFFFFF on #B9253B</td><td>6.19 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-offline-secondary</td><td>light</td><td>#FFEDEF on #B9253B</td><td>5.49 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-offline-node</td><td>light</td><td>#FFFFFF on #8E1529</td><td>9.17 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-offline-button</td><td>light</td><td>#7A0F21 on #FFFFFF</td><td>10.95 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-offline-button-edge</td><td>light</td><td>#FFFFFF on #B9253B</td><td>6.19 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>text-on-screen</td><td>dark</td><td>#FFFFFF on #04120E</td><td>19.13 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>secondary-on-screen</td><td>dark</td><td>#9CC0B2 on #04120E</td><td>9.65 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>accent-on-screen</td><td>dark</td><td>#C8FF3D on #04120E</td><td>16.24 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>error-on-screen</td><td>dark</td><td>#FF8A96 on #04120E</td><td>8.50 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>warning-on-screen</td><td>dark</td><td>#FF9A3D on #04120E</td><td>9.05 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>success-on-screen</td><td>dark</td><td>#C8FF3D on #04120E</td><td>16.24 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>text-on-row</td><td>dark</td><td>#FFFFFF on #0E251E</td><td>16.13 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>secondary-on-row</td><td>dark</td><td>#9CC0B2 on #0E251E</td><td>8.14 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>accent-on-row</td><td>dark</td><td>#C8FF3D on #0E251E</td><td>13.69 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>error-on-row</td><td>dark</td><td>#FF8A96 on #0E251E</td><td>7.16 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>warning-on-row</td><td>dark</td><td>#FF9A3D on #0E251E</td><td>7.64 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>success-on-row</td><td>dark</td><td>#C8FF3D on #0E251E</td><td>13.69 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>placeholder</td><td>dark</td><td>#8BB0A1 on #0E251E</td><td>6.78 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>primary-button</td><td>dark</td><td>#06382C on #C8FF3D</td><td>11.07 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>initial-tile</td><td>dark</td><td>#C8FF3D on #1E4A3C</td><td>8.49 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>error-soft</td><td>dark</td><td>#FFFFFF on #3E3936</td><td>11.36 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>switch-knob</td><td>dark</td><td>#FFFFFF on #3A9A5C</td><td>3.53 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>switch-edge</td><td>dark</td><td>#3A9A5C on #0E251E</td><td>4.57 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>field-edge</td><td>dark</td><td>#5F8576 on #0E251E</td><td>3.92 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-idle-end</td><td>dark</td><td>#FFFFFF on #101E18</td><td>17.20 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle-end-secondary</td><td>dark</td><td>#A3BFB3 on #101E18</td><td>8.73 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle-glyph</td><td>dark</td><td>#DDF3E5 on #406856</td><td>5.41 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-connected-end</td><td>dark</td><td>#FFFFFF on #04352A</td><td>13.57 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-connected-end-secondary</td><td>dark</td><td>#D6F0E2 on #04352A</td><td>11.26 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-connected-glyph</td><td>dark</td><td>#06382C on #DBFF78</td><td>11.55 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-unprotected-end</td><td>dark</td><td>#2E1600 on #EE9427</td><td>7.23 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected-end-secondary</td><td>dark</td><td>#432200 on #EE9427</td><td>6.07 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected-glyph</td><td>dark</td><td>#2E1600 on #FFF3DF</td><td>15.55 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-offline-end</td><td>dark</td><td>#FFFFFF on #5E0A1A</td><td>13.69 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-offline-end-secondary</td><td>dark</td><td>#FFEDEF on #5E0A1A</td><td>12.13 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-offline-glyph</td><td>dark</td><td>#7A0F21 on #FFD3DA</td><td>8.12 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>scene-text</td><td>dark</td><td>#FFFFFF on #0B4636</td><td>10.80 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>scene-secondary</td><td>dark</td><td>#BFDCD0 on #0B4636</td><td>7.39 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>scene-number</td><td>dark</td><td>#D4FF63 on #1D4A2C</td><td>8.84 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle</td><td>dark</td><td>#FFFFFF on #1A2E26</td><td>14.36 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle-secondary</td><td>dark</td><td>#A3BFB3 on #1A2E26</td><td>7.29 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle-node</td><td>dark</td><td>#FFFFFF on #294539</td><td>10.48 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-idle-button</td><td>dark</td><td>#06382C on #E6F5EA</td><td>11.56 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle-button-edge</td><td>dark</td><td>#E6F5EA on #1A2E26</td><td>12.73 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-connected</td><td>dark</td><td>#FFFFFF on #0A6A4E</td><td>6.59 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-connected-secondary</td><td>dark</td><td>#D6F0E2 on #0A6A4E</td><td>5.47 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-connected-node</td><td>dark</td><td>#FFFFFF on #0B4A39</td><td>10.23 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-connected-button</td><td>dark</td><td>#FFFFFF on #04352A</td><td>13.57 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected</td><td>dark</td><td>#2E1600 on #FFD08A</td><td>11.89 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected-secondary</td><td>dark</td><td>#432200 on #FFD08A</td><td>9.98 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected-node</td><td>dark</td><td>#2E1600 on #FFDDA8</td><td>13.13 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-unprotected-button</td><td>dark</td><td>#FFFFFF on #2E1600</td><td>17.06 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected-button-edge</td><td>dark</td><td>#2E1600 on #FFD08A</td><td>11.89 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-offline</td><td>dark</td><td>#FFFFFF on #B9253B</td><td>6.19 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-offline-secondary</td><td>dark</td><td>#FFEDEF on #B9253B</td><td>5.49 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-offline-node</td><td>dark</td><td>#FFFFFF on #8E1529</td><td>9.17 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-offline-button</td><td>dark</td><td>#7A0F21 on #FFFFFF</td><td>10.95 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-offline-button-edge</td><td>dark</td><td>#FFFFFF on #B9253B</td><td>6.19 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>text-on-screen</td><td>light-hc</td><td>#00140E on #DCEBDD</td><td>15.34 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>secondary-on-screen</td><td>light-hc</td><td>#2C463C on #DCEBDD</td><td>8.28 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>accent-on-screen</td><td>light-hc</td><td>#034F40 on #DCEBDD</td><td>7.73 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>error-on-screen</td><td>light-hc</td><td>#8E0E22 on #DCEBDD</td><td>7.59 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>warning-on-screen</td><td>light-hc</td><td>#733600 on #DCEBDD</td><td>7.52 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>success-on-screen</td><td>light-hc</td><td>#0F5A1F on #DCEBDD</td><td>6.78 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>text-on-row</td><td>light-hc</td><td>#00140E on #FFFFFF</td><td>18.98 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>secondary-on-row</td><td>light-hc</td><td>#2C463C on #FFFFFF</td><td>10.25 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>accent-on-row</td><td>light-hc</td><td>#034F40 on #FFFFFF</td><td>9.56 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>error-on-row</td><td>light-hc</td><td>#8E0E22 on #FFFFFF</td><td>9.39 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>warning-on-row</td><td>light-hc</td><td>#733600 on #FFFFFF</td><td>9.31 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>success-on-row</td><td>light-hc</td><td>#0F5A1F on #FFFFFF</td><td>8.39 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>placeholder</td><td>light-hc</td><td>#3A574C on #FFFFFF</td><td>7.93 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>primary-button</td><td>light-hc</td><td>#FFFFFF on #034F40</td><td>9.56 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>initial-tile</td><td>light-hc</td><td>#021F18 on #D2F27A</td><td>13.80 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>error-soft</td><td>light-hc</td><td>#00140E on #F1E2E4</td><td>15.16 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>switch-knob</td><td>light-hc</td><td>#FFFFFF on #034F40</td><td>9.56 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>switch-edge</td><td>light-hc</td><td>#034F40 on #FFFFFF</td><td>9.56 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>field-edge</td><td>light-hc</td><td>#48665B on #FFFFFF</td><td>6.31 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-idle-end</td><td>light-hc</td><td>#0A2A21 on #F1F7F0</td><td>14.13 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle-end-secondary</td><td>light-hc</td><td>#0A2A21 on #F1F7F0</td><td>14.13 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle-glyph</td><td>light-hc</td><td>#1F5644 on #A9C8B4</td><td>4.69 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-connected-end</td><td>light-hc</td><td>#FFFFFF on #04352A</td><td>13.57 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-connected-end-secondary</td><td>light-hc</td><td>#FFFFFF on #04352A</td><td>13.57 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-connected-glyph</td><td>light-hc</td><td>#06382C on #DBFF78</td><td>11.55 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-unprotected-end</td><td>light-hc</td><td>#2E1600 on #EE9427</td><td>7.23 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected-end-secondary</td><td>light-hc</td><td>#2E1600 on #EE9427</td><td>7.23 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected-glyph</td><td>light-hc</td><td>#2E1600 on #FFF3DF</td><td>15.55 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-offline-end</td><td>light-hc</td><td>#FFFFFF on #5E0A1A</td><td>13.69 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-offline-end-secondary</td><td>light-hc</td><td>#FFFFFF on #5E0A1A</td><td>13.69 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-offline-glyph</td><td>light-hc</td><td>#7A0F21 on #FFD3DA</td><td>8.12 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>scene-text</td><td>light-hc</td><td>#FFFFFF on #0B4636</td><td>10.80 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>scene-secondary</td><td>light-hc</td><td>#BFDCD0 on #0B4636</td><td>7.39 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>scene-number</td><td>light-hc</td><td>#D4FF63 on #1D4A2C</td><td>8.84 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle</td><td>light-hc</td><td>#0A2A21 on #FFFFFF</td><td>15.37 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle-secondary</td><td>light-hc</td><td>#0A2A21 on #FFFFFF</td><td>15.37 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle-node</td><td>light-hc</td><td>#0A2A21 on #E2EDE3</td><td>12.78 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-idle-button</td><td>light-hc</td><td>#FFFFFF on #06382C</td><td>13.05 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle-button-edge</td><td>light-hc</td><td>#06382C on #FFFFFF</td><td>13.05 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-connected</td><td>light-hc</td><td>#FFFFFF on #0A6A4E</td><td>6.59 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-connected-secondary</td><td>light-hc</td><td>#FFFFFF on #0A6A4E</td><td>6.59 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-connected-node</td><td>light-hc</td><td>#FFFFFF on #0B4A39</td><td>10.23 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-connected-button</td><td>light-hc</td><td>#04352A on #FFFFFF</td><td>13.57 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected</td><td>light-hc</td><td>#2E1600 on #FFD08A</td><td>11.89 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected-secondary</td><td>light-hc</td><td>#2E1600 on #FFD08A</td><td>11.89 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected-node</td><td>light-hc</td><td>#2E1600 on #FFDDA8</td><td>13.13 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-unprotected-button</td><td>light-hc</td><td>#FFFFFF on #2E1600</td><td>17.06 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected-button-edge</td><td>light-hc</td><td>#2E1600 on #FFD08A</td><td>11.89 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-offline</td><td>light-hc</td><td>#FFFFFF on #B9253B</td><td>6.19 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-offline-secondary</td><td>light-hc</td><td>#FFFFFF on #B9253B</td><td>6.19 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-offline-node</td><td>light-hc</td><td>#FFFFFF on #8E1529</td><td>9.17 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-offline-button</td><td>light-hc</td><td>#7A0F21 on #FFFFFF</td><td>10.95 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-offline-button-edge</td><td>light-hc</td><td>#FFFFFF on #B9253B</td><td>6.19 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>text-on-screen</td><td>dark-hc</td><td>#FFFFFF on #000000</td><td>21.00 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>secondary-on-screen</td><td>dark-hc</td><td>#CFE6DC on #000000</td><td>16.01 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>accent-on-screen</td><td>dark-hc</td><td>#DCFF85 on #000000</td><td>18.69 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>error-on-screen</td><td>dark-hc</td><td>#FFB0B8 on #000000</td><td>12.15 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>warning-on-screen</td><td>dark-hc</td><td>#FFB673 on #000000</td><td>12.19 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>success-on-screen</td><td>dark-hc</td><td>#DCFF85 on #000000</td><td>18.69 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>text-on-row</td><td>dark-hc</td><td>#FFFFFF on #143229</td><td>13.83 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>secondary-on-row</td><td>dark-hc</td><td>#CFE6DC on #143229</td><td>10.54 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>accent-on-row</td><td>dark-hc</td><td>#DCFF85 on #143229</td><td>12.31 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>error-on-row</td><td>dark-hc</td><td>#FFB0B8 on #143229</td><td>8.01 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>warning-on-row</td><td>dark-hc</td><td>#FFB673 on #143229</td><td>8.03 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>success-on-row</td><td>dark-hc</td><td>#DCFF85 on #143229</td><td>12.31 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>placeholder</td><td>dark-hc</td><td>#BBD6CA on #143229</td><td>8.95 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>primary-button</td><td>dark-hc</td><td>#021F18 on #DCFF85</td><td>15.42 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>initial-tile</td><td>dark-hc</td><td>#E6FFA8 on #1E4A3C</td><td>9.16 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>error-soft</td><td>dark-hc</td><td>#FFFFFF on #434B46</td><td>8.98 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>switch-knob</td><td>dark-hc</td><td>#FFFFFF on #2F8A4F</td><td>4.31 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>switch-edge</td><td>dark-hc</td><td>#2F8A4F on #143229</td><td>3.21 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>field-edge</td><td>dark-hc</td><td>#9CC0B2 on #143229</td><td>6.98 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-idle-end</td><td>dark-hc</td><td>#FFFFFF on #101E18</td><td>17.20 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle-end-secondary</td><td>dark-hc</td><td>#FFFFFF on #101E18</td><td>17.20 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle-glyph</td><td>dark-hc</td><td>#DDF3E5 on #406856</td><td>5.41 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-connected-end</td><td>dark-hc</td><td>#FFFFFF on #04352A</td><td>13.57 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-connected-end-secondary</td><td>dark-hc</td><td>#FFFFFF on #04352A</td><td>13.57 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-connected-glyph</td><td>dark-hc</td><td>#06382C on #DBFF78</td><td>11.55 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-unprotected-end</td><td>dark-hc</td><td>#2E1600 on #EE9427</td><td>7.23 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected-end-secondary</td><td>dark-hc</td><td>#2E1600 on #EE9427</td><td>7.23 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected-glyph</td><td>dark-hc</td><td>#2E1600 on #FFF3DF</td><td>15.55 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-offline-end</td><td>dark-hc</td><td>#FFFFFF on #5E0A1A</td><td>13.69 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-offline-end-secondary</td><td>dark-hc</td><td>#FFFFFF on #5E0A1A</td><td>13.69 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-offline-glyph</td><td>dark-hc</td><td>#7A0F21 on #FFD3DA</td><td>8.12 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>scene-text</td><td>dark-hc</td><td>#FFFFFF on #0B4636</td><td>10.80 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>scene-secondary</td><td>dark-hc</td><td>#BFDCD0 on #0B4636</td><td>7.39 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>scene-number</td><td>dark-hc</td><td>#D4FF63 on #1D4A2C</td><td>8.84 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle</td><td>dark-hc</td><td>#FFFFFF on #1A2E26</td><td>14.36 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle-secondary</td><td>dark-hc</td><td>#FFFFFF on #1A2E26</td><td>14.36 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle-node</td><td>dark-hc</td><td>#FFFFFF on #294539</td><td>10.48 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-idle-button</td><td>dark-hc</td><td>#06382C on #E6F5EA</td><td>11.56 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-idle-button-edge</td><td>dark-hc</td><td>#E6F5EA on #1A2E26</td><td>12.73 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-connected</td><td>dark-hc</td><td>#FFFFFF on #0A6A4E</td><td>6.59 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-connected-secondary</td><td>dark-hc</td><td>#FFFFFF on #0A6A4E</td><td>6.59 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-connected-node</td><td>dark-hc</td><td>#FFFFFF on #0B4A39</td><td>10.23 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-connected-button</td><td>dark-hc</td><td>#04352A on #FFFFFF</td><td>13.57 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected</td><td>dark-hc</td><td>#2E1600 on #FFD08A</td><td>11.89 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected-secondary</td><td>dark-hc</td><td>#2E1600 on #FFD08A</td><td>11.89 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected-node</td><td>dark-hc</td><td>#2E1600 on #FFDDA8</td><td>13.13 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-unprotected-button</td><td>dark-hc</td><td>#FFFFFF on #2E1600</td><td>17.06 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-unprotected-button-edge</td><td>dark-hc</td><td>#2E1600 on #FFD08A</td><td>11.89 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-offline</td><td>dark-hc</td><td>#FFFFFF on #B9253B</td><td>6.19 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-offline-secondary</td><td>dark-hc</td><td>#FFFFFF on #B9253B</td><td>6.19 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-offline-node</td><td>dark-hc</td><td>#FFFFFF on #8E1529</td><td>9.17 : 1</td><td>3.0</td><td>ok</td></tr>
+<tr><td>card-offline-button</td><td>dark-hc</td><td>#7A0F21 on #FFFFFF</td><td>10.95 : 1</td><td>4.5</td><td>ok</td></tr>
+<tr><td>card-offline-button-edge</td><td>dark-hc</td><td>#FFFFFF on #B9253B</td><td>6.19 : 1</td><td>3.0</td><td>ok</td></tr>
+</table>
+<h2>Roles mapped onto the palette</h2>
+<table><tr><th>Token</th><th>Value</th></tr>
+<tr><td>primary</td><td>{colors.light.app-accent}</td></tr>
+<tr><td>on-primary</td><td>{colors.light.app-prominent-label}</td></tr>
+<tr><td>primary-container</td><td>{colors.light.app-accent-background}</td></tr>
+<tr><td>on-primary-container</td><td>{colors.light.app-accent-label}</td></tr>
+<tr><td>background</td><td>{colors.light.app-grouped-background}</td></tr>
+<tr><td>surface</td><td>{colors.light.app-grouped-background}</td></tr>
+<tr><td>surface-container</td><td>{colors.light.app-grouped-background-secondary}</td></tr>
+<tr><td>surface-container-lowest</td><td>{colors.light.app-grouped-background-secondary}</td></tr>
+<tr><td>surface-container-low</td><td>{colors.light.app-grouped-background-secondary}</td></tr>
+<tr><td>on-surface</td><td>{colors.light.app-label}</td></tr>
+<tr><td>on-surface-variant</td><td>{colors.light.app-label-secondary}</td></tr>
+<tr><td>error</td><td>{colors.light.app-error}</td></tr>
+<tr><td>on-error</td><td>{colors.light.app-prominent-label}</td></tr>
+<tr><td>success</td><td>{colors.light.app-success}</td></tr>
+<tr><td>warning</td><td>{colors.light.app-warning}</td></tr>
+<tr><td>outline</td><td>{colors.light.app-separator-opaque}</td></tr>
+<tr><td>outline-variant</td><td>{colors.light.app-separator}</td></tr>
+</table>
+<h2>Shape</h2>
+<table><tr><th>Token</th><th>Value</th></tr>
+<tr><td>cornerRadiusM</td><td>12px</td></tr>
+<tr><td>cornerRadiusL</td><td>16px</td></tr>
+<tr><td>cornerRadiusXL</td><td>24px</td></tr>
+<tr><td>cornerRadiusXXL</td><td>32px</td></tr>
+</table>
+<h2>Spacing</h2>
+<table><tr><th>Token</th><th>Value</th></tr>
+<tr><td>spacingXXXS</td><td>4px</td></tr>
+<tr><td>spacingXXS</td><td>8px</td></tr>
+<tr><td>spacingXS</td><td>12px</td></tr>
+<tr><td>spacingS</td><td>16px</td></tr>
+<tr><td>spacingM</td><td>24px</td></tr>
+<tr><td>spacingL</td><td>32px</td></tr>
+</table>
+<h2>App icon</h2>
+<p><img src="icon/app-icon.svg" alt="app-icon" width="160" height="160" style="border-radius: 36px"> <img src="icon/app-icon-dark.svg" alt="app-icon-dark" width="160" height="160" style="border-radius: 36px"></p>
+<p>Generated from PALETTE.md. Text sizes follow the Text size control in the gallery above; nothing here is a measure to copy.</p>
+</section>
+<!-- /pd:generated -->
+
+<!-- THE PRODUCT'S COMPONENTS. Each is defined here once per platform, in that platform's own composition, with its
+     parameters in braces; a screen places one with data-use. data-sample fills the live preview in Components view;
+     data-level (atom|molecule|organism), data-use-when and data-avoid-when go to COMPONENTS.md. -->
+<!-- THE SCREENS: one template per screen and platform. A screen is composed, not drawn: the product's components
+     with data-use, and the platform's standard ones. Every element names the native component to build it with. -->
+
+<!-- fb:start -->
+<!-- Componentes del producto. Solo lo que se repite con otros datos: el túnel, el estado con su línea, la
+     tarjeta, el Perfil de una lista, la red de Bajo demanda y la baldosa del widget. Secciones, menús, avisos y diálogos son del sistema y van en
+     cada pantalla. -->
+<template data-component="status-connect" data-platform="ios ipados macos tvos" data-level="molecule" data-sample="tone:idle state:st.off line:ln.off" data-use-when="Decir cómo está la conexión: los arcos del icono, el estado en palabras y la línea que lo explica. En una fila, una puerta o un widget mediano van solo los arcos, junto al nombre" data-avoid-when="Como adorno, sin un estado que contar; en la barra de menús del Mac, donde va un SF Symbol">
+<span class="fb-connect" data-native="VStack"><span class="fb-tunnel fb-tone {tone}" data-native="Canvas" aria-hidden="true"><svg viewBox="-6 10 112 76"><path class="a a1" d="M10 86V54A40 40 0 0 1 90 54V86Z"/><path class="a a2" d="M20 86V54A30 30 0 0 1 80 54V86Z"/><path class="a a3" d="M30 86V54A20 20 0 0 1 70 54V86Z"/><path class="a a4" d="M39.5 86V54A10.5 10.5 0 0 1 60.5 54V86Z"/><path class="b a1" d="M13.5 86V54A36.5 36.5 0 0 1 86.5 54V86"/><path class="b a2" d="M23.5 86V54A26.5 26.5 0 0 1 76.5 54V86"/><path class="b a3" d="M33.5 86V54A16.5 16.5 0 0 1 66.5 54V86"/><path class="b door" d="M39.5 86V54A10.5 10.5 0 0 1 60.5 54V86Z"/><g class="glyph open"><path d="M46.5 61v-3a3.5 3.5 0 0 1 7 0"/><rect x="44.5" y="61" width="11" height="9" rx="2.2"/></g><g class="glyph shut"><path d="M46.5 61v-3a3.5 3.5 0 0 1 7 0v3"/><rect x="44.5" y="61" width="11" height="9" rx="2.2"/></g><g class="glyph fall"><path d="M50 56v8M50 69.5v.1"/></g><g class="glyph stop"><path d="M46 58l8 8M54 58l-8 8"/></g></svg></span>
+<span class="fb-status" data-if="{state?}" data-native="VStack" data-status="live"><strong class="fb-status-title" data-t="{state?}"></strong><span class="fb-status-line" data-if="{line?}" data-t="{line?}"></span></span></span>
+</template>
+<template data-component="status-card" data-platform="ios ipados" data-level="organism" data-sample="tone:idle state:st.off line:ln.off action:a.connect go:profiles next:connected off:false" data-use-when="El Perfil de la pantalla: decir si protege, con su botón" data-avoid-when="Más de una vez por pantalla">
+<section class="fb-card fb-tone {tone}" data-native="VStack">
+<span data-use="status-connect" data-with="tone:{tone} state:{state} line:{line}"></span>
+<button class="ios-btn large fb-card-btn" data-native="Button(.borderedProminent)" data-prominence="primary" data-go="{go}" data-go-state="{next}" aria-disabled="{off}" data-t="{action}"></button>
+</section>
+</template>
+<template data-component="status-card" data-platform="macos" data-level="organism" data-sample="tone:idle state:st.off line:ln.off action:a.connect go:profiles next:connected off:false" data-use-when="El Perfil de la pantalla: decir si protege, con su botón" data-avoid-when="Más de una vez por pantalla">
+<section class="fb-card fb-tone {tone}" data-native="VStack">
+<span data-use="status-connect" data-with="tone:{tone} state:{state} line:{line}"></span>
+<button class="mac-btn large fb-card-btn" data-native="Button(.borderedProminent)" data-prominence="primary" data-go="{go}" data-go-state="{next}" aria-disabled="{off}" data-t="{action}"></button>
+</section>
+</template>
+<template data-component="status-card" data-platform="tvos" data-level="organism" data-sample="tone:idle state:st.off line:ln.off action:a.connect go:profiles next:connected off:false" data-use-when="El Perfil de la pantalla: decir si protege, con su botón" data-avoid-when="Más de una vez por pantalla">
+<section class="fb-card fb-tone {tone}" data-native="VStack">
+<span data-use="status-connect" data-with="tone:{tone} state:{state} line:{line}"></span>
+<button class="tv-btn fb-card-btn" data-focused data-native="Button(.borderedProminent)" data-prominence="primary" data-go="{go}" data-go-state="{next}" aria-disabled="{off}" data-t="{action}"></button>
+</section>
+</template>
+<template data-component="state-message" data-platform="ios ipados" data-level="molecule" data-sample="icon:lock title:cf.locked.t text:cf.locked.p action:cf.unlock go:configuration next:reading" data-use-when="Una pantalla o una zona sin contenido que enseñar: vacía, bloqueada, sin permiso, con un fallo o sin red" data-avoid-when="Un aviso dentro de una pantalla con contenido (DSBanner), una espera (ProgressView) o el estado del Perfil (status-card)">
+<div class="ios-empty" data-native="ContentUnavailableView"><i data-if="{icon?}" data-icon="{icon?}"></i><span data-if="{tone?}" data-use="status-connect" data-with="tone:{tone?}"></span>
+<h3 data-t="{title}"></h3>
+<p data-t="{text}"></p>
+<button class="ios-btn prominent large" data-if="{action?}" data-native="Button(.borderedProminent)" data-prominence="primary" data-go="{go?}" data-go-state="{next?}" data-t="{action?}"></button>
+<button class="ios-btn large" data-if="{second?}" data-native="Button(.bordered)" data-go="{second-go?}" data-go-state="{second-next?}" data-t="{second?}"></button></div>
+</template>
+<template data-component="state-message" data-platform="macos" data-level="molecule" data-sample="icon:lock title:cf.locked.t text:cf.locked.p action:cf.unlock go:configuration next:reading" data-use-when="Una pantalla o una zona sin contenido que enseñar: vacía, bloqueada, sin permiso, con un fallo o sin red" data-avoid-when="Un aviso dentro de una pantalla con contenido (DSBanner), una espera (ProgressView) o el estado del Perfil (status-card)">
+<div class="mac-empty" data-native="ContentUnavailableView"><i data-if="{icon?}" data-icon="{icon?}"></i><span data-if="{tone?}" data-use="status-connect" data-with="tone:{tone?}"></span>
+<h3 data-t="{title}"></h3>
+<p data-t="{text}"></p>
+<button class="mac-btn primary large" data-if="{action?}" data-native="Button(.borderedProminent)" data-prominence="primary" data-go="{go?}" data-go-state="{next?}" data-t="{action?}"></button></div>
+</template>
+<template data-component="state-message" data-platform="tvos" data-level="molecule" data-sample="icon:lock title:cf.locked.t text:cf.locked.p action:cf.unlock go:configuration next:reading" data-use-when="Una pantalla o una zona sin contenido que enseñar: vacía, bloqueada, sin permiso, con un fallo o sin red" data-avoid-when="Un aviso dentro de una pantalla con contenido (DSBanner), una espera (ProgressView) o el estado del Perfil (status-card)">
+<div class="tv-empty" data-native="ContentUnavailableView"><i data-if="{icon?}" data-icon="{icon?}"></i><span data-if="{tone?}" data-use="status-connect" data-with="tone:{tone?}"></span>
+<h3 data-t="{title}"></h3>
+<p data-t="{text}"></p>
+<button class="tv-btn prominent" data-if="{action?}" data-focused data-native="Button(.borderedProminent)" data-prominence="primary" data-go="{go?}" data-go-state="{next?}" data-t="{action?}"></button></div>
+</template>
+<template data-component="profile-row" data-platform="ios ipados macos tvos" data-level="molecule" data-sample="tone:connected name:p.casa info:st.on" data-use-when="Un Perfil en una lista estrecha: la barra lateral del iPad y del Mac, y la lista del Apple TV" data-avoid-when="En el iPhone, donde va profile-door; el menú de la barra de menús, que es del sistema; un widget">
+<span class="fb-profile" data-native="HStack"><span data-use="status-connect" data-with="tone:{tone}"></span><span class="fb-profile-text"><strong data-t="{name}"></strong><small data-t="{info}"></small></span></span>
+</template>
+<template data-component="profile-door" data-platform="ios ipados" data-level="organism" data-sample="name:p.ofi info:proto.ov label:c.ofi" data-use-when="Cada uno de los otros Perfiles en el iPhone: se abre al tocarlo y se conecta con su botón" data-avoid-when="El Perfil que ocupa la pantalla; una barra lateral, donde va profile-row">
+<div class="fb-door" data-native="VStack"><button class="fb-door-main" data-native="NavigationLink › navigationTransition(.zoom)" data-go="profile" data-go-state="disconnected"><span data-use="status-connect" data-with="tone:idle"></span><strong data-t="{name}"></strong><small data-t="{info}"></small></button><button class="fb-pill" data-native="Button" data-go="profiles" data-go-state="connected" data-t-attr="aria-label:{label}"><span data-t="a.connect"></span></button></div>
+</template>
+<template data-component="network-row" data-platform="ios ipados macos" data-level="molecule" data-sample="icon:wifi name:od.wifi on:true" data-use-when="Una red de Bajo demanda: la ficha entera se toca y se ve encendida o apagada" data-avoid-when="Un ajuste que no sea una red">
+<button class="onoff" role="switch" data-native="ToggleStyle (la ficha entera es el interruptor)" data-t-attr="aria-label:{name}" aria-checked="{on}"><span class="onoff-top"><i data-icon="{icon}"></i><span class="onoff-button"><i data-icon="power"></i></span></span><span class="onoff-text"><strong data-t="{name}"></strong><small class="when-on" data-t="od.on"></small><small class="when-off" data-t="od.off"></small></span></button>
+</template>
+<template data-component="on-demand" data-platform="ios ipados" data-level="organism" data-sample="on:true" data-use-when="Elegir en qué redes se conecta solo un Perfil, debajo de su estado" data-avoid-when="El Apple TV, que no tiene Bajo demanda; una red suelta, que es network-row">
+<section data-native="VStack"><h2 class="fb-head" data-native="Text(.title3)" data-t="od.title"></h2>
+<div class="onoff-group" data-native="Grid"><div data-use="network-row" data-with="icon:wifi name:od.wifi on:{on}"></div><div data-use="network-row" data-with="icon:cellular name:od.cell on:false"></div></div>
+<p class="fb-foot" data-native="Text(.footnote)" data-t="od.foot"></p></section>
+</template>
+<template data-component="on-demand" data-platform="macos" data-level="organism" data-sample="on:true" data-use-when="Elegir en qué redes se conecta solo un Perfil, debajo de su estado" data-avoid-when="El Apple TV, que no tiene Bajo demanda; una red suelta, que es network-row">
+<div class="fb-stack" data-native="VStack"><h3 class="mt-headline secondary" data-native="Section › header" data-t="od.title"></h3>
+<div class="onoff-group" data-native="Grid"><div data-use="network-row" data-with="icon:wifi name:od.wifi on:{on}"></div><div data-use="network-row" data-with="icon:ethernet name:od.eth on:false"></div></div>
+<p class="mt-subheadline secondary" data-native="Section › footer" data-t="od.foot"></p></div>
+</template>
+<template data-component="file-line" data-platform="ios ipados" data-level="molecule" data-sample="icon:doc name:im.file kind:proto.wg" data-use-when="Decir de qué fichero o código sale el Perfil que se añade" data-avoid-when="Un Perfil ya guardado, que es profile-row">
+<div class="ios-row has-icon" data-native="HStack"><span class="ios-row-icon"><i data-icon="{icon}"></i></span><span class="ios-row-body"><span data-t="{name}"></span><small data-if="{kind?}" data-t="{kind?}"></small></span></div>
+</template>
+<template data-component="file-line" data-platform="macos" data-level="molecule" data-sample="icon:doc name:im.file kind:proto.wg" data-use-when="Decir de qué fichero o código sale el Perfil que se añade" data-avoid-when="Un Perfil ya guardado, que es profile-row">
+<div class="mac-group-row" data-native="HStack"><span class="fb-line"><i data-icon="{icon}"></i><span data-t="{name}"></span></span><span class="secondary" data-if="{kind?}" data-t="{kind?}"></span></div>
+</template>
+<template data-component="file-line" data-platform="tvos" data-level="molecule" data-sample="icon:doc name:im.file" data-use-when="Decir de qué fichero o código sale el Perfil que se añade" data-avoid-when="Un Perfil ya guardado, que es profile-row">
+<p class="fb-tv-file secondary" data-native="HStack"><i data-icon="{icon}"></i><span data-t="{name}"></span></p>
+</template>
+<template data-component="wait-message" data-platform="tvos" data-level="molecule" data-sample="title:tv.receiving text:im.file" data-use-when="Una espera que ocupa la pantalla y se puede cancelar" data-avoid-when="Una pantalla sin contenido o con un fallo, que es state-message; una espera dentro de un botón">
+<div class="tv-empty" data-native="VStack"><span class="fb-tv-spinner" aria-hidden="true" data-native="ProgressView"></span><h3 data-t="{title}" role="status"></h3><p data-t="{text}"></p><button class="tv-btn" data-focused data-native="Button(role: .cancel)" data-dismiss data-t="a.cancel"></button></div>
+</template>
+<template data-component="numbered-step" data-platform="tvos" data-level="atom" data-sample="n:1 text:tv.s1" data-use-when="Cada paso de unas instrucciones con orden" data-avoid-when="Una lista sin orden">
+<li class="fb-tv-step" data-native="HStack"><span class="fb-tv-n" aria-hidden="true">{n}</span><span data-t="{text}"></span></li>
+</template>
+<template data-component="widget-tile" data-platform="ios ipados" data-level="molecule" data-sample="tone:idle name:p.ofi info:a.connect next:connecting" data-use-when="Un Perfil del widget mediano: la baldosa entera es el botón" data-avoid-when="Dentro de la app: ahí van profile-door y profile-row, que abren el Perfil; aquí un toque conecta">
+<button class="fb-w-tile {tone}" data-native="Button(intent:)" data-go="widget-list" data-go-state="{next}"><span data-use="status-connect" data-with="tone:{tone}"></span><strong data-t="{name}"></strong><small data-t="{info}"></small></button>
+</template>
+<!-- Pantallas -->
+<template data-screen="profiles" data-platform="ios ipados" data-class="grouped">
+<div class="fb-fill fb-full" data-max-width="699" data-native="NavigationStack">
+<header class="ios-nav" data-native="NavigationStack › toolbar" data-bar="toolbar" data-bar-max="3"><div class="ios-nav-row"><span class="ios-nav-side"><button class="ios-bar-btn icon" data-not-state="empty" data-native="NavigationLink en ToolbarItem(.topBarLeading)" data-bar-item data-go="profile" data-go-state="disconnected" data-t-attr="aria-label:a.info"><i data-icon="info"></i></button></span><span class="ios-nav-side trailing"><button class="ios-bar-btn icon" data-native="Menu en ToolbarItem(.primaryAction)" data-bar-item data-go="profiles" data-go-state="adding" data-t-attr="aria-label:add"><i data-icon="add"></i></button></span></div><h1 class="ios-large-title" data-state="empty" data-t="profiles.title" data-native="navigationTitle"></h1></header>
+<div class="ios-scroll" data-not-state="empty" data-native="ScrollView"><div class="fb-page">
+<div class="fb-stage"><div data-use="status-card" data-with="tone:idle state:st.off line:ln.off action:a.connect go:profiles next:connected off:false" data-state="several one adding"></div>
+<div data-use="status-card" data-with="tone:connected state:st.on line:ln.on action:a.disconnect go:profiles next:several off:false" data-state="connected"></div>
+<div data-use="status-card" data-with="tone:unprotected state:st.down line:ln.down action:a.again go:profiles next:connected off:false" data-state="down"></div>
+<div data-use="status-card" data-with="tone:offline state:st.blocked line:ln.blocked action:a.disconnect go:profiles next:several off:false" data-state="blocked"></div>
+</div>
+<section class="fb-body" data-not-state="one" data-native="VStack"><h2 class="fb-head" data-native="Text(.title3)" data-t="p.others"></h2><div class="fb-grid" data-native="LazyVGrid"><div data-use="profile-door" data-with="name:p.ofi info:proto.ov label:c.ofi"></div><div data-use="profile-door" data-with="name:p.viaje info:proto.wg label:c.viaje"></div></div></section></div></div>
+<div class="ios-scroll" data-state="empty" data-native="ScrollView"><div data-use="state-message" data-with="tone:idle title:empty.t text:empty.ios action:add.file go:import next:suggested second:add.qr second-go:scan-qr second-next:scanning" data-state="empty"></div></div>
+<div class="ios-menu fb-add-menu" data-state="adding" data-native="Menu" data-presentation="menu" data-dismiss-by="tocar fuera"><button class="ios-menu-item" data-native="Button en Menu" data-go="import" data-go-state="suggested"><i data-icon="folder"></i><span data-t="add.file"></span></button><button class="ios-menu-item" data-native="Button en Menu" data-go="scan-qr" data-go-state="scanning"><i data-icon="qr"></i><span data-t="add.qr"></span></button></div></div>
+<div class="ios-split" data-min-width="700" data-native="NavigationSplitView">
+<aside class="ios-sidebar" data-min-width="700" data-native="NavigationSplitView › sidebar">
+<header class="ios-nav" data-native="toolbar" data-bar="toolbar" data-bar-max="3"><div class="ios-nav-row"><span class="ios-nav-side"></span><span class="ios-nav-side trailing"></span></div><h1 class="ios-large-title" data-t="profiles.title" data-native="navigationTitle"></h1></header>
+<div class="ios-section"><button class="ios-row selected" data-native="List(.sidebar) › fila" data-not-state="empty" data-go="profile" data-go-state="disconnected"><span data-use="profile-row" data-with="tone:idle name:p.casa info:st.off" data-state="several one adding drop"></span><span data-use="profile-row" data-with="tone:connected name:p.casa info:st.on" data-state="connected"></span><span data-use="profile-row" data-with="tone:unprotected name:p.casa info:st.down" data-state="down"></span><span data-use="profile-row" data-with="tone:offline name:p.casa info:st.blocked" data-state="blocked"></span></button>
+<button class="ios-row" data-native="List(.sidebar) › fila" data-not-state="one empty" data-go="profile" data-go-state="disconnected"><span data-use="profile-row" data-with="tone:idle name:p.ofi info:proto.ov"></span></button>
+<button class="ios-row" data-native="List(.sidebar) › fila" data-not-state="one empty" data-go="profile" data-go-state="disconnected"><span data-use="profile-row" data-with="tone:idle name:p.viaje info:proto.wg"></span></button></div></aside>
+<main class="ios-column fb-full" data-native="NavigationSplitView › detail"><header class="ios-nav" data-native="toolbar" data-bar="toolbar" data-bar-max="3" data-not-state="empty"><div class="ios-nav-row"><span class="ios-nav-side"></span><h2 class="ios-nav-title" data-t="p.casa" data-native="navigationTitle(.inline)"></h2><span class="ios-nav-side trailing"><button class="ios-bar-btn icon" data-native="Menu en ToolbarItem(.primaryAction)" data-bar-item data-go="profiles" data-go-state="adding" data-t-attr="aria-label:add"><i data-icon="add"></i></button></span></div></header>
+<div class="ios-scroll" data-not-state="empty" data-native="ScrollView"><div class="fb-page"><div class="fb-stage"><div data-use="status-card" data-with="tone:idle state:st.off line:ln.off action:a.connect go:profiles next:connected off:false" data-state="several one adding"></div>
+<div data-use="status-card" data-with="tone:connected state:st.on line:ln.on action:a.disconnect go:profiles next:several off:false" data-state="connected"></div>
+<div data-use="status-card" data-with="tone:unprotected state:st.down line:ln.down action:a.again go:profiles next:connected off:false" data-state="down"></div>
+<div data-use="status-card" data-with="tone:offline state:st.blocked line:ln.blocked action:a.disconnect go:profiles next:several off:false" data-state="blocked"></div></div>
+<div class="fb-body" data-native="VStack">
+<div data-use="on-demand" data-with="on:true" data-state="connected blocked"></div><div data-use="on-demand" data-with="on:false" data-not-state="connected blocked"></div>
+<section class="ios-section" data-native="Section"><div class="ios-rows"><button class="ios-row action has-icon" data-native="Button" data-go="configuration" data-go-state="locked"><span class="ios-row-icon"><i data-icon="lock"></i></span><span class="ios-row-body"><span data-t="cfg.open"></span></span></button><button class="ios-row destructive has-icon" data-native="Button(role: .destructive)" data-role="destructive" data-confirm="alert" data-go="delete"><span class="ios-row-icon"><i data-icon="trash"></i></span><span class="ios-row-body"><span data-t="del.open"></span></span></button></div></section>
+</div></div></div>
+<div class="ios-scroll" data-state="empty" data-native="ScrollView"><div data-use="state-message" data-with="tone:idle title:empty.t text:empty.ios action:add.file go:import next:suggested second:add.qr second-go:scan-qr second-next:scanning" data-state="empty"></div></div></main>
+<div class="ios-menu fb-add-menu wide" data-state="adding" data-native="Menu" data-presentation="menu" data-dismiss-by="tocar fuera"><button class="ios-menu-item" data-native="Button en Menu" data-go="import" data-go-state="suggested"><i data-icon="folder"></i><span data-t="add.file"></span></button><button class="ios-menu-item" data-native="Button en Menu" data-go="scan-qr" data-go-state="scanning"><i data-icon="qr"></i><span data-t="add.qr"></span></button></div></div>
+</template>
+<template data-screen="profile" data-platform="ios ipados" data-class="grouped">
+<div class="ios-split" data-native="NavigationSplitView">
+<aside class="ios-sidebar" data-min-width="700" data-native="NavigationSplitView › sidebar">
+<header class="ios-nav" data-native="toolbar" data-bar="toolbar" data-bar-max="3"><div class="ios-nav-row"><span class="ios-nav-side"></span><span class="ios-nav-side trailing"></span></div><h1 class="ios-large-title" data-t="profiles.title" data-native="navigationTitle"></h1></header>
+<div class="ios-section"><button class="ios-row selected" data-native="List(.sidebar) › fila" data-go="profile" data-go-state="disconnected"><span data-use="profile-row" data-with="tone:idle name:p.casa info:st.off" data-state="disconnected paused failed"></span><span data-use="profile-row" data-with="tone:working name:p.casa info:st.connecting" data-state="connecting"></span><span data-use="profile-row" data-with="tone:connected name:p.casa info:st.on" data-state="connected"></span><span data-use="profile-row" data-with="tone:working name:p.casa info:st.stopping" data-state="disconnecting"></span><span data-use="profile-row" data-with="tone:unprotected name:p.casa info:st.down" data-state="down"></span><span data-use="profile-row" data-with="tone:offline name:p.casa info:st.blocked" data-state="blocked"></span></button>
+<button class="ios-row" data-native="List(.sidebar) › fila" data-go="profile" data-go-state="disconnected"><span data-use="profile-row" data-with="tone:idle name:p.ofi info:proto.ov"></span></button>
+<button class="ios-row" data-native="List(.sidebar) › fila" data-go="profile" data-go-state="disconnected"><span data-use="profile-row" data-with="tone:idle name:p.viaje info:proto.wg"></span></button></div></aside>
+<main class="ios-column fb-full" data-native="NavigationSplitView › detail"><header class="ios-nav" data-native="toolbar" data-bar="toolbar" data-bar-max="3"><div class="ios-nav-row"><span class="ios-nav-side"><button class="ios-bar-btn icon" data-max-width="699" data-native="back button (the system's)" data-bar-item data-go="profiles" data-t-attr="aria-label:a.back"><i data-icon="back" data-directional></i></button></span><h1 class="ios-nav-title" data-t="p.casa" data-native="navigationTitle(.inline)"></h1><span class="ios-nav-side trailing"><button data-min-width="700" class="ios-bar-btn icon" data-native="Menu en ToolbarItem(.primaryAction)" data-bar-item data-go="profiles" data-go-state="adding" data-t-attr="aria-label:add"><i data-icon="add"></i></button></span></div></header>
+<div class="ios-scroll" data-native="ScrollView"><div class="fb-page"><div class="fb-stage"><div data-use="status-card" data-with="tone:idle state:st.off line:ln.off action:a.connect go:profile next:connecting off:false" data-state="disconnected"></div>
+<div data-use="status-card" data-with="tone:working state:st.connecting line:ln.connecting action:a.cancel go:profile next:disconnected off:false" data-state="connecting"></div>
+<div data-use="status-card" data-with="tone:connected state:st.on line:ln.on action:a.disconnect go:profile next:disconnected off:false" data-state="connected"></div>
+<div data-use="status-card" data-with="tone:working state:st.stopping line:ln.stopping action:a.disconnect go:profile next:disconnected off:true" data-state="disconnecting"></div>
+<div data-use="status-card" data-with="tone:unprotected state:st.down line:ln.down action:a.again go:profile next:connecting off:false" data-state="down"></div>
+<div data-use="status-card" data-with="tone:offline state:st.blocked line:ln.blocked action:a.disconnect go:profile next:paused off:false" data-state="blocked"></div>
+<div data-use="status-card" data-with="tone:idle state:st.off line:ln.paused action:a.connect go:profile next:connecting off:false" data-state="paused"></div>
+<div data-use="status-card" data-with="tone:unprotected state:st.failed line:ln.failed action:a.retry go:profile next:connecting off:false" data-state="failed"></div></div>
+<div class="fb-body" data-native="VStack">
+<div data-use="on-demand" data-with="on:true" data-state="connected blocked paused"></div><div data-use="on-demand" data-with="on:false" data-not-state="connected blocked paused"></div>
+<section class="ios-section" data-native="Section"><div class="ios-rows"><button class="ios-row action has-icon" data-native="Button" data-go="configuration" data-go-state="locked"><span class="ios-row-icon"><i data-icon="lock"></i></span><span class="ios-row-body"><span data-t="cfg.open"></span></span></button><button class="ios-row destructive has-icon" data-native="Button(role: .destructive)" data-role="destructive" data-confirm="alert" data-go="delete"><span class="ios-row-icon"><i data-icon="trash"></i></span><span class="ios-row-body"><span data-t="del.open"></span></span></button></div></section>
+</div></div></div></main></div>
+</template>
+<template data-screen="import" data-platform="ios ipados" data-class="grouped" data-behind="profiles" data-behind-state="several" data-keyboard="suggested qr duplicate">
+<div class="ios-dim"></div>
+<section class="ios-sheet fb-form" data-native="sheet" data-presentation="sheet"><header class="ios-nav" data-native="NavigationStack › toolbar" data-bar="toolbar" data-bar-max="3"><div class="ios-nav-row"><span class="ios-nav-side"></span><h1 class="ios-nav-title" data-t="add" data-native="navigationTitle(.inline)"></h1><span class="ios-nav-side trailing"><button class="ios-bar-btn icon" data-native="ToolbarItem(.topBarTrailing) › Button(role: .cancel)" data-bar-item data-dismiss data-t-attr="aria-label:a.cancel"><i data-icon="close"></i></button></span></div></header>
+<div class="ios-scroll" data-native="Form"><section class="ios-section" data-native="Section"><div class="ios-rows"><div data-use="file-line" data-with="icon:doc name:im.file kind:proto.wg" data-not-state="qr"></div><div data-use="file-line" data-with="icon:qr name:im.qr kind:proto.wg" data-state="qr"></div></div></section>
+<section class="ios-section" data-native="Section"><div class="ios-rows"><label class="ios-row fb-field" data-native="LabeledContent"><span data-t="im.name"></span><input data-native="TextField" data-state="suggested saving" data-t-attr="value:im.v aria-label:im.name"><input data-native="TextField" data-state="duplicate" aria-invalid="true" data-t-attr="value:im.vdup aria-label:im.name"><input data-native="TextField" data-state="qr" data-t-attr="placeholder:im.empty aria-label:im.name"></label></div>
+<p class="ios-section-footer" data-native="Section › footer" data-not-state="duplicate" data-t="im.foot"></p><p class="ios-section-footer fb-error" data-native="Section › footer" data-state="duplicate" data-t="im.dup"></p></section></div>
+<div class="ios-dock" data-native="safeAreaInset(edge: .bottom)"><button class="ios-btn prominent large" data-state="suggested" data-native="Button(.borderedProminent)" data-prominence="primary" data-go="profiles" data-go-state="connected" data-t="im.save"></button><button class="ios-btn prominent large" data-state="qr duplicate" aria-disabled="true" data-native="Button(.borderedProminent)" data-t="im.save"></button><button class="ios-btn prominent large" data-state="saving" aria-disabled="true" data-native="Button(.borderedProminent)"><span class="ios-spinner" aria-hidden="true"></span><span data-t="im.saving"></span></button></div></section>
+</template>
+<template data-screen="import-error" data-platform="ios ipados" data-class="grouped" data-behind="profiles" data-behind-state="several">
+<div class="ios-dim"></div><section class="ios-alert" role="alertdialog" data-native="alert" data-presentation="alert"><h3 data-t="er.u.t" data-state="unknown"></h3><p data-t="er.u.p" data-state="unknown"></p><h3 data-t="er.i.t" data-state="incomplete"></h3><p data-t="er.i.p" data-state="incomplete"></p><h3 data-t="er.l.t" data-state="needs-login"></h3><p data-t="er.l.p" data-state="needs-login"></p><div class="ios-alert-actions"><button class="ios-btn" data-native="Button(role: .cancel)" data-dismiss data-t="a.cancel"></button><button class="ios-btn" data-native="Button" data-dismiss data-t="er.other"></button></div></section>
+</template>
+<template data-screen="scan-qr" data-platform="ios ipados" data-class="dark-canvas">
+<header class="ios-nav" data-native="NavigationStack › toolbar" data-bar="toolbar" data-bar-max="3"><div class="ios-nav-row"><span class="ios-nav-side"></span><h1 class="ios-nav-title" data-t="add.qr" data-native="navigationTitle(.inline)"></h1><span class="ios-nav-side trailing"><button class="ios-bar-btn icon" data-native="ToolbarItem(.topBarTrailing) › Button(role: .close)" data-bar-item data-dismiss data-t-attr="aria-label:a.close"><i data-icon="close"></i></button></span></div></header>
+<div class="ios-camera-stage live" data-state="scanning wrong" data-native="DataScannerViewController"><div class="ios-camera-subject" data-go="import" data-go-state="qr" data-state="scanning"><img src="icon/qr-ejemplo.svg" alt=""></div><div class="ios-camera-subject" data-state="wrong"><img class="found" src="icon/qr-otro.svg" alt=""></div><p class="ios-camera-hint" data-native="Text sobre glassEffect" data-t="qr.help" data-state="scanning"></p><p class="ios-camera-hint" data-native="Text sobre glassEffect" data-state="wrong" role="status"><i data-icon="warning"></i><span data-t="qr.wrong"></span></p></div>
+<div data-use="state-message" data-with="icon:camera title:qr.no.t text:qr.no.p action:qr.settings second:add.file second-go:import" data-state="no-camera"></div>
+</template>
+<template data-screen="configuration" data-platform="ios ipados" data-class="grouped" data-behind="profile" data-behind-state="disconnected" data-keyboard="editing invalid">
+<div class="ios-dim"></div>
+<section class="ios-sheet page" data-native="sheet" data-presentation="sheet"><header class="ios-nav" data-native="NavigationStack › toolbar" data-bar="toolbar" data-bar-max="3"><div class="ios-nav-row"><span class="ios-nav-side"><button class="ios-bar-btn icon" data-state="reading" data-native="ToolbarItem(.topBarLeading)" data-bar-item data-go="configuration" data-go-state="editing" data-t-attr="aria-label:cf.edit"><i data-icon="edit"></i></button><button class="ios-bar-btn icon" data-native="ToolbarItem(.cancellationAction)" data-bar-item data-state="editing invalid" data-go="configuration" data-go-state="discard" data-t-attr="aria-label:a.cancel"><i data-icon="close"></i></button><button class="ios-bar-btn icon" data-native="ToolbarItem(.cancellationAction)" data-bar-item data-state="discard" data-dismiss data-t-attr="aria-label:a.cancel"><i data-icon="close"></i></button></span><h1 class="ios-nav-title" data-t="cf.title" data-native="navigationTitle(.inline)"></h1><span class="ios-nav-side trailing"><button class="ios-bar-btn icon" data-native="ToolbarItem(.topBarTrailing) › Button(role: .close)" data-bar-item data-state="locked reading" data-dismiss data-t-attr="aria-label:a.close"><i data-icon="close"></i></button><button class="ios-bar-btn icon prominent" data-state="editing invalid discard" data-native="ToolbarItem(.confirmationAction)" data-bar-item data-prominence="primary" data-dismiss data-t-attr="aria-label:cf.save"><i data-icon="check"></i></button></span></div></header>
+<div class="ios-scroll" data-not-state="locked" data-native="ScrollView"><div class="ios-pad"><p class="fb-alert-line" role="alert" data-state="invalid" data-native="Label"><i data-icon="warning"></i><span data-t="cf.bad"></span></p><div class="fb-code t-subheadline" data-state="reading" data-native="Text(.monospaced)"><span data-t="cf.a"></span><span data-t="cf.l"></span></div>
+<div class="fb-code editing t-subheadline" data-state="editing discard" role="textbox" aria-multiline="true" tabindex="0" data-native="TextEditor" data-t-attr="aria-label:cf.text"><span data-t="cf.a"></span><span data-t="cf.l"></span></div>
+<div class="fb-code editing t-subheadline" data-state="invalid" role="textbox" aria-multiline="true" tabindex="0" data-native="TextEditor" data-t-attr="aria-label:cf.text"><span data-t="cf.a"></span><mark data-t="cf.lbad"></mark></div></div></div>
+<div class="ios-scroll" data-state="locked" data-native="ScrollView"><div data-use="state-message" data-with="icon:lock title:cf.locked.t text:cf.locked.p action:cf.unlock go:configuration next:reading"></div></div></section>
+<div class="ios-dim" data-state="discard"></div><section class="ios-alert" role="alertdialog" data-state="discard" data-native="alert" data-presentation="alert"><h3 data-t="dis.t"></h3><div class="ios-alert-actions"><button class="ios-btn" data-native="Button(role: .cancel)" data-dismiss data-t="a.cancel"></button><button class="ios-btn destructive" data-native="Button(role: .destructive)" data-role="destructive" data-confirm="esta misma alerta" data-dismiss data-t="dis.yes"></button></div></section>
+</template>
+<template data-screen="delete" data-platform="ios ipados" data-class="grouped" data-behind="profile" data-behind-state="disconnected">
+<div class="ios-dim"></div><section class="ios-alert" role="alertdialog" data-native="alert" data-presentation="alert"><h3 data-t="del.t"></h3><p data-t="del.p"></p><div class="ios-alert-actions"><button class="ios-btn" data-native="Button(role: .cancel)" data-dismiss data-t="a.cancel"></button><button class="ios-btn destructive" data-native="Button(role: .destructive)" data-role="destructive" data-confirm="esta misma alerta" data-dismiss data-t="del.yes"></button></div></section>
+</template>
+<template data-screen="notification" data-platform="ios ipados">
+<div class="ios-home" data-native="Pantalla de inicio (la dibuja el sistema)"><button class="ios-notification" data-state="down" data-native="UNNotificationRequest" data-go="profile" data-go-state="down"><span class="fb-app-icon" aria-hidden="true" data-native="App icon (Icon Composer)"></span><span class="fb-notif-text"><span class="emphasized" data-t="no.down.t"></span><span data-t="no.down.p"></span></span><span class="secondary fb-notif-time" data-t="no.now"></span></button>
+<button class="ios-notification" data-state="blocked" data-native="UNNotificationRequest" data-go="profile" data-go-state="blocked"><span class="fb-app-icon" aria-hidden="true" data-native="App icon (Icon Composer)"></span><span class="fb-notif-text"><span class="emphasized" data-t="no.blocked.t"></span><span data-t="no.blocked.p"></span></span><span class="secondary fb-notif-time" data-t="no.now"></span></button></div>
+</template>
+<template data-screen="widget" data-platform="ios ipados">
+<div class="ios-home" data-native="Pantalla de inicio (la dibuja el sistema)">
+<div class="ios-widget small" data-state="disconnected" data-native="WidgetKit › systemSmall"><button class="fb-w-main" data-native="Link" data-go="profile"><span data-use="status-connect" data-with="tone:idle state:st.off line:p.casa"></span></button><button class="fb-w-btn" data-native="Button(intent:)" data-go="widget" data-go-state="connecting" data-t="a.connect"></button></div>
+<div class="ios-widget small" data-state="connecting" data-native="WidgetKit › systemSmall"><button class="fb-w-main" data-native="Link" data-go="profile"><span data-use="status-connect" data-with="tone:working state:st.connecting line:p.casa"></span></button><button class="fb-w-btn" data-native="Button(intent:)" data-go="widget" data-go-state="disconnected" data-t="a.cancel"></button></div>
+<div class="ios-widget small" data-state="connected" data-native="WidgetKit › systemSmall"><button class="fb-w-main" data-native="Link" data-go="profile"><span data-use="status-connect" data-with="tone:connected state:st.on line:p.casa"></span></button><button class="fb-w-btn" data-native="Button(intent:)" data-go="widget" data-go-state="disconnected" data-t="a.disconnect"></button></div>
+<div class="ios-widget small" data-state="down" data-native="WidgetKit › systemSmall"><button class="fb-w-main" data-native="Link" data-go="profile"><span data-use="status-connect" data-with="tone:unprotected state:st.down line:p.casa"></span></button><button class="fb-w-btn" data-native="Button(intent:)" data-go="widget" data-go-state="connecting" data-t="a.again"></button></div>
+<div class="ios-widget small" data-state="blocked" data-native="WidgetKit › systemSmall"><button class="fb-w-main" data-native="Link" data-go="profile"><span data-use="status-connect" data-with="tone:offline state:st.blocked line:p.casa"></span></button><button class="fb-w-btn" data-native="Button(intent:)" data-go="widget" data-go-state="disconnected" data-t="a.disconnect"></button></div>
+<div class="ios-widget small" data-state="no-profile" data-native="WidgetKit › systemSmall"><button class="fb-w-main" data-native="Link" data-go="profiles"><span data-use="status-connect" data-with="tone:idle state:w.none.t line:w.none.p"></span></button></div>
+<span class="fb-home-name t-caption" data-t="w.app" aria-hidden="true"></span></div>
+</template>
+<template data-screen="widget-list" data-platform="ios ipados">
+<div class="ios-home" data-native="Pantalla de inicio (la dibuja el sistema)">
+<div class="ios-widget medium fb-w-tiles" data-not-state="no-profile" data-native="WidgetKit › systemMedium"><div data-use="widget-tile" data-with="tone:idle name:p.casa info:st.off next:connecting" data-state="disconnected"></div><div data-use="widget-tile" data-with="tone:working name:p.casa info:st.connecting next:disconnected" data-state="connecting"></div><div data-use="widget-tile" data-with="tone:connected name:p.casa info:st.on next:disconnected" data-state="connected"></div><div data-use="widget-tile" data-with="tone:unprotected name:p.casa info:st.down next:connecting" data-state="down"></div><div data-use="widget-tile" data-with="tone:offline name:p.casa info:st.blocked next:disconnected" data-state="blocked"></div><div data-use="widget-tile" data-with="tone:idle name:p.ofi info:a.connect next:connecting"></div><div data-use="widget-tile" data-with="tone:idle name:p.viaje info:a.connect next:connecting"></div></div>
+<div class="ios-widget medium" data-state="no-profile" data-native="WidgetKit › systemMedium"><button class="fb-w-main" data-native="Link" data-go="profiles"><span data-use="status-connect" data-with="tone:idle state:w.none.t line:w.none.p"></span></button></div>
+<span class="fb-home-name medium t-caption" data-t="w.app" aria-hidden="true"></span></div>
+</template>
+<template data-screen="profiles" data-platform="macos">
+<div class="mac-window has-sidebar" data-native="Window"><header class="mac-toolbar" data-native="toolbar" data-bar="toolbar" data-bar-max="5"><span class="mac-traffic" aria-hidden="true"><i></i><i></i><i></i></span><div class="mac-toolbar-main"><h1 class="mac-title" data-t="p.casa" data-not-state="empty" data-native="navigationTitle"></h1><span class="mac-spacer"></span><button class="mac-tb-btn" data-native="ToolbarItem(.primaryAction)" data-bar-item data-command="menu.file.add" data-go="import" data-go-state="suggested" data-t-attr="aria-label:add"><i data-icon="add"></i></button></div></header>
+<div class="mac-split" data-native="NavigationSplitView"><aside class="mac-sidebar" data-native="NavigationSplitView › sidebar"><h2 class="mac-source-title" data-t="profiles.title" data-native="Section › header"></h2>
+<button class="mac-source selected" data-native="List(.sidebar) › fila" data-not-state="empty" data-go="profile" data-go-state="disconnected"><span data-use="profile-row" data-with="tone:idle name:p.casa info:st.off" data-state="several one adding drop"></span><span data-use="profile-row" data-with="tone:connected name:p.casa info:st.on" data-state="connected"></span><span data-use="profile-row" data-with="tone:unprotected name:p.casa info:st.down" data-state="down"></span><span data-use="profile-row" data-with="tone:offline name:p.casa info:st.blocked" data-state="blocked"></span></button>
+<button class="mac-source" data-native="List(.sidebar) › fila" data-not-state="one empty" data-go="profile" data-go-state="disconnected"><span data-use="profile-row" data-with="tone:idle name:p.ofi info:proto.ov"></span></button>
+<button class="mac-source" data-native="List(.sidebar) › fila" data-not-state="one empty" data-go="profile" data-go-state="disconnected"><span data-use="profile-row" data-with="tone:idle name:p.viaje info:proto.wg"></span></button></aside>
+<main class="mac-column fb-full" data-native="NavigationSplitView › detail"><div class="mac-scroll" data-not-state="empty drop" data-native="ScrollView"><div class="fb-page"><div class="fb-stage"><div data-use="status-card" data-with="tone:idle state:st.off line:ln.off action:a.connect go:profiles next:connected off:false" data-state="several one"></div>
+<div data-use="status-card" data-with="tone:connected state:st.on line:ln.on action:a.disconnect go:profiles next:several off:false" data-state="connected"></div>
+<div data-use="status-card" data-with="tone:unprotected state:st.down line:ln.down action:a.again go:profiles next:connected off:false" data-state="down"></div>
+<div data-use="status-card" data-with="tone:offline state:st.blocked line:ln.blocked action:a.disconnect go:profiles next:several off:false" data-state="blocked"></div></div>
+<div class="fb-stack fb-body" data-native="Form(.grouped)">
+<div data-use="on-demand" data-with="on:true" data-state="connected blocked"></div><div data-use="on-demand" data-with="on:false" data-not-state="connected blocked"></div>
+<div class="fb-end"><button class="mac-btn" data-native="Button" data-go="configuration" data-go-state="locked"><i data-icon="lock"></i><span data-t="cfg.open"></span></button><button class="mac-btn destructive" data-native="Button(role: .destructive)" data-role="destructive" data-confirm="alert" data-go="delete" data-t="del.open"></button></div>
+</div></div></div>
+<div data-use="state-message" data-with="tone:idle title:empty.t text:empty.mac action:add.file go:import next:suggested" data-state="empty"></div>
+<div class="fb-drop" data-state="drop" data-native="dropDestination"><div data-use="state-message" data-with="icon:download title:drop.t text:drop.p"></div></div></main></div></div>
+</template>
+<template data-screen="profile" data-platform="macos">
+<div class="mac-window has-sidebar" data-native="Window"><header class="mac-toolbar" data-native="toolbar" data-bar="toolbar" data-bar-max="5"><span class="mac-traffic" aria-hidden="true"><i></i><i></i><i></i></span><div class="mac-toolbar-main"><h1 class="mac-title" data-t="p.casa" data-native="navigationTitle"></h1><span class="mac-spacer"></span><button class="mac-tb-btn" data-native="ToolbarItem(.primaryAction)" data-bar-item data-command="menu.file.add" data-go="import" data-go-state="suggested" data-t-attr="aria-label:add"><i data-icon="add"></i></button></div></header>
+<div class="mac-split" data-native="NavigationSplitView"><aside class="mac-sidebar" data-native="NavigationSplitView › sidebar"><h2 class="mac-source-title" data-t="profiles.title" data-native="Section › header"></h2>
+<button class="mac-source selected" data-native="List(.sidebar) › fila" data-go="profile" data-go-state="disconnected"><span data-use="profile-row" data-with="tone:idle name:p.casa info:st.off" data-state="disconnected paused failed"></span><span data-use="profile-row" data-with="tone:working name:p.casa info:st.connecting" data-state="connecting"></span><span data-use="profile-row" data-with="tone:connected name:p.casa info:st.on" data-state="connected"></span><span data-use="profile-row" data-with="tone:working name:p.casa info:st.stopping" data-state="disconnecting"></span><span data-use="profile-row" data-with="tone:unprotected name:p.casa info:st.down" data-state="down"></span><span data-use="profile-row" data-with="tone:offline name:p.casa info:st.blocked" data-state="blocked"></span></button>
+<button class="mac-source" data-native="List(.sidebar) › fila" data-go="profile" data-go-state="disconnected"><span data-use="profile-row" data-with="tone:idle name:p.ofi info:proto.ov"></span></button>
+<button class="mac-source" data-native="List(.sidebar) › fila" data-go="profile" data-go-state="disconnected"><span data-use="profile-row" data-with="tone:idle name:p.viaje info:proto.wg"></span></button></aside>
+<main class="mac-column fb-full" data-native="NavigationSplitView › detail"><div class="mac-scroll" data-native="ScrollView"><div class="fb-page"><div class="fb-stage"><div data-use="status-card" data-with="tone:idle state:st.off line:ln.off action:a.connect go:profile next:connecting off:false" data-state="disconnected"></div>
+<div data-use="status-card" data-with="tone:working state:st.connecting line:ln.connecting action:a.cancel go:profile next:disconnected off:false" data-state="connecting"></div>
+<div data-use="status-card" data-with="tone:connected state:st.on line:ln.on action:a.disconnect go:profile next:disconnected off:false" data-state="connected"></div>
+<div data-use="status-card" data-with="tone:working state:st.stopping line:ln.stopping action:a.disconnect go:profile next:disconnected off:true" data-state="disconnecting"></div>
+<div data-use="status-card" data-with="tone:unprotected state:st.down line:ln.down action:a.again go:profile next:connecting off:false" data-state="down"></div>
+<div data-use="status-card" data-with="tone:offline state:st.blocked line:ln.blocked action:a.disconnect go:profile next:paused off:false" data-state="blocked"></div>
+<div data-use="status-card" data-with="tone:idle state:st.off line:ln.paused action:a.connect go:profile next:connecting off:false" data-state="paused"></div>
+<div data-use="status-card" data-with="tone:unprotected state:st.failed line:ln.failed action:a.retry go:profile next:connecting off:false" data-state="failed"></div></div>
+<div class="fb-stack fb-body" data-native="Form(.grouped)">
+<div data-use="on-demand" data-with="on:true" data-state="connected blocked paused"></div><div data-use="on-demand" data-with="on:false" data-not-state="connected blocked paused"></div>
+<div class="fb-end"><button class="mac-btn" data-native="Button" data-go="configuration" data-go-state="locked"><i data-icon="lock"></i><span data-t="cfg.open"></span></button><button class="mac-btn destructive" data-native="Button(role: .destructive)" data-role="destructive" data-confirm="alert" data-go="delete" data-t="del.open"></button></div>
+</div></div></div></main></div></div>
+</template>
+<template data-screen="import" data-platform="macos" data-behind="profiles" data-behind-state="several">
+<div class="mac-dim"></div><section class="mac-sheet" data-native="sheet" data-presentation="sheet"><h3 class="mt-title2 mt-headline" data-t="add"></h3>
+<div class="mac-group" data-native="Form(.grouped)"><div data-use="file-line" data-with="icon:doc name:im.file kind:proto.wg"></div></div>
+<div class="fb-stack"><span class="emphasized" data-t="im.name"></span><label class="mac-field" data-native="TextField" data-state="suggested saving"><input data-t-attr="value:im.v aria-label:im.name"></label><label class="mac-field error" data-native="TextField" data-state="duplicate"><input aria-invalid="true" data-t-attr="value:im.vdup aria-label:im.name"></label><p class="mt-subheadline secondary" data-not-state="duplicate" data-t="im.foot"></p><p class="mt-subheadline fb-error" data-state="duplicate" data-t="im.dup"></p></div>
+<div class="mac-sheet-actions"><button class="mac-btn large" data-native="Button(role: .cancel)" data-dismiss data-t="a.cancel"></button><button class="mac-btn primary large" data-state="suggested" data-native="Button(.borderedProminent)" data-prominence="primary" data-go="profiles" data-go-state="connected" data-t="im.save"></button><button class="mac-btn large" data-state="duplicate" disabled data-native="Button(.borderedProminent)" data-t="im.save"></button><button class="mac-btn large" data-state="saving" disabled data-native="Button(.borderedProminent)" data-t="im.saving"></button></div></section>
+</template>
+<template data-screen="import-error" data-platform="macos" data-behind="profiles" data-behind-state="several">
+<div class="mac-dim"></div><section class="mac-alert" role="alertdialog" data-native="alert" data-presentation="alert"><span class="mac-app-icon fb-app-icon" aria-hidden="true" data-native="App icon (Icon Composer)"></span><h3 data-t="er.u.t" data-state="unknown"></h3><p data-t="er.u.p" data-state="unknown"></p><h3 data-t="er.i.t" data-state="incomplete"></h3><p data-t="er.i.p" data-state="incomplete"></p><h3 data-t="er.l.t" data-state="needs-login"></h3><p data-t="er.l.p" data-state="needs-login"></p><div class="mac-alert-actions"><button class="mac-btn" data-native="Button(role: .cancel)" data-dismiss data-t="a.cancel"></button><button class="mac-btn primary" data-native="Button" data-dismiss data-t="er.other"></button></div></section>
+</template>
+<template data-screen="configuration" data-platform="macos" data-behind="profile" data-behind-state="disconnected">
+<div class="mac-dim"></div><section class="mac-sheet fb-wide" data-native="sheet" data-presentation="sheet"><h3 class="mt-title2 mt-headline" data-t="cf.title"></h3>
+<div data-use="state-message" data-with="icon:lock title:cf.locked.t text:cf.locked.p action:cf.unlock go:configuration next:reading" data-state="locked"></div>
+<p class="fb-alert-line" role="alert" data-state="invalid" data-native="Label"><i data-icon="warning"></i><span data-t="cf.bad"></span></p><div class="fb-code" data-state="reading" data-native="Text(.monospaced)"><span data-t="cf.a"></span><span data-t="cf.l"></span></div>
+<div class="fb-code editing" data-state="editing discard" role="textbox" aria-multiline="true" tabindex="0" data-native="TextEditor" data-t-attr="aria-label:cf.text"><span data-t="cf.a"></span><span data-t="cf.l"></span></div>
+<div class="fb-code editing" data-state="invalid" role="textbox" aria-multiline="true" tabindex="0" data-native="TextEditor" data-t-attr="aria-label:cf.text"><span data-t="cf.a"></span><mark data-t="cf.lbad"></mark></div>
+<div class="mac-sheet-actions"><button class="mac-btn large" data-state="locked reading" data-native="Button(role: .cancel)" data-dismiss data-t="a.close"></button><button class="mac-btn large" data-state="reading" data-native="Button" data-go="configuration" data-go-state="editing" data-t="cf.edit"></button><button class="mac-btn large" data-state="editing invalid discard" data-native="Button(role: .cancel)" data-go="configuration" data-go-state="discard" data-t="a.cancel"></button><button class="mac-btn primary large" data-state="editing invalid discard" data-native="Button(.borderedProminent)" data-prominence="primary" data-dismiss data-t="cf.save"></button></div></section>
+<div class="mac-dim" data-state="discard"></div><section class="mac-alert" role="alertdialog" data-state="discard" data-native="alert" data-presentation="alert"><span class="mac-app-icon fb-app-icon" aria-hidden="true" data-native="App icon (Icon Composer)"></span><h3 data-t="dis.t"></h3><div class="mac-alert-actions stacked"><button class="mac-btn destructive" data-native="Button(role: .destructive)" data-role="destructive" data-confirm="esta misma alerta" data-dismiss data-t="dis.yes"></button><button class="mac-btn" data-native="Button(role: .cancel)" data-dismiss data-t="a.cancel"></button></div></section>
+</template>
+<template data-screen="delete" data-platform="macos" data-behind="profile" data-behind-state="disconnected">
+<div class="mac-dim"></div><section class="mac-alert" role="alertdialog" data-native="alert" data-presentation="alert"><span class="mac-app-icon fb-app-icon" aria-hidden="true" data-native="App icon (Icon Composer)"></span><h3 data-t="del.t"></h3><p data-t="del.p"></p><div class="mac-alert-actions stacked"><button class="mac-btn destructive" data-native="Button(role: .destructive)" data-role="destructive" data-confirm="esta misma alerta" data-dismiss data-t="del.yes"></button><button class="mac-btn" data-native="Button(role: .cancel)" data-dismiss data-t="a.cancel"></button></div></section>
+</template>
+<template data-screen="notification" data-platform="macos">
+<div class="fb-desktop" data-native="Escritorio (lo dibuja el sistema)"><button class="mac-notification" data-state="down" data-native="UNNotificationRequest" data-go="profile" data-go-state="down"><span class="fb-app-icon" aria-hidden="true" data-native="App icon (Icon Composer)"></span><span class="fb-notif-text"><span class="emphasized" data-t="no.down.t"></span><span data-t="no.down.p"></span></span><span class="secondary fb-notif-time" data-t="no.now"></span></button>
+<button class="mac-notification" data-state="blocked" data-native="UNNotificationRequest" data-go="profile" data-go-state="blocked"><span class="fb-app-icon" aria-hidden="true" data-native="App icon (Icon Composer)"></span><span class="fb-notif-text"><span class="emphasized" data-t="no.blocked.t"></span><span data-t="no.blocked.p"></span></span><span class="secondary fb-notif-time" data-t="no.now"></span></button></div>
+</template>
+<template data-screen="menu-bar" data-platform="macos">
+<div class="fb-desktop" data-native="Escritorio (lo dibuja el sistema)"><div class="fb-strip" data-native="Barra de menús (la dibuja el sistema)"><button data-state="disconnected" data-native="MenuBarExtra" data-t-attr="aria-label:mb.label"><svg class="fb-mb" viewBox="6 10 88 78" aria-hidden="true"><path class="l" stroke-opacity=".45" d="M12 86V54A38 38 0 0 1 88 54V86"/><path class="l" stroke-opacity=".45" d="M27 86V54A23 23 0 0 1 73 54V86"/><path class="l" stroke-opacity=".45" d="M42 86V54A8 8 0 0 1 58 54V86"/></svg></button><button data-state="connected" data-native="MenuBarExtra" data-t-attr="aria-label:mb.label"><svg class="fb-mb" viewBox="6 10 88 78" aria-hidden="true"><path class="l"  d="M12 86V54A38 38 0 0 1 88 54V86"/><path class="l"  d="M27 86V54A23 23 0 0 1 73 54V86"/><path class="d" d="M40 88V54A10 10 0 0 1 60 54V88Z"/></svg></button><button data-state="down" data-native="MenuBarExtra" data-t-attr="aria-label:mb.label"><svg class="fb-mb" viewBox="6 10 88 78" aria-hidden="true"><path class="l" stroke-dasharray="11 8" d="M12 86V54A38 38 0 0 1 88 54V86"/><path class="l" stroke-dasharray="11 8" d="M27 86V54A23 23 0 0 1 73 54V86"/><path class="d" d="M40 88V54A10 10 0 0 1 60 54V88Z"/></svg></button><button data-state="blocked" data-native="MenuBarExtra" data-t-attr="aria-label:mb.label"><svg class="fb-mb" viewBox="6 10 88 78" aria-hidden="true"><path class="l" d="M12 86V54A38 38 0 0 1 88 54V86"/><path class="l" stroke-width="12" d="M34 48L66 82M66 48L34 82"/></svg></button></div>
+<div class="mac-menu fb-extra" data-native="MenuBarExtra(.menu)" data-presentation="menu" data-dismiss-by="clic fuera"><p class="fb-extra-status secondary" data-t="mb.casa.off" data-state="disconnected" data-status="live"></p><p class="fb-extra-status secondary" data-t="mb.casa.on" data-state="connected" data-status="live"></p><p class="fb-extra-status secondary" data-t="mb.casa.down" data-state="down" data-status="live"></p><p class="fb-extra-status secondary" data-t="mb.casa.blocked" data-state="blocked" data-status="live"></p><hr>
+<button class="mac-menu-item" role="menuitemcheckbox" aria-checked="true" data-state="connected blocked" data-native="Toggle en MenuBarExtra" data-go="menu-bar" data-go-state="disconnected"><i data-icon="check"></i><span data-t="p.casa"></span></button>
+<button class="mac-menu-item fb-unchecked" role="menuitemcheckbox" aria-checked="false" data-state="disconnected down" data-native="Toggle en MenuBarExtra" data-go="menu-bar" data-go-state="connected"><span data-t="p.casa"></span></button>
+<button class="mac-menu-item fb-unchecked" role="menuitemcheckbox" aria-checked="false" data-native="Toggle en MenuBarExtra" data-go="menu-bar" data-go-state="connected"><span data-t="p.ofi"></span></button>
+<button class="mac-menu-item fb-unchecked" role="menuitemcheckbox" aria-checked="false" data-native="Toggle en MenuBarExtra" data-go="menu-bar" data-go-state="connected"><span data-t="p.viaje"></span></button><hr>
+<button class="mac-menu-item" data-native="Button" data-go="profiles"><span data-t="mb.open"></span></button><button class="mac-menu-item" data-native="Button"><span data-t="mb.quit"></span></button></div></div>
+</template>
+<!-- Apple TV: 1920 × 1080, márgenes seguros de 80 y 60. data-focused marca dónde cae el foco al entrar. -->
+<template data-screen="profiles" data-platform="tvos">
+<div class="tv-scroll fb-tv-two" data-not-state="empty" data-native="NavigationStack">
+<div class="fb-tv-card" data-native="VStack.focusSection()"><div data-use="status-card" data-with="tone:idle state:st.off line:ln.off action:a.connect go:profiles next:connected off:false" data-state="several one"></div>
+<div data-use="status-card" data-with="tone:connected state:st.on line:ln.on action:a.disconnect go:profiles next:several off:false" data-state="connected"></div>
+<div data-use="status-card" data-with="tone:unprotected state:st.down line:ln.down action:a.again go:profiles next:connected off:false" data-state="down"></div></div>
+<div class="fb-tv-list" data-native="List.focusSection()"><h1 class="tv-title2" data-t="profiles.title" data-native="Text(.title2)"></h1>
+<button class="tv-row" data-native="NavigationLink" data-go="profile" data-go-state="disconnected"><span data-use="profile-row" data-with="tone:idle name:p.casa info:st.off" data-state="several one"></span><span data-use="profile-row" data-with="tone:connected name:p.casa info:st.on" data-state="connected"></span><span data-use="profile-row" data-with="tone:unprotected name:p.casa info:st.down" data-state="down"></span></button>
+<button class="tv-row" data-native="NavigationLink" data-not-state="one" data-go="profile" data-go-state="disconnected"><span data-use="profile-row" data-with="tone:idle name:p.ofi info:st.off"></span></button>
+<button class="tv-row" data-native="NavigationLink" data-not-state="one" data-go="profile" data-go-state="disconnected"><span data-use="profile-row" data-with="tone:idle name:p.viaje info:st.off"></span></button>
+<button class="tv-row fb-tv-add" data-native="Button" data-go="receive" data-go-state="waiting"><i data-icon="add"></i><span class="tv-row-body" data-t="add"></span></button></div></div>
+<div data-use="state-message" data-with="tone:idle title:empty.t text:tv.empty action:add go:receive next:waiting" data-state="empty"></div>
+</template>
+<template data-screen="profile" data-platform="tvos">
+<div class="tv-scroll fb-tv-one" data-native="NavigationStack › destination">
+<div class="fb-tv-card" data-native="VStack.focusSection()"><div data-use="status-card" data-with="tone:idle state:st.off line:ln.off action:a.connect go:profile next:connecting off:false" data-state="disconnected"></div>
+<div data-use="status-card" data-with="tone:working state:st.connecting line:ln.connecting action:a.cancel go:profile next:disconnected off:false" data-state="connecting"></div>
+<div data-use="status-card" data-with="tone:connected state:st.on line:ln.on action:a.disconnect go:profile next:disconnected off:false" data-state="connected"></div>
+<div data-use="status-card" data-with="tone:working state:st.stopping line:ln.stopping action:a.disconnect go:profile next:disconnected off:true" data-state="disconnecting"></div>
+<div data-use="status-card" data-with="tone:unprotected state:st.down line:ln.down action:a.again go:profile next:connecting off:false" data-state="down"></div>
+<div data-use="status-card" data-with="tone:unprotected state:st.failed line:ln.failed action:a.retry go:profile next:connecting off:false" data-state="failed"></div></div>
+<button class="tv-btn fb-tv-out" data-native="Button(role: .destructive)" data-role="destructive" data-confirm="alert" data-go="delete"><i data-icon="trash"></i><span data-t="del.open"></span></button></div>
+</template>
+<template data-screen="receive" data-platform="tvos">
+<div class="tv-scroll fb-tv-two fb-tv-send" data-state="waiting" data-native="fullScreenCover">
+<img class="fb-tv-qr" src="icon/qr-ejemplo.svg" data-native="Image (CIQRCodeGenerator, corrección H, con el icono en el centro)" data-t-attr="alt:tv.qr.label">
+<div class="fb-tv-steps" data-native="VStack"><h1 class="tv-title1" data-t="tv.send.t" data-native="Text(.title)"></h1>
+<ol data-native="VStack"><li data-use="numbered-step" data-with="n:1 text:tv.s1"></li><li data-use="numbered-step" data-with="n:2 text:tv.s2"></li><li data-use="numbered-step" data-with="n:3 text:tv.s3"></li></ol>
+<p class="fb-tv-manual" data-native="Text"><span data-t="tv.addr"></span> <strong data-t="tv.addr.v"></strong> <span data-t="tv.code"></span> <strong data-t="tv.code.v"></strong></p>
+<div><button class="tv-btn" data-focused data-native="Button(role: .cancel)" data-dismiss data-t="a.cancel"></button></div></div></div>
+<div data-use="wait-message" data-with="title:tv.receiving text:im.file" data-state="receiving"></div>
+<div data-use="state-message" data-with="icon:warning title:tv.fail.t text:tv.fail.p action:a.retry go:receive next:waiting" data-state="failed"></div>
+<div data-use="state-message" data-with="icon:wifi-off title:tv.offline.t text:tv.offline.p action:a.retry go:receive next:waiting" data-state="offline"></div>
+</template>
+<template data-screen="import" data-platform="tvos">
+<div class="tv-scroll fb-tv-name" data-native="fullScreenCover"><h1 class="tv-title2" data-t="tv.name" data-native="Text(.title2)"></h1>
+<div data-use="file-line" data-with="icon:doc name:im.file"></div>
+<label class="tv-row fb-tv-field" data-native="TextField" data-not-state="duplicate"><input readonly data-t-attr="value:im.v aria-label:im.name"><i data-icon="edit"></i></label>
+<label class="tv-row fb-tv-field" data-native="TextField" data-focused data-state="duplicate"><input readonly aria-invalid="true" data-t-attr="value:im.vdup aria-label:im.name"><i data-icon="edit"></i></label>
+<p class="tv-caption secondary" data-not-state="duplicate" data-t="im.foot"></p><p class="tv-callout fb-error" data-state="duplicate" role="alert" data-t="im.dup"></p>
+<div class="fb-tv-actions" data-native="HStack.focusSection()"><button class="tv-btn prominent" data-focused data-state="suggested" data-native="Button(.borderedProminent)" data-prominence="primary" data-go="profiles" data-go-state="connected" data-t="im.save"></button><button class="tv-btn" data-state="duplicate" aria-disabled="true" data-native="Button(.borderedProminent)" data-t="im.save"></button><button class="tv-btn" data-focused data-state="saving" aria-disabled="true" data-native="Button(.borderedProminent)"><span class="fb-tv-spinner small" aria-hidden="true"></span><span data-t="im.saving"></span></button><button class="tv-btn" data-native="Button(role: .cancel)" data-dismiss data-t="a.cancel"></button></div></div>
+</template>
+<template data-screen="import-error" data-platform="tvos" data-behind="receive" data-behind-state="waiting">
+<div class="tv-dim"></div><section class="tv-alert" role="alertdialog" data-native="alert" data-presentation="alert"><h3 class="tv-headline" data-t="er.u.t" data-state="unknown"></h3><p data-t="tv.er.u.p" data-state="unknown"></p><h3 class="tv-headline" data-t="er.i.t" data-state="incomplete"></h3><p data-t="er.i.p" data-state="incomplete"></p><h3 class="tv-headline" data-t="tv.er.o.t" data-state="openvpn"></h3><p data-t="tv.er.o.p" data-state="openvpn"></p><div class="tv-alert-actions"><button class="tv-btn" data-focused data-native="Button" data-go="receive" data-go-state="waiting" data-t="tv.other"></button><button class="tv-btn" data-native="Button(role: .cancel)" data-dismiss data-t="a.cancel"></button></div></section>
+</template>
+<template data-screen="delete" data-platform="tvos" data-behind="profile" data-behind-state="disconnected">
+<div class="tv-dim"></div><section class="tv-alert" role="alertdialog" data-native="alert" data-presentation="alert"><h3 class="tv-headline" data-t="del.t"></h3><p data-t="tv.del.p"></p><div class="tv-alert-actions"><button class="tv-btn" data-focused data-native="Button(role: .cancel)" data-dismiss data-t="a.cancel"></button><button class="tv-btn destructive" data-native="Button(role: .destructive)" data-role="destructive" data-confirm="esta misma alerta" data-dismiss data-t="del.yes"></button></div></section>
+</template>
+<template data-screen="notification" data-platform="tvos">
+<div class="fb-tv-home" data-native="Pantalla de inicio (la dibuja el sistema)"><div class="fb-tv-dock"><span class="fb-tv-app" aria-hidden="true"></span><button class="fb-tv-app fb-tv-icon" data-focused data-native="App icon (image stack) › setBadgeCount" data-go="profiles" data-go-state="down" data-t-attr="aria-label:tv.badge"></button><span class="fb-tv-app" aria-hidden="true"></span><span class="fb-tv-app" aria-hidden="true"></span><span class="fb-tv-app" aria-hidden="true"></span></div><span class="fb-tv-app-name" data-t="w.app" aria-hidden="true"></span></div>
+</template>
+<!-- fb:end -->
+<script src="kit/data.js"></script>
+<script src="kit/icons.js"></script>
+<script src="kit/pd.js"></script>
+</body>
+</html>

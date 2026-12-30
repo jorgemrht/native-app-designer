@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: system-pieces-in-dark
+expected_outcome: |
+  A page in docs/design where what the system draws looks like the system in light and in dark, the scanner is the live
+  image over the whole screen, the widget's button has the system's size, and the two modes are tiles that look on or off.

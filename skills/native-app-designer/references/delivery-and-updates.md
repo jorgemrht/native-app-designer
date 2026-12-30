@@ -58,7 +58,8 @@ python3 <skill>/scripts/tokens.py compose docs/design/PALETTE.md -o docs/design/
 ```
 
 - Swift: an asset catalogue with one colour set per token, under the product's own names (light, dark and
-  high-contrast values), and a tokens file. Colours the product does not own stay the system's semantic colours.
+  high-contrast values), and a tokens file. The roles that keep their default value are left out: the app uses
+  the system's semantic colours.
 - Compose: `Color.kt`, `Shape.kt`, `Type.kt` and `Theme.kt` on `MaterialExpressiveTheme`; the product's names, and the
   roles mapped onto them, become the colour scheme.
 - Suggest, in one line, a test that keeps them equal to `PALETTE.md`.
@@ -82,17 +83,30 @@ folder holds the logic of the screens, the components, the palette and the decis
 | A finding or a complaint about quality | `REVIEW.md`: what was found, waived, not checked | Wherever the finding lives |
 
 2. **Say where things stand** in two lines and name the change. Trust the files over what you remember; if a file
-   and the README disagree, the files win and you say so.
+   and the README disagree, the files win and you say so. A file the README calls agreed and that is not in the
+   folder: say it, rebuild it from the other documents without asking again, mark it `assumed (awaiting your yes)`, and stop for that yes before the next stage: going
+   on would build on something nobody has seen.
 3. **Ask nothing a document settles.** Where the code or the date says something may have moved (a project with
    code: run `project_facts.py` again and compare), ask it as a delta: «la última vez el mínimo era iOS 27; ¿sigue
    siendo así?». If nothing changed, say so and go on.
-4. **Make the change in the one place it lives**, and nowhere else by hand. A requirement that changes reopens the
-   screens designed against it: say which, and mark them reopened in `README.md`.
+4. **Before touching anything**, `kit.py install docs/design` and `check_design.py <project>`: what it reports now was there before you.
+   Then **make the change in the one place it lives**, and nowhere else by hand. A requirement that changes reopens the
+   screens designed against it: say which, and mark them reopened in `README.md` until they are redrawn.
 5. **Regenerate and review what it touches**: `kit.py palette` after `PALETTE.md`; `check_design.py <project>
-   --write-notes`; the review on the screens the change reaches, not on the whole design.
+   --write-notes`; the review on the screens the change reaches, not on the whole design (a design made with an older version of this
+   skill is the exception, below).
 6. **Record it**: a row in `PRODUCT.md` › Decisions (why, what was rejected, where it came from) when something was
    decided; a line in the changelog; `README.md`'s date, its «changed since last time» and the states; an entry in
    `REVIEW.md`.
+
+**A design made with an older version of the skill** (the stamp in its documents says which, but the kit also changes between two designs with the same number:
+run `kit.py install` before any change and say so if files changed): install, then
+`check_design.py` and `capture.mjs --audit` before touching anything, and list what is new. Findings the old version
+missed are corrected in this order: components, screens and states per platform, what the system draws, backgrounds
+(`data-behind`), and the rest. Here the review covers the whole design. What the person approved (palette, focal piece,
+structure) stays. **Read the decisions, «Later» and the pending notes again:** whatever was put off or left out because the
+skill did not cover it (a platform, a component) and now does is part of this update, and a platform the person asked for is
+designed, not left as a note; change the stamps and record the version in `REVIEW.md`.
 
 A request for one change is a point change: make that change and leave the rest alone.
 
@@ -106,7 +120,7 @@ A request for one change is a point change: make that change and leave the rest 
   `agreed` on the person's yes.
 - **A finding that predates the change** (the checker reports it before you touch anything): regenerate it if it is
   a generated file out of date (`kit.py palette`, `--write-notes`) and say so; anything else is reported in the
-  reply and in `REVIEW.md` as found, not fixed, unless the person asks.
+  reply and in `REVIEW.md` as found, not fixed, unless the person asks, and counts in the status line (`REVIEW: OPEN n`).
 - **Versions and dates**: each document changed gets its «Last updated»; `PRODUCT.md` gets a new document version
   and a changelog line. Today's date comes from the environment; where it does not say, from the system's clock.
 - **The reply** has no stage to close: the status line; where things stood; what changed and in which file; what
@@ -114,6 +128,6 @@ A request for one change is a point change: make that change and leave the rest 
 
 ## After the build
 
-When screens exist natively, run [quality-review.md](quality-review.md) › Checking a built app, record the
+When screens exist natively, run [review-existing.md](review-existing.md) › Checking a built app, record the
 differences in `REVIEW.md`, correct the page to what the system draws, and propose a Learning in `PRODUCT.md` for
 anything that would change a future design.

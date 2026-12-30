@@ -1,6 +1,6 @@
 # [Product name]: the product
 
-<!-- native-app-designer 1.0.0 · layout 1 -->
+<!-- native-app-designer 1.1.0 · layout 1 -->
 
 **Document version:** v1
 **Last updated:** YYYY-MM-DD
@@ -25,6 +25,20 @@ A section still being settled keeps the marker `<!-- open -->`.
 | | | «Necesito… para…» |
 
 **Their words:** [phrases the person quoted, verbatim]
+
+## Direction
+<!-- open -->
+| Question | Answer |
+|---|---|
+| Who, and in which moment | |
+| What they open it to find out or to do | |
+| What stops them | |
+| What they do today instead | |
+| How they should feel afterwards | |
+| This product's world | |
+| What it refuses to be | |
+
+**The product's own idea:** [the shape or image, and the sentence of each change of state]
 
 ## Brand
 <!-- open -->

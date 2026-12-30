@@ -1,6 +1,6 @@
 # [Product name]: reviews
 
-<!-- native-app-designer 1.0.0 · layout 1 -->
+<!-- native-app-designer 1.1.0 · layout 1 -->
 
 Newest first. One entry per review: what it looked at, its status line, the findings still open, what was waived and
 why, what it could not check. Differences found once the app is built are entered here too. Earlier entries are

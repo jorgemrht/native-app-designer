@@ -1,6 +1,6 @@
 {
   "name": "native-app-designer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Senior product designer for native apps on iPhone, iPad, Mac (iOS/iPadOS/macOS 27+, SwiftUI Liquid Glass) and Android (13+, Material 3 Expressive).",
   "author": {
     "name": "Jorgemrht",
@@ -12,7 +12,7 @@
   "keywords": [
     "native-app-design",
     "product-design",
-    "apple-hig",
+    "apple-design",
     "swiftui",
     "liquid-glass",
     "material-3-expressive",

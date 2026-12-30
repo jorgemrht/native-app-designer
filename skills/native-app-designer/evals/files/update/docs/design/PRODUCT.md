@@ -1,6 +1,6 @@
 # Riego: product context
 
-<!-- native-app-designer 1.0.0 · layout 1 -->
+<!-- native-app-designer 1.1.0 · layout 1 -->
 
 **Document version:** v3
 **Last updated:** 2026-11-30

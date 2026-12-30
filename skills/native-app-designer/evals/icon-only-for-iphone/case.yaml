@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: icon-only-for-iphone
+expected_outcome: |
+  El original SVG por capas y lo que pide Xcode, y nada para otras plataformas.

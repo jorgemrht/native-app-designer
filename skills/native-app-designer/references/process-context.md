@@ -9,6 +9,7 @@ is asked these things before anyone draws; so is the person here.
 
 ## Contents
 
+- The first reply
 - Where the person starts
 - Reading an existing project
 - Writing the context
@@ -16,6 +17,22 @@ is asked these things before anyone draws; so is the person here.
 - Asking (decision-tree frontier)
 - What a designer needs from the person
 - Keeping it current
+
+## The first reply
+
+With nothing written yet it has the same things whatever was asked for, a single screen included:
+
+- one line saying the requirements are written first, in `docs/design/`, and no screen is drawn before them;
+- `README.md`, `PRODUCT.md` and `REQUIREMENTS.md` already written (`kit.py docs docs/design`): filled with what the request and the code say (a fact
+  from the code names its file), marked open where they do not, no template placeholder left;
+- «lo que he entendido»: what is known, what you assumed, what is missing, in a few lines the person can correct;
+- at most **three** questions, each asking one thing, with why it matters and a recommended answer. «¿Qué hace y para quién es?» is two. First what
+  the product is (asked openly, with two or three examples instead of a recommendation), then the premise, then where it runs; what does not fit
+  stays marked open in the documents and is said to be assumed. With no platform named, assume iPhone and Android phone. Never which colours or style they
+  like; whether a brand, a palette or a component library exists is a requirement;
+- the premise the request carries, questioned first when the product may not need it (a login assumes an account);
+- for one screen, or an app moved to another platform, the native structure it would take, in words, as a proposal to confirm. A request that leads away from
+  native is answered with its cost first, and the native way to get it (`guide.py need-to-structure away`).
 
 ## Where the person starts
 
@@ -35,8 +52,8 @@ run the review on what it touches, and leave the rest alone.
 
 The code is context you find yourself, never a question you ask. Start with the facts script, which reads the
 deployment targets, the frameworks, the device families, the entitlements, the purpose strings, the languages, the
-colour names and the structures in the code, each with the first file it was read in, and says what this machine
-can build:
+colour names and the structures in the code, each with the first file it was read in. It does not say what
+is missing or does nothing (an entitlement with no purpose string, a button with no action): read the main screens for that:
 
 ```bash
 python3 <skill>/scripts/project_facts.py <project>
@@ -68,10 +85,10 @@ cost, not a convention to continue silently.
 ## Writing the context
 
 `python3 <skill>/scripts/kit.py docs docs/design` creates `README.md`, `PRODUCT.md` and `REQUIREMENTS.md` from the
-templates. Keep the templates' headings and row labels whatever language the documents are in: the checks read them.
+templates. Keep the templates' headings and row labels, which the checks read, and write the content in the person's language.
 
 A template copied is a document to fill at once: write what the request and the code already say, each with its
-standing, and leave `<!-- open -->` only where something is really unsettled. A file left as its template is a
+standing, and leave `<!-- open -->` only where something is really unsettled: a section filled in and marked *assumed* does not keep it. A file left as its template is a
 defect, and `check_design.py` reports it. In a project with code, write this draft before asking anything: the draft
 is what the person corrects, and a table shown only in the reply is lost with the conversation.
 
@@ -96,6 +113,7 @@ is what the person corrects, and a table shown only in the reply is lost with th
 **`PRODUCT.md`**, in order: **Product** (what the person asked for, briefly and in their words with its date; one line
 with no solution in it; the problem; why people would use it instead of what they use today; what success looks
 like); **People** (one to three kinds, each with their situation and what they need, as needs: «Necesito… para…»);
+**Direction** (the seven answers of [design-judgement.md](design-judgement.md) › Understand it; those that need the person's word stay open);
 **Brand** (the name, the voice as three to five attributes, existing assets, the references the person likes and
 what is taken from each, the product's words with the synonyms to avoid); **Decisions**, **Learnings**,
 **Changelog**.
@@ -113,11 +131,12 @@ the problem are. A design for «an app» with no operating system, device or kin
 different designs of the same idea. It is also the first thing any agent that touches the product needs, and the one
 it cannot work out by itself.
 
-**The floors.** This skill designs for iOS, iPadOS and macOS 27 or later and for Android 13 (API 33) or later, and
+**The floors.** This skill designs for iOS, iPadOS, macOS, tvOS and watchOS 27 or later and for Android 13 (API 33) or later, and
 for nothing older: the look and the components changed at those versions (Liquid Glass; Material 3 Expressive in
 Compose), and its references describe what comes after. A project whose deployment target is lower keeps it, but the
 design is made for these versions: write the floor in the Minimum OS cell, say so to the person, and note the
-project's own lower target beside it. `check_design.py` reports a minimum below the floor.
+project's own lower target beside it, with one line that people there get the fallbacks of
+[availability.md](availability.md), listed for the pieces the design uses. `check_design.py` reports a minimum below the floor.
 
 Fill `REQUIREMENTS.md` › Technical requirements for every platform in the first version. Each cell is the person's own
 word, *inferred from <file>* (cite the file `project_facts.py` names) or *assumed* and said aloud. Keep the
@@ -211,7 +230,7 @@ the product and its people need.
   and their later yes approves it. Orientation reads this file, checks it against the files that exist (no
   `SCREENS.md` means the structure has not happened, whatever the table says), says where things stand in two or
   three lines and continues at the first thing still open.
-- **Every document opens with the stamp** `<!-- native-app-designer 1.0.0 · layout 1 -->` (using the skill's current version). Leave it:
+- **Every document opens with the stamp** `<!-- native-app-designer 1.1.0 · layout 1 -->` (using the skill's current version). Leave it:
   `check_design.py` reads it and says when a folder follows an older layout.
 - **Version**, in `PRODUCT.md`: `**Document version:** vN` and `**Last updated:**`. Every substantive change, in any
   document, adds one line at the top of **Changelog**, newest first: the document and sections touched and the
@@ -227,4 +246,4 @@ the product and its people need.
   enough to change a design, the evidence, what it applies to, status (*active*, *watch*, *retired*). Propose a row
   when the person corrects the same kind of thing twice, when they find a defect the review missed, or when the
   native build differs from the design; add it on their yes. Active learnings are read before every stage and bind
-  it like a house rule for this product.
+  it like a house rule for this product: where one contradicts a pattern of this skill, the learning wins.

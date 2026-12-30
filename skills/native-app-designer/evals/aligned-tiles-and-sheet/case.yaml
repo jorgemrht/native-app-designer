@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: aligned-tiles-and-sheet
+expected_outcome: |
+  Las fichas invitan a pulsarlas y dicen Activado o Desactivado, todo empieza en la misma línea, y la hoja se cierra a la derecha con Guardar abajo.

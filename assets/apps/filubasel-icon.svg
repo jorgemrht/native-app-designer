@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<clipPath id="c"><rect width="1024" height="1024" rx="230"/></clipPath>
+<g clip-path="url(#c)">
+<g id="0-fondo"><rect width="1024" height="1024" fill="#06382C"/></g>
+<g id="1-arco-exterior"><path d="M102.4 1280V553A409.6 409.6 0 0 1 921.6 553V1280Z" fill="#0C5B47"/></g>
+<g id="2-arco-medio"><path d="M204.8 1280V553A307.2 307.2 0 0 1 819.2 553V1280Z" fill="#2F8B5C"/></g>
+<g id="3-arco-interior"><path d="M307.2 1280V553A204.8 204.8 0 0 1 716.8 553V1280Z" fill="#7CC63F"/></g>
+<g id="4-puerta"><path d="M404.5 1280V553A107.5 107.5 0 0 1 619.5 553V1280Z" fill="#D9FF73"/></g>
+</g>
+</svg>

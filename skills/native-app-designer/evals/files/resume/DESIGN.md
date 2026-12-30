@@ -1,4 +1,4 @@
-<!-- native-app-designer 1.0.0 · layout 1 -->
+<!-- native-app-designer 1.1.0 · layout 1 -->
 
 # Design System & Architecture Guide
 
@@ -9,7 +9,7 @@
 Read these files before implementing any screen, component, or theme token:
 
 1. **[`docs/design/design.spec.json`](docs/design/design.spec.json)** — Machine-readable contract for agents: every screen, its states (`full`, `loading`, `empty`, `error`), action transitions, native SwiftUI / Jetpack Compose structure, component inventory, and semantic tokens. **Start here when generating code.**
-2. **[`docs/design/PALETTE.md`](docs/design/PALETTE.md)** & **[`docs/design/kit/tokens.css`](docs/design/kit/tokens.css)** — Brand & semantic color tokens for Light, Dark, and Increased Contrast, verified for WCAG/HIG contrast, plus typography, shape, spacing, and motion tokens.
+2. **[`docs/design/PALETTE.md`](docs/design/PALETTE.md)** & **[`docs/design/kit/tokens.css`](docs/design/kit/tokens.css)** — Brand & semantic color tokens for Light, Dark, and Increased Contrast, verified for contrast, plus typography, shape, spacing, and motion tokens.
 3. **[`docs/design/SCREENS.md`](docs/design/SCREENS.md)** — Screen-by-screen specification: presentation style, navigation flow, state transitions, native components, and platform-specific build tips.
 4. **[`docs/design/COMPONENTS.md`](docs/design/COMPONENTS.md)** — Reusable product components, existing design-system library components (if adopted), and native platform APIs.
 5. **[`docs/design/PRODUCT.md`](docs/design/PRODUCT.md)** & **[`docs/design/REQUIREMENTS.md`](docs/design/REQUIREMENTS.md)** — Product context, audience, target platforms, minimum OS versions (iOS/iPadOS/macOS 27+, Android 13+ / API 33+), and scope decisions.

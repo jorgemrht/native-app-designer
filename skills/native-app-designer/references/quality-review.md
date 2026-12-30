@@ -12,9 +12,6 @@ those things itself. It runs before anything is shown, and on request for a desi
 - Polish: the last pass
 - Findings: shape and severity
 - The gate: rounds, waivers, the status line
-- Reviewing something that already exists
-- Checking a built app
-- Learning from misses
 
 ## The three modes
 
@@ -38,14 +35,14 @@ Different evidence supports different claims. Say which you had; never claim mor
 | `check_design.py` on the files | What the package and the pages declare: structure, tokens, labels, roles, ways out | Anything about layout or how it looks |
 | The page's audit in a browser | Layout facts in every condition: overlap, cut text, sizes, contrast as drawn | How it looks; reading order; that a label is right |
 | Screenshots you looked at | How it looks in the conditions you captured | The conditions you did not capture; gestures |
-| The app in a simulator or on a device | What the system really draws; gestures; VoiceOver or TalkBack | Other devices and OS versions |
+| The built app on a device | What the system really draws; gestures; VoiceOver or TalkBack | Other devices and OS versions |
 
 A page in a phone-shaped frame is an illustration, not the native app: never report it as native behaviour.
 
 ## Audit: the checks
 
 Run the scripts, then go through what scripts cannot see. The names in `code` are the audit's check ids. Separate
-**Hard Floor** defects (non-waivable: tokenized values, measured light/dark contrast, all 4 data states, ≥ 44 pt / 48 dp
+**Hard Floor** defects (non-waivable: tokenized values, measured light/dark contrast, the data states that can happen on that screen, ≥ 44 pt / 48 dp
 touch targets, reduced-motion fallbacks, no nested cards, no emojis as UI icons, no invented placeholder facts) from
 **Reflex Gates** (strong defaults that require an explicit recorded justification in `PRODUCT.md` to break: concentric
 radii, 1 primary filled CTA per screen, varied surface separation, max 2 font families / 3 weights, zero AI-slop
@@ -59,21 +56,29 @@ visual or typographic tells).
   task; an alert is rare and never for a common undoable action; a floating action button is one per screen and
   Android only.
 - Only what the component lets a design change was changed (the components files say what the system owns).
-- Bars: about three groups, one primary action, the rest in the system's overflow (`bar-crowded`); titles under
-  fifteen characters; Back and Close are the platform's symbols.
+- Bars: about three groups, one primary action, the rest in the system's overflow or, on iPhone, a More menu (`bar-crowded`); on Android one
+  action, two at most, and the rest in a toolbar; titles under fifteen characters; Back and Close are the platform's symbols.
 - No idiom of the other platform; no phone layout stretched over a larger window; layout decided by size class.
 - Read the platform's patterns file for each screen's kind and check its **Rules** and **Mistakes**: the system's
   sign-in, pickers and permission prompts are used; store rules are met (account deletion, purchase disclosures).
+- Android, at each window size: never a navigation bar with a rail or a toolbar; side margins 16 under 600 dp and 24 from
+  there; no Back in a detail beside its list; no bottom sheet, button or field stretched across a wide window; pull to
+  refresh has a visible twin.
 
 **2. Accessibility**
 
 - Contrast in light, dark and increased contrast (`contrast`; `tokens.py check` for every declared pair). Text in a
   platform's own system colour that falls under the minimum is reported as P2 (`contrast-system-colour`): the system
-  raises it under Increase Contrast, but where everyone must read it, use a product colour that passes.
+  raises it under Increase Contrast, but where everyone must read it, use `label` or a product colour that passes.
+- The clock and the bar's text are measured on what passes behind them (`status-bar-contrast` when the clock falls under 3:1):
+  on a coloured ground choose the light or dark status bar for each state.
+- On Apple platforms `tokens.py check --platforms ios,macos` reports no role that left its default value without a
+  recorded decision.
 - A title or a tab label that does not fit and ends in an ellipsis is P2 (`title-truncated`): shorten it.
 - Text size up to the largest: nothing cut, nothing overlapping, the primary action still reachable (`text-cut`,
   `overlap`, `off-screen` at the largest text size).
-- Touch targets: 44 × 44 pt default and 28 minimum on iPhone and iPad; 48 dp on Android; 20 minimum on the Mac (its 28 pt default is the size of the system's own standard controls, so the audit checks the minimum there)
+- Touch targets: 44 × 44 pt default and 28 minimum on iPhone and iPad; 48 dp on Android; 20 minimum on the Mac (its 28 pt default is the size of the system's own standard controls, so the audit checks the minimum there);
+  in a game, 44 pt for the controls in constant use and 28 only for menus and the like
   (`touch-target`, `touch-target-small`).
 - Every control has a label that says what it does here (`no-label`); images have alternative text or are marked
   decoration; each screen has one title; the reading order follows the layout.
@@ -81,7 +86,7 @@ visual or typographic tells).
 - Reduced motion and reduced transparency have a designed form (`motion-not-reduced`).
 - Every gesture has a visible alternative (a swipe action also in a menu or an edit mode).
 - **W3C WCAG 2.2 Mobile Hard Floor:**
-  - **SC 2.5.8 Target Size (AA):** `44×44 pt` (iOS/iPadOS) / `48×48 dp` (Android) default; where compact inline controls are unavoidable, minimum `24×24 pt/dp` with `≥ 8 pt/dp` inter-target spacing.
+  - **SC 2.5.8 Target Size (AA):** `44×44 pt` (iOS/iPadOS) / `48×48 dp` (Android) default. On iPhone and iPad never under `28×28 pt`, with about 12 pt around controls that have a visible shape and 24 pt around those that don't. WCAG's `24×24` with spacing is a legal floor, not a size to design with.
   - **SC 2.5.7 Dragging Movements (AA):** Every drag interaction (reorder, slider, map pin, swipe-to-dismiss) has a single-pointer tap/button alternative.
   - **SC 2.5.4 Motion Actuation (A):** Shake/tilt triggers have an on-screen control alternative and can be disabled.
   - **SC 1.4.10 Reflow (AA) & SC 1.4.12 Text Spacing (AA):** Single-column reflow at `320 pt/dp` with no 2D scrolling (except maps/tables/charts); no clipping when line height (`1.5×`) or spacing expands.
@@ -90,15 +95,15 @@ visual or typographic tells).
 
 **3. Usability**
 
-- **Thumb-Zone Ergonomics:** Place primary navigation, primary CTA, and frequent controls in the natural lower-middle/bottom third; reserve top corners for infrequent or high-friction actions (Settings, destructive triggers); keep targets clear of Home Indicator (`34 pt`) and Android `safeGestures` edges.
+- **Thumb-Zone Ergonomics:** Place primary navigation, primary CTA, and frequent controls in the natural lower-middle/bottom third; a form's main action sits at the bottom, right above the keyboard; the top corners hold what the platform puts there (Back, Cancel, `+`, Done without fields) and infrequent actions (Settings); keep targets clear of Home Indicator (`34 pt`) and Android `safeGestures` edges.
 - **2-Level Progressive Disclosure & Anti-Pogo-Sticking:** Surface the 0.5 s primary answer immediately; show key decision attributes on list rows so users don't pogo-stick into details; limit secondary disclosure to max 2 levels.
-- **3-Tier Error Recovery Routing:** (1) *Inline* next to the field for form validation (validate on blur/submit, preserve entered input, focus first invalid field, say how to fix); (2) *Inline banner (iOS) / Snackbar (Android)* for transient network drops or retries; (3) *Blocking Alert / Dialog ONLY* for critical, unrecoverable, or destructive decisions.
+- **3-Tier Error Recovery Routing:** (1) *Inline* next to the field for form validation (validate on leaving the field, a new password while it is typed, never only on submit; preserve entered input, focus first invalid field, say how to fix); (2) *Inline banner (iOS) / Snackbar (Android)* for transient network drops or retries; (3) *Blocking Alert / Dialog ONLY* for critical, unrecoverable, or destructive decisions.
 - **4-Point Offline Resilience:** Cache-first rendering (never blank/spinner-lock over cached data), optimistic local save + quiet sync-pending indicator, pre-emptive signaling of online-only actions before form entry, and draft preservation across drops/backgrounding.
 
 - One clear primary action per screen (`two-primary-actions`); the next step is obvious.
 - Destructive actions are distinguished and guarded (`destructive-looks-like-the-rest`, `destructive-unguarded`):
   the destructive role, apart from the safe choice, confirmed when it cannot be undone and undoable when it is
-  common. Never the default button.
+  common. Never the default button, and neither is Cancel. One irreversible action is an alert, never a dialog.
 - Every sheet, popover, dialog, cover and inspector has its way to close (`no-way-out`); unsaved work is confirmed
   before it is lost.
 - No dead ends (`dead-end`, `unreachable` in `check_design.py`): every screen leads somewhere or back.
@@ -116,8 +121,10 @@ visual or typographic tells).
   the bottom of a window.
 - Related things are close, different things apart; one alignment per screen; a clear order of importance from the
   top and leading side.
+- When a window narrows, a device turns or opens, or the design goes to another platform, the same content and controls stay where
+  people expect them, and nothing the app can do is lost.
 - Text wraps or truncates as the platform does: titles and names may end in an ellipsis on one line, body text and
-  button labels never do.
+  button labels never do, nor on Android the app bar's title and the navigation labels.
 - Right to left: the layout mirrors, directional icons flip, numbers and logos do not (`physical-direction`).
 
 **5. Copy**
@@ -132,7 +139,21 @@ visual or typographic tells).
 
 **6. Motion**: [motion.md](motion.md) › Auditing motion.
 
-**7. Anti-patterns**: read [anti-patterns.md](anti-patterns.md) against the screenshots.
+**7. Anti-patterns**: go down [before-drawing.md](before-drawing.md) with the screenshots open; `guide.py check <id>` explains a finding.
+
+**8. The sheets, one by one.** `node <skill>/scripts/capture.mjs docs/design <out> --audit` draws every state on every
+platform. Open all of them, light and dark, then again with `--text AX5` (Android `2`, Apple Watch `AX3`), and ask of each: is a word split
+(`word-broken`)? does a label touch its button (`tight-control`)? could this state happen on this device? are two states the
+same picture? is what the system draws drawn as the system does? is there an empty half where the keyboard would be? does
+one symbol mean two things? Is any inner corner out of step with its container's? An audit with `audit-blind` measured nothing and proves nothing. Say how many sheets were
+opened out of how many.
+
+**The iPad is looked at in four pictures**, for every screen with a sidebar: landscape and portrait, each with the sidebar shown and hidden;
+then a narrow window, at a phone's width, and one in between. It opens shown in landscape and hidden in portrait. Ask of each: is
+the toggle there, at the leading end of the detail's bar while hidden and at the trailing end of the sidebar's own while shown? Is the
+selected row marked, and does the detail show that row and fill its room? Can what sat in the sidebar's bar (Add) still be reached
+with it hidden? In the narrow window, is it one column with Back and the same functions, and do the window's controls cover no
+button? Which pane gives way first is written down. On the Mac, the same with the sidebar shown and hidden.
 
 ## Critique
 
@@ -151,18 +172,9 @@ Answer in this order, in a few lines each, naming the element every time.
 5. **More than four choices** at any decision point is a warning: can it be staged?
 6. **What works**, in two or three lines: what must not be lost when fixing the rest.
 
-- **Apple Design Awards bar (six axes):** Before calling a design ready, judge it honestly against award-caliber
-  native craft:
-  1. *Visuals & Graphics:* Does the main screen have a cohesive, atmospheric theme and a signature focal canvas ("data
-     as design"), or does it look like a generic wireframe / Settings list?
-  2. *Interaction:* Are primary tasks effortless (direct manipulation, single-tap context switches, clear wayfinding)
-     and 100 % idiomatic to Apple 27+ and Android 13+ M3E?
-  3. *Delight:* Does it feel alive, intentional, and memorable without gimmicky AI-slop animations?
-  4. *Inclusivity:* Does it hold up at AX5 / 200 % text, Dark Mode, Increase Contrast, Reduce Motion, RTL, and
-     VoiceOver / TalkBack?
-  5. *Progressive disclosure:* Is the 0.5-second answer obvious on arrival while deeper details stay cleanly layered?
-  6. *Cognitive load:* ≤4 items per group/decision; no memory bridges or unnecessary context switches.
-  If the design feels basic or generic, **redesign the focal canvas before showing it**.
+7. **The judgement**: the first look, the eight points, the most generic element and every screen side by side, as
+   [design-judgement.md](design-judgement.md) › The critique explains. Two or more points failing: redesign what leads the
+   screen before showing it, never by adding decoration.
 
 ## Polish
 
@@ -176,7 +188,7 @@ across the whole path and not one corner of it:
 4. visual and motion inconsistencies: alignment, spacing rhythm, icon weight, same-role text in the same style, press
    feedback (`80–150 ms`, zero layout shift), disabled controls (`0.38–0.5` opacity, non-interactive), and decorative
    icons hidden from the accessibility tree;
-5. forms, navigation & copy: visible labels (no placeholder-only), validate on blur/submit and clear errors immediately
+5. forms, navigation & copy: visible labels (no placeholder-only), validate on leaving the field (not only on submit) and clear errors immediately
    on fix, preserve entered values on failed submit, allow paste and password managers, restore scroll/filter state on
    back navigation; terms, capitalisation, punctuation, every language.
 
@@ -188,9 +200,10 @@ cause at the narrowest level that is correct. Then walk the whole path once more
 One shape for every finding, from a script or from you:
 
 > **P1 · no-way-out** · Ajustes › Editar perfil (sheet) · iPhone, todos los estados
-> **Qué**: la hoja no tiene Cancelar ni OK. **Por qué importa**: quien la abre por error solo puede salir
-> deslizando, y con campos a medio rellenar pierde lo escrito sin aviso. **Arreglo**: Cancelar a la izquierda y OK
-> a la derecha en su barra, y confirmar si hay cambios. **Regla**: HIG Sheets; Modality.
+> **Qué**: la hoja no tiene cómo cerrarse. **Por qué importa**: quien la abre por error solo puede salir
+> deslizando, y con campos a medio rellenar pierde lo escrito sin aviso. **Arreglo**: ✕ a la derecha
+> en su barra, Guardar abajo, justo encima del teclado, y confirmar si hay cambios. **Regla**: toda hoja
+> tiene una salida a la vista; la acción principal del formulario va abajo.
 
 | Severity | Means | Rule of thumb |
 |---|---|---|
@@ -225,55 +238,6 @@ when it is clean, say so plainly and say what was checked.
    Each review is one entry in `REVIEW.md`: its first impression, what ran, every finding with its state (one
    found and fixed in the same pass is listed as fixed), what was waived, what was not checked.
 6. After the status line: what was not checked (always at least: reading order with a screen reader, gestures, what
-   the system will draw differently), every assumption made, every placeholder standing in for real content.
+   the system will draw differently, the colours in strong sun, in dim light and on another display), every assumption made, every placeholder standing in for real content.
 
 Only the person's word ends the review early («enséñamelo como esté»); then the status is `OPEN` with the list.
-
-## Reviewing something that already exists
-
-Asked to critique, audit, polish, restyle or redesign an existing design or app:
-
-1. **Pre-flight & brand truth**: inspect existing tokens, typography and real app screens first; never guess brand
-   colours or fonts from memory — extract exact values from real assets or ask once if unavailable. Read
-   `docs/design/PRODUCT.md` if there is one; if not, ask what it is for and who uses it, or state your assumption.
-2. **Choose one explicit depth contract (never blend):**
-   - **Audit (read-only)**: capture current screens, list what works and stays, rank defects by tier (Hard Floor vs
-     Reflex Gate, P0–P3), and recommend the lightest depth needed. Does not edit unless asked.
-   - **Polish**: fix tokens, contrast, states, typography and slop tells in place without restructuring layout.
-   - **Restyle**: keep layout and navigation wiring intact; replace colour, type, radius and surface system.
-   - **Full redesign**: preserve all existing content, data, fields, actions and navigation routes (inventory them before
-     editing so nothing is silently dropped) while recomposing hierarchy and screens.
-3. Say what you are reviewing and from what evidence (files, screenshots, a running app).
-4. Report, in this order: the status line; **the verdict** (does it read as a native app?); what works; the findings
-   by severity in the shape above, at most the fifteen that matter; what was not reviewed.
-5. **Before/after parity & reference discipline**: after any edit, run a cold visual review on rendered screenshots
-   asking *"what did the old design do better?"* and *"what still reads as generic?"*. When studying external visual
-   references, borrow proportion, palette balance and finish bar — never copy layout, copy or ornament verbatim — and
-   pass every borrowed element through the deletion test (if removing it loses no clarity or fact, cut it).
-6. End an audit with two or three questions tied to the findings (which to fix first; whether something that looks wrong
-   was intended), never a generic «¿qué prefieres?».
-
-## Checking a built app
-
-Once screens exist in SwiftUI or Compose, compare each state with its page, from a simulator, an emulator or a
-device, never from the browser.
-
-- Capture the same conditions as the page: light and dark, the largest text size, a long language, the smallest
-  device.
-- Sort every difference: **the kit's approximation** (the system is right: correct the page, note it), **the
-  implementation left the named component** (the app changes), or **a design decision to revisit**.
-- The questions that only a real build answers: do system gestures still work (edge swipe back, predictive back)?
-  is anything under the notch, the home indicator or the keyboard? does VoiceOver or TalkBack read each screen in
-  order, with a title first? does it stay usable at the largest text size on the smallest device?
-- Say what produced the evidence (which simulator, which OS) and what stayed untested.
-
-## Learning from misses
-
-A defect the person finds after the review passed is a miss of this skill, not only of this design.
-
-1. Fix it, and look for the same kind of defect everywhere else in the product.
-2. Propose a row for `PRODUCT.md` › Learnings in the person's words, as a rule about the **kind** of defect, with
-   how to detect it. On their yes it binds every later stage of this product.
-3. If a script could have caught it, say so: the monthly upkeep of this skill turns recurring learnings into checks
-   and anti-patterns. Never invent the reason for a correction; when you do not know why the person changed
-   something, ask.
