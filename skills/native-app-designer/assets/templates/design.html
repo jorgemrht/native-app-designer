@@ -55,8 +55,8 @@
             "In portrait the system opens it with the sidebar hidden and the note at full width; in landscape both show. Its button hides and shows the sidebar, and its edge can be dragged: nothing is built for it.",
             "The split view collapses to one column in a narrow window, and the system does it.",
             "The list keeps its selection (List(selection:)): the open note stays marked, and the rows draw no chevron.",
-            "New Note is a ToolbarItem placed at .primaryAction of the sidebar.",
-            "With no notes the column is a ContentUnavailableView."
+            "New Note is a ToolbarItem placed at .primaryAction of the detail, so it stays in reach with the sidebar hidden. In a narrow window it goes in the bar of the list.",
+            "With no notes the detail is a ContentUnavailableView, so it shows with the sidebar hidden too; in a narrow window the list is."
           ]
         },
         "macos": {
@@ -150,7 +150,7 @@
     <i data-icon="{icon}"></i>
     <h3 data-t="{title}"></h3>
     <p data-t="{text}"></p>
-    <button class="ios-btn large" data-native="Button(.bordered), controlSize(.large)" data-if="{action?}" data-go="{go?}" data-t="{action?}"></button>
+    <button class="ios-btn large prominent" data-native="Button(.borderedProminent), controlSize(.large)" data-if="{action?}" data-go="{go?}" data-t="{action?}"></button>
   </div>
 </template>
 <template data-component="state-message" data-platform="macos" data-level="molecule" data-sample="icon:doc title:home.empty.title text:home.empty.text action:home.add" data-use-when="A screen or a column with nothing to show: empty, locked, no permission, failed" data-avoid-when="A notice inside a screen that has content; a wait: use the platform's progress">
@@ -158,7 +158,7 @@
     <i data-icon="{icon}"></i>
     <h3 data-t="{title}"></h3>
     <p data-t="{text}"></p>
-    <button class="mac-btn" data-native="Button" data-if="{action?}" data-go="{go?}" data-t="{action?}"></button>
+    <button class="mac-btn primary" data-native="Button(.borderedProminent)" data-if="{action?}" data-go="{go?}" data-t="{action?}"></button>
   </div>
 </template>
 <template data-component="state-message" data-platform="tvos" data-level="molecule" data-sample="icon:doc title:home.empty.title text:home.empty.text" data-use-when="A screen or a column with nothing to show: empty, locked, no permission, failed" data-avoid-when="A notice inside a screen that has content; a wait: use the platform's progress">
@@ -214,7 +214,7 @@
         <div class="ios-nav-row">
           <div class="ios-nav-side"></div>
           <div class="ios-nav-side trailing">
-            <button class="ios-bar-btn icon prominent" data-bar-item data-prominence="primary" data-native="ToolbarItem(.primaryAction) › Button" data-t-attr="aria-label:home.add"><i data-icon="add"></i></button>
+            <button class="ios-bar-btn icon prominent" data-bar-item data-max-width="599" data-prominence="primary" data-native="ToolbarItem(.primaryAction) › Button" data-t-attr="aria-label:home.add"><i data-icon="add"></i></button>
           </div>
         </div>
         <h1 class="ios-large-title t-large-title" data-native="navigationTitle" data-t="home.title"></h1>
@@ -227,15 +227,18 @@
           </div>
         </section>
       </main>
-      <div data-use="state-message" data-with="icon:doc title:home.empty.title text:home.empty.text action:home.add" data-state="empty"></div>
+      <div data-use="state-message" data-with="icon:doc title:home.empty.title text:home.empty.text action:home.add" data-max-width="599" data-state="empty"></div>
     </aside>
     <div class="ios-column" data-native="NavigationSplitView › detail">
       <header class="ios-nav" data-bar="toolbar" data-bar-max="6" data-native="NavigationStack › toolbar">
-        <div class="ios-nav-row"><div class="ios-nav-side"></div><div class="ios-nav-title" data-native="navigationTitle (inline)" data-state="full" data-t="home.item1"></div><div class="ios-nav-side trailing"></div></div>
+        <div class="ios-nav-row"><div class="ios-nav-side"></div><div class="ios-nav-title" data-native="navigationTitle (inline)" data-state="full" data-t="home.item1"></div><div class="ios-nav-side trailing">
+          <button class="ios-bar-btn icon prominent" data-bar-item data-prominence="primary" data-native="ToolbarItem(.primaryAction) › Button" data-t-attr="aria-label:home.add"><i data-icon="add"></i></button>
+        </div></div>
       </header>
       <main class="ios-scroll" data-state="full" data-native="ScrollView">
         <div class="ios-pad"><p class="t-body" data-t="home.item1.detail"></p></div>
       </main>
+      <div data-use="state-message" data-with="icon:doc title:home.empty.title text:home.empty.text action:home.add" data-state="empty"></div>
     </div>
   </div>
 </template>

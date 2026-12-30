@@ -1589,7 +1589,7 @@
       while (card && card !== root) { var cb = card.getBoundingClientRect(), cc = rgba(getComputedStyle(card).backgroundColor); if (cc && cc[3] > .05 && cb.width < whole.width * .6 && cb.height > cb.width * .5) { add('switch-in-tile', 'P2', t, 'a small switch in the corner of a tile: make the whole tile the control, so it looks on or off (.onoff)'); return; } if (cb.width > whole.width * .8) return; card = card.parentElement; }
     });
     if (fig.getAttribute('data-language') !== 'long' && getComputedStyle(root).direction !== 'rtl') {
-      var zoomed = parseFloat(getComputedStyle(root).zoom) || 1, near = platform === 'tvos' ? 6 : 2.5, SYSTEM = '.ios-alert, .tv-alert, .ios-dialog, .ios-menu, .ios-notification, .ios-home, .ios-nav, .ios-rows, .mac-alert, .mac-menu, .mac-source, .md-dialog, .md-menu, .pd-status, .pd-kb, [data-align-free]';
+      var zoomed = parseFloat(getComputedStyle(root).zoom) || 1, near = platform === 'tvos' ? 6 : 2.5, SYSTEM = '.ios-alert, .tv-alert, .ios-dialog, .ios-menu, .ios-notification, .ios-home, .ios-nav, .ios-rows, .mac-alert, .mac-menu, .mac-sidebar, .md-dialog, .md-menu, .pd-status, .pd-kb, [data-align-free]';
       var filled = function (el) { var cs = getComputedStyle(el), c = rgba(cs.backgroundColor); return (c && c[3] > .03) || cs.backgroundImage !== 'none' || (cs.boxShadow !== 'none' && parseFloat(cs.borderTopLeftRadius) > 0) || el.matches('img, input, textarea, select'); };
       var leading = function (el, ink) {
         if (!visible(el) || /absolute|fixed/.test(getComputedStyle(el).position)) return null;
@@ -1700,6 +1700,7 @@
         var inControl = el.closest(INTERACTIVE), title = el.matches('.ios-nav-title, .md-appbar-title, .mac-title, .ios-tab span, .md-nav-item span, .mac-source span');
         if (title) add('title-truncated', 'P2', el, 'a title or a tab label that does not fit and ends in an ellipsis: shorten it');
         else if (!el.hasAttribute('data-truncate')) add('text-cut', inControl ? 'P0' : 'P1', el, 'the text does not fit and is cut');
+        else if (inControl && inControl.matches('[data-go]') && el.closest('.ios-row-body, .mac-row-body, .tv-row-body, .watch-row-body, .md-list-item')) { if (/^AX/.test(fig.getAttribute('data-text-size') || '')) add('label-truncated', 'P3', el, 'a row still shortens this text at an accessibility size: let it wrap there'); }
         else if (inControl) add('label-truncated', 'P1', el, 'a control\'s label is shortened with an ellipsis');
       }
       var r2 = el.getBoundingClientRect(), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.3;

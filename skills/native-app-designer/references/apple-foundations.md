@@ -2,7 +2,7 @@
 
 > Scope: iPhone (iOS), iPad (iPadOS) and Mac (macOS); other platforms only where a number is shared. The numbers are
 > for iOS, iPadOS and macOS 27 (Xcode 27.3). The full type tables are in `assets/data/apple-type.json`; the system
-> colour values in `assets/data/apple-colors.json`; the 42 roles a palette
+> colour values in `assets/data/apple-colors.json`; the roles a palette
 > is written with, in `assets/data/apple-palette.json`. «(not certain)» marks what Apple leaves open.
 
 ## Contents

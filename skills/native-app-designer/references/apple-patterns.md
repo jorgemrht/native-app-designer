@@ -450,6 +450,7 @@
   `ContentUnavailableView { Label("…", systemImage: "…") } description: { Text("…") } actions: { Button("…") { … }.buttonStyle(.borderedProminent) }`.
   Vertically centered, bare 48–52 pt SF Symbol (never wrapped in a colored square badge), bold title, secondary
   description, and recovery action; hides any unrelated bottom dock. `.search` built in.
+  Its button may repeat the bar's create button: here that is the way in, not a duplicate.
 - **Rules.** Apple has no pattern of its own for empty states. A blank screen for creating offers two or three starting
   points (a template, an example, something of the person's), not only an empty page. Writing rules for blank screens —
   next steps with a button or link — are in apple-accessibility-writing.md.

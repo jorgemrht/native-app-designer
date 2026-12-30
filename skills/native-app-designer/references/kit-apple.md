@@ -54,8 +54,8 @@ Write the columns; the kit does what the system does: puts its button to hide an
 portrait and shows it in landscape on iPad, shows it on the Mac, lets its edge be dragged (320 to 400 on iPad, 180 to 400 on the Mac)
 and leaves one column in a narrow window. The inspector «Sidebar» and the button in the drawing change it.
 
-- The detail has its own bar with its title, also when it is empty: with the sidebar hidden, that bar holds the button that brings it back.
-- What must be reachable with the sidebar hidden does not live only in the sidebar's bar: it hides with it.
+- The detail has its own bar with its title, also when it is empty: with the sidebar hidden, that bar holds the button that brings it back. When the content opens with its own title (a note, a document), the bar goes without one.
+- What must be reachable with the sidebar hidden, the message of an empty app included, does not live only in the sidebar: it hides with it.
 - One row carries `.selected`: the one the detail shows. Rows of a sidebar have no chevron.
 - `data-compact="sidebar"` on the split: in a narrow window the list is what is seen; without it, the detail.
 - `data-sidebar-states="adding"`: states whose menu or balloon grows from the sidebar, so it is kept open in them.

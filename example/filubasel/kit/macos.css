@@ -51,7 +51,7 @@
 
 .macos .mac-row { display: flex; align-items: center; gap: 10px; min-height: 24px; padding: 4px 12px; margin: 0 8px; border-radius: 8px; width: calc(100% - 16px); } .macos .mac-row.tall { min-height: 44px; } .macos .mac-row small { display: block; color: var(--label-2); font-size: 11px; line-height: 14px; }
 .macos .mac-row.selected { background: var(--tint); color: var(--on-tint); } .macos .mac-row.selected small, .macos .mac-row.selected .secondary { color: var(--on-tint); opacity: .86; }
-.macos .mac-row.selected.inactive { background: var(--fill-2); color: var(--label); } .macos .mac-row.selected.inactive :is(small, .secondary) { color: var(--label-2); opacity: 1; }
+.macos .mac-row.selected.inactive { background: var(--color-fill-secondary, var(--apple-fill-secondary)); color: var(--label); } .macos .mac-row.selected.inactive :is(small, .secondary) { color: var(--label-2); opacity: 1; }
 .macos .mac-row-body { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
 .macos .mac-table { width: 100%; border-collapse: collapse; } .macos .mac-table th { text-align: start; font-weight: 400; font-size: 11px; line-height: 14px; color: var(--label-2); padding: 6px 12px; border-bottom: 1px solid var(--sep); white-space: nowrap; }
 .macos .mac-table td { padding: 4px 12px; height: 24px; } .macos .mac-table tr:nth-child(even) td { background: var(--stripe); } .macos .mac-table tr.selected td { background: var(--tint); color: var(--on-tint); } .macos .mac-table tr.selected.inactive td { background: var(--fill-2); color: var(--label); }

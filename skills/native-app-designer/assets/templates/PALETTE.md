@@ -4,7 +4,7 @@ name: Product name
 description: >-
   One or two sentences: what the palette is, how it fits the product's domain, and whether it is shared or per platform.
 colors:
-  # Apple platforms: 42 roles. The product brings its accent: change `accent` and its three roles, in every appearance, and
+  # Apple platforms. The product brings its accent: change `accent` and its three roles, in every appearance, and
   # leave the rest. Another role changes only on the person's decision, under the same name. Android takes its own Material
   # roles from the accent: run `tokens.py roles PALETTE.md` and paste the `android:` block it prints here.
   light:

@@ -359,7 +359,7 @@ def kit_material_roles():
 
 
 def apple_palette():
-    """The default values of the 42 roles: {'ios' | 'iosSheet' | 'macos': {mode: {role: colour}}}."""
+    """The default values of the roles: {'ios' | 'iosSheet' | 'macos': {mode: {role: colour}}}."""
     path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'data', 'apple-palette.json')
     return json.load(open(path, encoding='utf-8'))
 
@@ -404,7 +404,7 @@ def check_apple(tokens, platforms):
             continue
         absent = [r for r in apple_palette()['ios']['light'] if r not in mode_colors(tokens, 'light', platform)]
         if absent:
-            out.append('%s: %d of the 42 Apple roles are missing, so they are drawn with their default value: %s' % (platform, len(absent), ', '.join(absent)))
+            out.append('%s: %d of the Apple roles are missing, so they are drawn with their default value: %s' % (platform, len(absent), ', '.join(absent)))
         others = [r for r in changed if not r.startswith('accent')]
         if others:
             out.append('%s: these roles left their default value; record the person\'s decision, or put them back: %s' % (platform, ', '.join(others)))

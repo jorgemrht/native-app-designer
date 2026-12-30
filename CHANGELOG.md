@@ -5,6 +5,8 @@ All notable changes to **Native App Designer** will be documented in this file.
 ## [1.1.0] - 2026-12-31
 
 ### Fixed
+- A list row may shorten what the person wrote, always with an ellipsis: the audit no longer calls it an error.
+- In a split view, the create button and the message of an empty app are in the detail, so they stay in sight with the sidebar hidden. The selected row passes contrast under Increase Contrast and is not marked in a narrow window.
 - **Android follows Material 3 Expressive throughout**: text fields, time pickers, menus, search and connected groups had older
   measures. A phone in landscape is an expanded window; a supporting pane goes below on medium and beside it, at 360 dp, on
   expanded; navigation labels wrap instead of being cut; a card is either tappable or holds buttons, never both.
@@ -30,7 +32,7 @@ All notable changes to **Native App Designer** will be documented in this file.
 - **It reads much less for each task**: `SKILL.md` keeps to the 5,000 tokens the skill format recommends, with the rules first, and names the sections each
   task opens; `tools/validate_skill.py` fails if it grows past them. The long references are split by use:
   `options.md`, `app-icon.md`, `review-existing.md`, `kit-apple.md` and `kit-android.md` come out of `design-system.md`, `html-kit.md` and `quality-review.md`.
-- On iPhone, iPad and Mac the palette is now 42 roles with their values in light, dark and Increase Contrast: in the `PALETTE.md` template, in the kit and in the instructions. The product brings its accent. Android keeps Material's roles, derived from that accent. A `PALETTE.md` with other names still works.
+- On iPhone, iPad and Mac the palette now has its roles with their values in light, dark and Increase Contrast: in the `PALETTE.md` template, in the kit and in the instructions. The product brings its accent. Android keeps Material's roles, derived from that accent. A `PALETTE.md` with other names still works.
 - `html-kit.md` opens with what every drawing needs and leaves the rest by section: drawing a screen opens about half of what it did.
 - What destroys is no longer confirmed by holding a button down: it shuts out people with little dexterity. Android text lines are 40–60 characters.
 - `tools/validate_skill.py` also fails on a remote host, a mention of a simulator and wording that tells where a rule comes from.

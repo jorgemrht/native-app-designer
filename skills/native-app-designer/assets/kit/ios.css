@@ -322,7 +322,7 @@
 .ios .ios-split { flex: 1 1 0; min-height: 0; display: flex; position: relative; }
 .ios .ios-sidebar { flex: none; width: var(--sidebar-w, 320px); display: flex; flex-direction: column; overflow: hidden; background: var(--color-sidebar, color-mix(in srgb, var(--bg-grouped) 95%, var(--label))); }
 [data-appearance="dark"] .ios .ios-sidebar { background: var(--color-sidebar, color-mix(in srgb, var(--bg-grouped) 91%, var(--label))); }
-.ios .ios-sidebar.pd-compact { width: 100%; background: transparent; }
+.ios .ios-sidebar.pd-compact { width: 100%; background: transparent; } .ios .ios-sidebar.pd-compact .ios-row.selected:not(:active) { background: transparent; }
 .ios .ios-sidebar:not(.pd-compact) .ios-nav-row { display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; }    .ios .ios-sidebar .ios-rows { background: transparent; } .ios .ios-sidebar .ios-row { min-height: 52px; border-radius: 26px; } .ios .ios-sidebar .ios-row::before { display: none; } .ios .ios-sidebar .ios-row.selected { background: var(--fill-2); } .ios .ios-sidebar .ios-row.selected :is(small, .secondary) { color: color-mix(in srgb, var(--label) 76%, transparent); } .ios .ios-sidebar .ios-section { margin: 0 16px 14px; }
 .pd-split-edge { position: absolute; z-index: 30; inset-block: 0; inset-inline-start: calc(var(--sidebar-w, 320px) - 5px); width: 10px; cursor: col-resize; touch-action: none; }
 [data-device="ipad-window"] .ios-nav-row:not(.ios-sheet *) { padding-inline-start: 70px; }

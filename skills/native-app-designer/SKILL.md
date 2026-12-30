@@ -39,7 +39,7 @@ They win over everything else here: each one is a failure that already happened.
    but is designed for these, and you say why. A custom component is an exception: say what is lost, offer the native way, draw it only on an explicit
    yes. The HTML is a guide: once built, what the system draws is right.
 3. **Components before screens, with character.** Find every structure that repeats or could, define each once, then compose. Never a generic list on a
-   main screen, nor the default white, grey and blue: each product has its own accent over the platform's roles (on Apple, the 42 role names with the
+   main screen, nor the default white, grey and blue: each product has its own accent over the platform's roles (on Apple, the role names with the
    palette's values) and its own content leading.
 4. **Audit before showing**, and open the reply with the status line. A check that did not run is never a pass.
 5. **A new product or a redesign starts from a choice**: at least three designs that differ in structure by at least three palettes, each with its app

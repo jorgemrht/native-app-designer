@@ -223,7 +223,8 @@ when it is clean, say so plainly and say what was checked.
 
 1. Run `check_design.py`, the page audit and the look. Fix every P0 and P1.
 2. Repeat. **Three rounds at most**: if findings remain, stop and show them rather than loop.
-3. A finding you judge false is **waived** in the open: its id, where, and a reason someone could disagree with.
+3. A finding you judge false is said in the open: its id, where, and a reason someone could disagree with. It is **waived** once the
+   person accepts it; until then, or when they asked not to be asked, it stays listed as open with that reason.
    More than a handful of waivers is itself a finding. Never fix a finding by changing the check, deleting the
    attribute that exposed it, or editing the kit.
 4. Critique, then polish. Then read the documents against each other: the scripts compare screen ids, but only a

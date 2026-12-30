@@ -477,6 +477,7 @@ section.pd-sys td.pd-fail { color: var(--pd-bad); font-weight: 700; }
 }
 .pd-toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+:where(span, small, b, strong)[data-truncate] { display: inline-block; max-width: 100%; vertical-align: bottom; }
 [data-truncate] { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 [data-truncate="2"], [data-truncate="3"] { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } [data-truncate="3"] { -webkit-line-clamp: 3; }
 [dir="rtl"] [data-directional] { transform: scaleX(-1); }

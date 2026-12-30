@@ -8,7 +8,7 @@ drift.
 
 - The direction comes from the product
 - Palette: roles, not colours
-- Apple platforms: the 42 roles
+- Apple platforms: the roles
 - Contrast, measured
 - Type
 - Shape, spacing, depth
@@ -91,7 +91,7 @@ secondary surfaces/structure, 10 % primary accent reserved for the main action a
 | **Productivity, developer & pro tools** | Focused, dense, unobtrusive | Crisp system neutrals so content and data lead; cool cobalt/indigo or graphite accent; high information density with clear hierarchy | Decorative gradients or oversized marketing chrome |
 | **Media, creative, social** | Content-led, immersive | True-black or deep neutral surfaces in dark mode; vivid single accent that adapts cleanly in both appearances | Heavy tinted chrome competing with artwork |
 
-When starting **from scratch** (no palette handed over), Apple platforms use **the 42 roles** with their values
+When starting **from scratch** (no palette handed over), Apple platforms use **the roles of the template** with their values
 (next section) and the product brings its accent; Android uses Material 3's roles, derived from that same accent. The
 template already holds all of it for light, dark and increased contrast. On Apple platforms the surface directions
 above and the presets' neutrals describe the content (imagery, a hero, an illustration), not these roles. When the person brings
@@ -135,12 +135,12 @@ Name tokens by what they are for, never by how they look (`primary`, not `blue`)
   Dynamic colour replaces the brand scheme with the person's wallpaper colours unless the app opts out: decide it
   with the person and show the design under both, the dynamic one with several wallpaper hues.
 
-- **Apple**: the 42 roles for everything (next section); the product adds the accent and what its content needs, and
+- **Apple**: those roles for everything (next section); the product adds the accent and what its content needs, and
   `colors.ios` or `colors.macos` hold the rare value that must differ there (an accent that passes on the Mac's
   window background, say). Never hard-code a system colour's value in the app: it changes between releases.
 - No app-only appearance switch on Apple platforms: the app follows the system setting.
 
-## Apple platforms: the 42 roles
+## Apple platforms: the roles
 
 iPhone, iPad, Mac, Apple TV and Apple Watch draw with the same role names.
 `assets/data/apple-palette.json` holds their values, the template starts from them and the kit
