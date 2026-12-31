@@ -26,6 +26,17 @@ A VPN app for iPhone, iPad, Mac and Apple TV. **[Open the design](https://jorgem
   <img src="assets/apps/filubasel-connected.png" width="260" alt="Filubasel on iPhone: a connected profile, protected, with its on-demand networks">
 </p>
 
+## My other skills
+
+They work on their own or together, and each one covers a different part of the same app:
+
+| | Skill | What it does |
+|---|---|---|
+| <img src="assets/skills/apple-development.png" width="44" alt=""> | **[Apple Development](https://github.com/jorgemrht/jorgemrht-skills)** | Builds it: SwiftUI, concurrency, testing, accessibility, performance and App Store review |
+| <img src="assets/skills/vapor-skills.png" width="44" alt=""> | **[Vapor Skills](https://github.com/jorgemrht/vapor-skills)** | Gives it a backend in Swift, with Vapor, PostgreSQL and an API contract |
+| <img src="assets/skills/xcode-localizer.png" width="44" alt=""> | **[Xcode Localizer](https://github.com/jorgemrht/xcode-localizer)** | Translates it: String Catalogs in every language, a typed Swift API and a report of each change |
+| <img src="assets/skills/macos-sparkle-updates.png" width="44" alt=""> | **[macOS Sparkle Updates](https://github.com/jorgemrht/macos-sparkle-updates)** | Updates it on the Mac: signed and notarized Sparkle 2 updates, outside the Mac App Store |
+
 ## Install
 
 ### Option A: skills.sh (recommended)
